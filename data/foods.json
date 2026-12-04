@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03",
+  "last_updated": "2026-12-04",
   "crisis_start": "2026-02-28",
   "sources": {
     "oil_brent_usd": 98.28,
@@ -14,13 +14,13 @@
     "methanol_pre_crisis_usd_ton": 400.0,
     "exchange_rates": {
       "EUR": 1.0,
-      "GBP": 0.83385,
-      "JPY": 175.17,
-      "PHP": 69.466,
-      "USD": 1.0856,
-      "INR": 100.949,
-      "BRL": 6.0715,
-      "AUD": 1.6386,
+      "GBP": 0.834,
+      "JPY": 173.61,
+      "PHP": 69.396,
+      "USD": 1.0827,
+      "INR": 100.6625,
+      "BRL": 6.0878,
+      "AUD": 1.6363,
       "LKR": 331
     },
     "tipping_points": {
@@ -403,8 +403,8 @@
       "name": "Rice",
       "category": "grains",
       "emoji": "🍚",
-      "crisis_exposure_pct": 39,
-      "severity": "moderate",
+      "crisis_exposure_pct": 40,
+      "severity": "high",
       "base_price_eur_kg": 1.8,
       "current_price_eur_kg": 2.2,
       "projected_price_eur_kg": 2.6,
@@ -438,8 +438,8 @@
         "v",
         "vg"
       ],
-      "exposure_low": 38,
-      "exposure_high": 39
+      "exposure_low": 40,
+      "exposure_high": 41
     },
     {
       "id": "pasta",
@@ -1002,8 +1002,8 @@
       "dietary": [
         "v"
       ],
-      "exposure_low": 27,
-      "exposure_high": 28
+      "exposure_low": 28,
+      "exposure_high": 29
     },
     {
       "id": "cheese",
@@ -2457,7 +2457,7 @@
       "name": "Lentils",
       "category": "staples",
       "emoji": "🫘",
-      "crisis_exposure_pct": 36,
+      "crisis_exposure_pct": 37,
       "severity": "moderate",
       "base_price_eur_kg": 1.8,
       "current_price_eur_kg": 2.1,
@@ -2485,15 +2485,15 @@
         "v",
         "vg"
       ],
-      "exposure_low": 36,
-      "exposure_high": 37
+      "exposure_low": 37,
+      "exposure_high": 38
     },
     {
       "id": "chickpeas",
       "name": "Chickpeas",
       "category": "staples",
       "emoji": "🫘",
-      "crisis_exposure_pct": 36,
+      "crisis_exposure_pct": 37,
       "severity": "moderate",
       "base_price_eur_kg": 2.0,
       "current_price_eur_kg": 2.3,
@@ -2521,8 +2521,8 @@
         "v",
         "vg"
       ],
-      "exposure_low": 36,
-      "exposure_high": 37
+      "exposure_low": 37,
+      "exposure_high": 38
     },
     {
       "id": "tofu",
@@ -2572,7 +2572,7 @@
       "name": "Dried Beans",
       "category": "staples",
       "emoji": "🫘",
-      "crisis_exposure_pct": 36,
+      "crisis_exposure_pct": 37,
       "severity": "moderate",
       "base_price_eur_kg": 1.5,
       "current_price_eur_kg": 1.72,
@@ -2600,8 +2600,8 @@
         "v",
         "vg"
       ],
-      "exposure_low": 36,
-      "exposure_high": 37
+      "exposure_low": 37,
+      "exposure_high": 38
     },
     {
       "id": "quinoa",

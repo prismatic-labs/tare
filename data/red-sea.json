@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03",
+  "last_updated": "2026-12-04",
   "crisis_start": "2023-11-19",
   "crisis_name": "Red Sea / Bab-el-Mandeb disruption",
   "crisis_mechanism": "freight",
@@ -10,13 +10,13 @@
     "insurance_premium_pre_crisis_bps": 0.05,
     "exchange_rates": {
       "EUR": 1.0,
-      "GBP": 0.83385,
-      "JPY": 175.17,
-      "PHP": 69.466,
-      "USD": 1.0856,
-      "INR": 100.949,
-      "BRL": 6.0715,
-      "AUD": 1.6386,
+      "GBP": 0.834,
+      "JPY": 173.61,
+      "PHP": 69.396,
+      "USD": 1.0827,
+      "INR": 100.6625,
+      "BRL": 6.0878,
+      "AUD": 1.6363,
       "LKR": 331
     },
     "tipping_points": {
