@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-06",
+  "last_updated": "2026-12-07",
   "crisis_start": "2026-02-28",
   "sources": {
     "oil_brent_usd": 98.28,
@@ -14,13 +14,13 @@
     "methanol_pre_crisis_usd_ton": 400.0,
     "exchange_rates": {
       "EUR": 1.0,
-      "GBP": 0.83413,
-      "JPY": 173.95,
-      "PHP": 69.213,
-      "USD": 1.0801,
-      "INR": 100.427,
-      "BRL": 6.1604,
-      "AUD": 1.6444,
+      "GBP": 0.8367,
+      "JPY": 174.31,
+      "PHP": 69.724,
+      "USD": 1.0865,
+      "INR": 100.751,
+      "BRL": 6.1798,
+      "AUD": 1.6482,
       "LKR": 331
     },
     "tipping_points": {
@@ -403,7 +403,7 @@
       "name": "Rice",
       "category": "grains",
       "emoji": "🍚",
-      "crisis_exposure_pct": 42,
+      "crisis_exposure_pct": 43,
       "severity": "high",
       "base_price_eur_kg": 1.8,
       "current_price_eur_kg": 2.2,
@@ -438,8 +438,8 @@
         "v",
         "vg"
       ],
-      "exposure_low": 42,
-      "exposure_high": 43
+      "exposure_low": 43,
+      "exposure_high": 44
     },
     {
       "id": "pasta",
