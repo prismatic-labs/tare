@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-09",
+  "last_updated": "2026-12-10",
   "crisis_start": "2026-02-28",
   "sources": {
     "oil_brent_usd": 101.36,
@@ -14,13 +14,13 @@
     "methanol_pre_crisis_usd_ton": 400.0,
     "exchange_rates": {
       "EUR": 1.0,
-      "GBP": 0.8339,
-      "JPY": 175.38,
-      "PHP": 69.807,
-      "USD": 1.088,
-      "INR": 100.6385,
-      "BRL": 6.1893,
-      "AUD": 1.6507,
+      "GBP": 0.83418,
+      "JPY": 174.98,
+      "PHP": 69.532,
+      "USD": 1.0855,
+      "INR": 100.7088,
+      "BRL": 6.2003,
+      "AUD": 1.6486,
       "LKR": 331
     },
     "tipping_points": {
@@ -1002,8 +1002,8 @@
       "dietary": [
         "v"
       ],
-      "exposure_low": 28,
-      "exposure_high": 29
+      "exposure_low": 29,
+      "exposure_high": 30
     },
     {
       "id": "cheese",
@@ -1087,7 +1087,7 @@
         "v"
       ],
       "exposure_low": 31,
-      "exposure_high": 31
+      "exposure_high": 32
     },
     {
       "id": "yoghurt",
