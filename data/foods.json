@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-10",
+  "last_updated": "2026-12-11",
   "crisis_start": "2026-02-28",
   "sources": {
     "oil_brent_usd": 101.36,
@@ -14,13 +14,13 @@
     "methanol_pre_crisis_usd_ton": 400.0,
     "exchange_rates": {
       "EUR": 1.0,
-      "GBP": 0.83418,
-      "JPY": 174.98,
-      "PHP": 69.532,
-      "USD": 1.0855,
-      "INR": 100.7088,
-      "BRL": 6.2003,
-      "AUD": 1.6486,
+      "GBP": 0.83505,
+      "JPY": 174.42,
+      "PHP": 69.292,
+      "USD": 1.082,
+      "INR": 100.004,
+      "BRL": 6.2078,
+      "AUD": 1.6561,
       "LKR": 331
     },
     "tipping_points": {
