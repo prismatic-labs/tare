@@ -10,13 +10,13 @@
     "insurance_premium_pre_crisis_bps": 0.05,
     "exchange_rates": {
       "EUR": 1.0,
-      "GBP": 0.83685,
-      "JPY": 173.92,
-      "PHP": 68.759,
-      "USD": 1.0733,
-      "INR": 98.7385,
-      "BRL": 6.2064,
-      "AUD": 1.6661,
+      "GBP": 0.83885,
+      "JPY": 173.42,
+      "PHP": 68.544,
+      "USD": 1.0704,
+      "INR": 98.5785,
+      "BRL": 6.1585,
+      "AUD": 1.6723,
       "LKR": 331
     },
     "tipping_points": {
