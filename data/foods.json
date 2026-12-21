@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-20",
+  "last_updated": "2026-12-21",
   "crisis_start": "2026-02-28",
   "sources": {
     "oil_brent_usd": 83.33,
@@ -438,7 +438,7 @@
         "v",
         "vg"
       ],
-      "exposure_low": 43,
+      "exposure_low": 45,
       "exposure_high": 45
     },
     {
@@ -968,7 +968,7 @@
       "name": "Milk",
       "category": "dairy",
       "emoji": "🥛",
-      "crisis_exposure_pct": 29,
+      "crisis_exposure_pct": 30,
       "severity": "moderate",
       "base_price_eur_kg": 1.2,
       "current_price_eur_kg": 1.55,
@@ -1002,8 +1002,8 @@
       "dietary": [
         "v"
       ],
-      "exposure_low": 28,
-      "exposure_high": 30
+      "exposure_low": 29,
+      "exposure_high": 31
     },
     {
       "id": "cheese",
@@ -1052,7 +1052,7 @@
       "name": "Butter",
       "category": "dairy",
       "emoji": "🧈",
-      "crisis_exposure_pct": 30,
+      "crisis_exposure_pct": 31,
       "severity": "moderate",
       "base_price_eur_kg": 6.0,
       "current_price_eur_kg": 8.8,
@@ -1086,8 +1086,8 @@
       "dietary": [
         "v"
       ],
-      "exposure_low": 29,
-      "exposure_high": 31
+      "exposure_low": 30,
+      "exposure_high": 32
     },
     {
       "id": "yoghurt",
@@ -1136,7 +1136,7 @@
       "name": "Eggs",
       "category": "dairy",
       "emoji": "🥚",
-      "crisis_exposure_pct": 31,
+      "crisis_exposure_pct": 32,
       "severity": "moderate",
       "base_price_eur_kg": 3.5,
       "current_price_eur_kg": 5.2,
@@ -1170,8 +1170,8 @@
       "dietary": [
         "v"
       ],
-      "exposure_low": 30,
-      "exposure_high": 32
+      "exposure_low": 31,
+      "exposure_high": 33
     },
     {
       "id": "cream",
