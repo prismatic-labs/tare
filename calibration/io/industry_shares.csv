@@ -1,0 +1,1561 @@
+bea_code,bea_name,variant,input_group,input_codes,direct_share,total_share,direct_share_industry,note
+1111A0,Oilseed farming,a,refined_petroleum,324110,0.014261,0.026458,0.014261,
+1111A0,Oilseed farming,a,crude_oil_gas_extraction,211000,0.000000,0.001800,0.000000,
+1111A0,Oilseed farming,a,gas_distribution,221200,0.000602,0.001478,0.000602,
+1111A0,Oilseed farming,a,electricity,221100,0.004004,0.010936,0.004004,
+1111A0,Oilseed farming,a,fertilizer,325310,0.012613,0.018458,0.012613,
+1111A0,Oilseed farming,a,plastics_resin,325211,0.000000,0.001807,0.000000,
+1111A0,Oilseed farming,a,paper_packaging,322210 322220,0.000000,0.001721,0.000000,computed with paper packaging added to the exogenous set
+1111A0,Oilseed farming,a,fuel,324110 211000,0.014261,0.028257,0.014261,sum of groups
+1111A0,Oilseed farming,a,gas,221200,0.000602,0.001478,0.000602,sum of groups
+1111A0,Oilseed farming,a,petrochemical,325211,0.000000,0.001807,0.000000,sum of groups
+1111A0,Oilseed farming,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.031479,0.060936,0.031479,sum of groups
+1111A0,Oilseed farming,b,refined_petroleum,324110,0.014261,0.023228,0.014261,
+1111A0,Oilseed farming,b,crude_oil_gas_extraction,211000,0.000000,0.001777,0.000000,
+1111A0,Oilseed farming,b,gas_distribution,221200,0.000602,0.001366,0.000602,
+1111A0,Oilseed farming,b,electricity,221100,0.004004,0.010282,0.004004,
+1111A0,Oilseed farming,b,fertilizer,325310,0.012613,0.018450,0.012613,
+1111A0,Oilseed farming,b,plastics_resin,325211,0.000000,0.001718,0.000000,
+1111A0,Oilseed farming,b,truck,484000,0.023629,0.033536,0.023629,
+1111A0,Oilseed farming,b,rail,482000,0.005861,0.008678,0.005861,
+1111A0,Oilseed farming,b,water,483000,0.001806,0.002500,0.001806,
+1111A0,Oilseed farming,b,air,481000,0.000523,0.002466,0.000523,
+1111A0,Oilseed farming,b,paper_packaging,322210 322220,0.000000,0.001624,0.000000,computed with paper packaging added to the exogenous set
+1111A0,Oilseed farming,b,fuel,324110 211000,0.014261,0.025005,0.014261,sum of groups
+1111A0,Oilseed farming,b,gas,221200,0.000602,0.001366,0.000602,sum of groups
+1111A0,Oilseed farming,b,petrochemical,325211,0.000000,0.001718,0.000000,sum of groups
+1111A0,Oilseed farming,b,freight,484000 482000 483000 481000,0.031819,0.047180,0.031819,sum of groups
+1111A0,Oilseed farming,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.031479,0.056820,0.031479,sum of groups
+1111A0,Oilseed farming,p,refined_petroleum,324110,0.014261,0.026435,0.014261,
+1111A0,Oilseed farming,p,crude_oil_gas_extraction,211000,0.000000,0.001819,0.000000,
+1111A0,Oilseed farming,p,gas_distribution,221200,0.000602,0.001471,0.000602,
+1111A0,Oilseed farming,p,electricity,221100,0.004004,0.010806,0.004004,
+1111A0,Oilseed farming,p,fertilizer,325310,0.012613,0.018456,0.012613,
+1111A0,Oilseed farming,p,plastics_packaging_film,326110,0.000000,0.000653,0.000000,
+1111A0,Oilseed farming,p,plastics_bottles,326160,0.000000,0.000346,0.000000,
+1111A0,Oilseed farming,p,plastics_other,326120 326130 326140 326150 326190,0.000707,0.003834,0.000707,
+1111A0,Oilseed farming,p,paper_packaging,322210 322220,0.000000,0.001617,0.000000,computed with paper packaging added to the exogenous set
+1111A0,Oilseed farming,p,fuel,324110 211000,0.014261,0.028254,0.014261,sum of groups
+1111A0,Oilseed farming,p,gas,221200,0.000602,0.001471,0.000602,sum of groups
+1111A0,Oilseed farming,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.000707,0.004833,0.000707,sum of groups
+1111A0,Oilseed farming,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.032185,0.063820,0.032185,sum of groups
+1111B0,Grain farming,a,refined_petroleum,324110,0.038043,0.058829,0.038043,
+1111B0,Grain farming,a,crude_oil_gas_extraction,211000,0.000000,0.004204,0.000000,
+1111B0,Grain farming,a,gas_distribution,221200,0.005632,0.007847,0.005632,
+1111B0,Grain farming,a,electricity,221100,0.003524,0.014735,0.003524,
+1111B0,Grain farming,a,fertilizer,325310,0.062334,0.079208,0.062334,
+1111B0,Grain farming,a,plastics_resin,325211,0.000000,0.003756,0.000000,
+1111B0,Grain farming,a,paper_packaging,322210 322220,0.000035,0.003056,0.000035,computed with paper packaging added to the exogenous set
+1111B0,Grain farming,a,fuel,324110 211000,0.038043,0.063033,0.038043,sum of groups
+1111B0,Grain farming,a,gas,221200,0.005632,0.007847,0.005632,sum of groups
+1111B0,Grain farming,a,petrochemical,325211,0.000000,0.003756,0.000000,sum of groups
+1111B0,Grain farming,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.109533,0.168579,0.109533,sum of groups
+1111B0,Grain farming,b,refined_petroleum,324110,0.038043,0.054621,0.038043,
+1111B0,Grain farming,b,crude_oil_gas_extraction,211000,0.000000,0.004176,0.000000,
+1111B0,Grain farming,b,gas_distribution,221200,0.005632,0.007717,0.005632,
+1111B0,Grain farming,b,electricity,221100,0.003524,0.014028,0.003524,
+1111B0,Grain farming,b,fertilizer,325310,0.062334,0.079197,0.062334,
+1111B0,Grain farming,b,plastics_resin,325211,0.000000,0.003649,0.000000,
+1111B0,Grain farming,b,truck,484000,0.020835,0.031210,0.020835,
+1111B0,Grain farming,b,rail,482000,0.013942,0.018852,0.013942,
+1111B0,Grain farming,b,water,483000,0.004613,0.005762,0.004613,
+1111B0,Grain farming,b,air,481000,0.000639,0.003733,0.000639,
+1111B0,Grain farming,b,paper_packaging,322210 322220,0.000035,0.002939,0.000035,computed with paper packaging added to the exogenous set
+1111B0,Grain farming,b,fuel,324110 211000,0.038043,0.058797,0.038043,sum of groups
+1111B0,Grain farming,b,gas,221200,0.005632,0.007717,0.005632,sum of groups
+1111B0,Grain farming,b,petrochemical,325211,0.000000,0.003649,0.000000,sum of groups
+1111B0,Grain farming,b,freight,484000 482000 483000 481000,0.040030,0.059557,0.040030,sum of groups
+1111B0,Grain farming,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.109533,0.163388,0.109533,sum of groups
+1111B0,Grain farming,p,refined_petroleum,324110,0.038043,0.058794,0.038043,
+1111B0,Grain farming,p,crude_oil_gas_extraction,211000,0.000000,0.004248,0.000000,
+1111B0,Grain farming,p,gas_distribution,221200,0.005632,0.007836,0.005632,
+1111B0,Grain farming,p,electricity,221100,0.003524,0.014495,0.003524,
+1111B0,Grain farming,p,fertilizer,325310,0.062334,0.079205,0.062334,
+1111B0,Grain farming,p,plastics_packaging_film,326110,0.000069,0.001109,0.000069,
+1111B0,Grain farming,p,plastics_bottles,326160,0.000000,0.000845,0.000000,
+1111B0,Grain farming,p,plastics_other,326120 326130 326140 326150 326190,0.001987,0.007215,0.001987,
+1111B0,Grain farming,p,paper_packaging,322210 322220,0.000035,0.002882,0.000035,computed with paper packaging added to the exogenous set
+1111B0,Grain farming,p,fuel,324110 211000,0.038043,0.063043,0.038043,sum of groups
+1111B0,Grain farming,p,gas,221200,0.005632,0.007836,0.005632,sum of groups
+1111B0,Grain farming,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.002056,0.009168,0.002056,sum of groups
+1111B0,Grain farming,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.111589,0.173747,0.111589,sum of groups
+111200,Vegetable and melon farming,a,refined_petroleum,324110,0.020047,0.030206,0.020047,
+111200,Vegetable and melon farming,a,crude_oil_gas_extraction,211000,0.000000,0.003230,0.000000,
+111200,Vegetable and melon farming,a,gas_distribution,221200,0.001223,0.002152,0.001223,
+111200,Vegetable and melon farming,a,electricity,221100,0.016909,0.024394,0.016909,
+111200,Vegetable and melon farming,a,fertilizer,325310,0.041582,0.048515,0.041582,
+111200,Vegetable and melon farming,a,plastics_resin,325211,0.000000,0.002866,0.000000,
+111200,Vegetable and melon farming,a,paper_packaging,322210 322220,0.011698,0.014215,0.011698,computed with paper packaging added to the exogenous set
+111200,Vegetable and melon farming,a,fuel,324110 211000,0.020047,0.033436,0.020047,sum of groups
+111200,Vegetable and melon farming,a,gas,221200,0.001223,0.002152,0.001223,sum of groups
+111200,Vegetable and melon farming,a,petrochemical,325211,0.000000,0.002866,0.000000,sum of groups
+111200,Vegetable and melon farming,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.079762,0.111363,0.079762,sum of groups
+111200,Vegetable and melon farming,b,refined_petroleum,324110,0.020047,0.028703,0.020047,
+111200,Vegetable and melon farming,b,crude_oil_gas_extraction,211000,0.000000,0.003220,0.000000,
+111200,Vegetable and melon farming,b,gas_distribution,221200,0.001223,0.002105,0.001223,
+111200,Vegetable and melon farming,b,electricity,221100,0.016909,0.024115,0.016909,
+111200,Vegetable and melon farming,b,fertilizer,325310,0.041582,0.048512,0.041582,
+111200,Vegetable and melon farming,b,plastics_resin,325211,0.000000,0.002827,0.000000,
+111200,Vegetable and melon farming,b,truck,484000,0.008136,0.013789,0.008136,
+111200,Vegetable and melon farming,b,rail,482000,0.002340,0.004660,0.002340,
+111200,Vegetable and melon farming,b,water,483000,0.000532,0.000848,0.000532,
+111200,Vegetable and melon farming,b,air,481000,0.000160,0.002137,0.000160,
+111200,Vegetable and melon farming,b,paper_packaging,322210 322220,0.011698,0.014174,0.011698,computed with paper packaging added to the exogenous set
+111200,Vegetable and melon farming,b,fuel,324110 211000,0.020047,0.031923,0.020047,sum of groups
+111200,Vegetable and melon farming,b,gas,221200,0.001223,0.002105,0.001223,sum of groups
+111200,Vegetable and melon farming,b,petrochemical,325211,0.000000,0.002827,0.000000,sum of groups
+111200,Vegetable and melon farming,b,freight,484000 482000 483000 481000,0.011167,0.021434,0.011167,sum of groups
+111200,Vegetable and melon farming,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.079762,0.109483,0.079762,sum of groups
+111200,Vegetable and melon farming,p,refined_petroleum,324110,0.020047,0.030196,0.020047,
+111200,Vegetable and melon farming,p,crude_oil_gas_extraction,211000,0.000000,0.003284,0.000000,
+111200,Vegetable and melon farming,p,gas_distribution,221200,0.001223,0.002147,0.001223,
+111200,Vegetable and melon farming,p,electricity,221100,0.016909,0.024247,0.016909,
+111200,Vegetable and melon farming,p,fertilizer,325310,0.041582,0.048515,0.041582,
+111200,Vegetable and melon farming,p,plastics_packaging_film,326110,0.000585,0.001666,0.000585,
+111200,Vegetable and melon farming,p,plastics_bottles,326160,0.000000,0.000658,0.000000,
+111200,Vegetable and melon farming,p,plastics_other,326120 326130 326140 326150 326190,0.000000,0.003713,0.000000,
+111200,Vegetable and melon farming,p,paper_packaging,322210 322220,0.011698,0.014105,0.011698,computed with paper packaging added to the exogenous set
+111200,Vegetable and melon farming,p,fuel,324110 211000,0.020047,0.033480,0.020047,sum of groups
+111200,Vegetable and melon farming,p,gas,221200,0.001223,0.002147,0.001223,sum of groups
+111200,Vegetable and melon farming,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.000585,0.006037,0.000585,sum of groups
+111200,Vegetable and melon farming,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.080347,0.114426,0.080347,sum of groups
+111300,Fruit and tree nut farming,a,refined_petroleum,324110,0.009246,0.015677,0.009246,
+111300,Fruit and tree nut farming,a,crude_oil_gas_extraction,211000,0.000000,0.001975,0.000000,
+111300,Fruit and tree nut farming,a,gas_distribution,221200,0.001969,0.002589,0.001969,
+111300,Fruit and tree nut farming,a,electricity,221100,0.011049,0.015579,0.011049,
+111300,Fruit and tree nut farming,a,fertilizer,325310,0.017525,0.022965,0.017525,
+111300,Fruit and tree nut farming,a,plastics_resin,325211,0.000000,0.001712,0.000000,
+111300,Fruit and tree nut farming,a,paper_packaging,322210 322220,0.007677,0.009144,0.007677,computed with paper packaging added to the exogenous set
+111300,Fruit and tree nut farming,a,fuel,324110 211000,0.009246,0.017652,0.009246,sum of groups
+111300,Fruit and tree nut farming,a,gas,221200,0.001969,0.002589,0.001969,sum of groups
+111300,Fruit and tree nut farming,a,petrochemical,325211,0.000000,0.001712,0.000000,sum of groups
+111300,Fruit and tree nut farming,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.039789,0.060497,0.039789,sum of groups
+111300,Fruit and tree nut farming,b,refined_petroleum,324110,0.009246,0.014754,0.009246,
+111300,Fruit and tree nut farming,b,crude_oil_gas_extraction,211000,0.000000,0.001969,0.000000,
+111300,Fruit and tree nut farming,b,gas_distribution,221200,0.001969,0.002559,0.001969,
+111300,Fruit and tree nut farming,b,electricity,221100,0.011049,0.015402,0.011049,
+111300,Fruit and tree nut farming,b,fertilizer,325310,0.017525,0.022963,0.017525,
+111300,Fruit and tree nut farming,b,plastics_resin,325211,0.000000,0.001688,0.000000,
+111300,Fruit and tree nut farming,b,truck,484000,0.005207,0.008970,0.005207,
+111300,Fruit and tree nut farming,b,rail,482000,0.000901,0.002397,0.000901,
+111300,Fruit and tree nut farming,b,water,483000,0.000300,0.000516,0.000300,
+111300,Fruit and tree nut farming,b,air,481000,0.000100,0.001305,0.000100,
+111300,Fruit and tree nut farming,b,paper_packaging,322210 322220,0.007677,0.009119,0.007677,computed with paper packaging added to the exogenous set
+111300,Fruit and tree nut farming,b,fuel,324110 211000,0.009246,0.016723,0.009246,sum of groups
+111300,Fruit and tree nut farming,b,gas,221200,0.001969,0.002559,0.001969,sum of groups
+111300,Fruit and tree nut farming,b,petrochemical,325211,0.000000,0.001688,0.000000,sum of groups
+111300,Fruit and tree nut farming,b,freight,484000 482000 483000 481000,0.006509,0.013187,0.006509,sum of groups
+111300,Fruit and tree nut farming,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.039789,0.059335,0.039789,sum of groups
+111300,Fruit and tree nut farming,p,refined_petroleum,324110,0.009246,0.015674,0.009246,
+111300,Fruit and tree nut farming,p,crude_oil_gas_extraction,211000,0.000000,0.002013,0.000000,
+111300,Fruit and tree nut farming,p,gas_distribution,221200,0.001969,0.002587,0.001969,
+111300,Fruit and tree nut farming,p,electricity,221100,0.011049,0.015497,0.011049,
+111300,Fruit and tree nut farming,p,fertilizer,325310,0.017525,0.022966,0.017525,
+111300,Fruit and tree nut farming,p,plastics_packaging_film,326110,0.000067,0.000761,0.000067,
+111300,Fruit and tree nut farming,p,plastics_bottles,326160,0.000000,0.000401,0.000000,
+111300,Fruit and tree nut farming,p,plastics_other,326120 326130 326140 326150 326190,0.000000,0.002307,0.000000,
+111300,Fruit and tree nut farming,p,paper_packaging,322210 322220,0.007677,0.009082,0.007677,computed with paper packaging added to the exogenous set
+111300,Fruit and tree nut farming,p,fuel,324110 211000,0.009246,0.017687,0.009246,sum of groups
+111300,Fruit and tree nut farming,p,gas,221200,0.001969,0.002587,0.001969,sum of groups
+111300,Fruit and tree nut farming,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.000067,0.003470,0.000067,sum of groups
+111300,Fruit and tree nut farming,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.039856,0.062206,0.039856,sum of groups
+111400,"Greenhouse, nursery, and floriculture production",a,refined_petroleum,324110,0.033647,0.044244,0.033692,
+111400,"Greenhouse, nursery, and floriculture production",a,crude_oil_gas_extraction,211000,0.000000,0.001246,0.000000,
+111400,"Greenhouse, nursery, and floriculture production",a,gas_distribution,221200,0.008710,0.010529,0.008722,
+111400,"Greenhouse, nursery, and floriculture production",a,electricity,221100,0.003733,0.009166,0.003738,
+111400,"Greenhouse, nursery, and floriculture production",a,fertilizer,325310,0.024885,0.031570,0.024920,
+111400,"Greenhouse, nursery, and floriculture production",a,plastics_resin,325211,0.000000,0.005526,0.000000,
+111400,"Greenhouse, nursery, and floriculture production",a,paper_packaging,322210 322220,0.000000,0.001677,0.000000,computed with paper packaging added to the exogenous set
+111400,"Greenhouse, nursery, and floriculture production",a,fuel,324110 211000,0.033647,0.045490,0.033692,sum of groups
+111400,"Greenhouse, nursery, and floriculture production",a,gas,221200,0.008710,0.010529,0.008722,sum of groups
+111400,"Greenhouse, nursery, and floriculture production",a,petrochemical,325211,0.000000,0.005526,0.000000,sum of groups
+111400,"Greenhouse, nursery, and floriculture production",a,total_hormuz,324110 211000 221200 221100 325310 325211,0.070975,0.102282,0.071073,sum of groups
+111400,"Greenhouse, nursery, and floriculture production",b,refined_petroleum,324110,0.033647,0.042389,0.033692,
+111400,"Greenhouse, nursery, and floriculture production",b,crude_oil_gas_extraction,211000,0.000000,0.001233,0.000000,
+111400,"Greenhouse, nursery, and floriculture production",b,gas_distribution,221200,0.008710,0.010462,0.008722,
+111400,"Greenhouse, nursery, and floriculture production",b,electricity,221100,0.003733,0.008772,0.003738,
+111400,"Greenhouse, nursery, and floriculture production",b,fertilizer,325310,0.024885,0.031566,0.024920,
+111400,"Greenhouse, nursery, and floriculture production",b,plastics_resin,325211,0.000000,0.005475,0.000000,
+111400,"Greenhouse, nursery, and floriculture production",b,truck,484000,0.015452,0.020867,0.015451,
+111400,"Greenhouse, nursery, and floriculture production",b,rail,482000,0.001444,0.002777,0.001445,
+111400,"Greenhouse, nursery, and floriculture production",b,water,483000,0.001145,0.001480,0.001146,
+111400,"Greenhouse, nursery, and floriculture production",b,air,481000,0.000349,0.001786,0.000349,
+111400,"Greenhouse, nursery, and floriculture production",b,paper_packaging,322210 322220,0.000000,0.001621,0.000000,computed with paper packaging added to the exogenous set
+111400,"Greenhouse, nursery, and floriculture production",b,fuel,324110 211000,0.033647,0.043623,0.033692,sum of groups
+111400,"Greenhouse, nursery, and floriculture production",b,gas,221200,0.008710,0.010462,0.008722,sum of groups
+111400,"Greenhouse, nursery, and floriculture production",b,petrochemical,325211,0.000000,0.005475,0.000000,sum of groups
+111400,"Greenhouse, nursery, and floriculture production",b,freight,484000 482000 483000 481000,0.018390,0.026910,0.018391,sum of groups
+111400,"Greenhouse, nursery, and floriculture production",b,total_hormuz,324110 211000 221200 221100 325310 325211,0.070975,0.099897,0.071073,sum of groups
+111400,"Greenhouse, nursery, and floriculture production",p,refined_petroleum,324110,0.033647,0.044077,0.033692,
+111400,"Greenhouse, nursery, and floriculture production",p,crude_oil_gas_extraction,211000,0.000000,0.001196,0.000000,
+111400,"Greenhouse, nursery, and floriculture production",p,gas_distribution,221200,0.008710,0.010485,0.008722,
+111400,"Greenhouse, nursery, and floriculture production",p,electricity,221100,0.003733,0.008527,0.003738,
+111400,"Greenhouse, nursery, and floriculture production",p,fertilizer,325310,0.024885,0.031556,0.024920,
+111400,"Greenhouse, nursery, and floriculture production",p,plastics_packaging_film,326110,0.000946,0.001584,0.000947,
+111400,"Greenhouse, nursery, and floriculture production",p,plastics_bottles,326160,0.000000,0.000247,0.000000,
+111400,"Greenhouse, nursery, and floriculture production",p,plastics_other,326120 326130 326140 326150 326190,0.014931,0.019405,0.014952,
+111400,"Greenhouse, nursery, and floriculture production",p,paper_packaging,322210 322220,0.000000,0.001184,0.000000,computed with paper packaging added to the exogenous set
+111400,"Greenhouse, nursery, and floriculture production",p,fuel,324110 211000,0.033647,0.045273,0.033692,sum of groups
+111400,"Greenhouse, nursery, and floriculture production",p,gas,221200,0.008710,0.010485,0.008722,sum of groups
+111400,"Greenhouse, nursery, and floriculture production",p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.015877,0.021236,0.015899,sum of groups
+111400,"Greenhouse, nursery, and floriculture production",p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.086852,0.117077,0.086972,sum of groups
+111900,Other crop farming,a,refined_petroleum,324110,0.039172,0.052448,0.039172,
+111900,Other crop farming,a,crude_oil_gas_extraction,211000,0.000000,0.006047,0.000000,
+111900,Other crop farming,a,gas_distribution,221200,0.004628,0.006087,0.004628,
+111900,Other crop farming,a,electricity,221100,0.014751,0.023798,0.014751,
+111900,Other crop farming,a,fertilizer,325310,0.025437,0.033280,0.025437,
+111900,Other crop farming,a,plastics_resin,325211,0.000000,0.003192,0.000000,
+111900,Other crop farming,a,paper_packaging,322210 322220,0.000828,0.003341,0.000828,computed with paper packaging added to the exogenous set
+111900,Other crop farming,a,fuel,324110 211000,0.039172,0.058496,0.039172,sum of groups
+111900,Other crop farming,a,gas,221200,0.004628,0.006087,0.004628,sum of groups
+111900,Other crop farming,a,petrochemical,325211,0.000000,0.003192,0.000000,sum of groups
+111900,Other crop farming,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.083989,0.124853,0.083989,sum of groups
+111900,Other crop farming,b,refined_petroleum,324110,0.039172,0.050407,0.039172,
+111900,Other crop farming,b,crude_oil_gas_extraction,211000,0.000000,0.006034,0.000000,
+111900,Other crop farming,b,gas_distribution,221200,0.004628,0.006024,0.004628,
+111900,Other crop farming,b,electricity,221100,0.014751,0.023435,0.014751,
+111900,Other crop farming,b,fertilizer,325310,0.025437,0.033275,0.025437,
+111900,Other crop farming,b,plastics_resin,325211,0.000000,0.003140,0.000000,
+111900,Other crop farming,b,truck,484000,0.010386,0.017322,0.010386,
+111900,Other crop farming,b,rail,482000,0.003763,0.006805,0.003763,
+111900,Other crop farming,b,water,483000,0.001242,0.001782,0.001242,
+111900,Other crop farming,b,air,481000,0.000564,0.002885,0.000564,
+111900,Other crop farming,b,paper_packaging,322210 322220,0.000828,0.003285,0.000828,computed with paper packaging added to the exogenous set
+111900,Other crop farming,b,fuel,324110 211000,0.039172,0.056441,0.039172,sum of groups
+111900,Other crop farming,b,gas,221200,0.004628,0.006024,0.004628,sum of groups
+111900,Other crop farming,b,petrochemical,325211,0.000000,0.003140,0.000000,sum of groups
+111900,Other crop farming,b,freight,484000 482000 483000 481000,0.015955,0.028794,0.015955,sum of groups
+111900,Other crop farming,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.083989,0.122315,0.083989,sum of groups
+111900,Other crop farming,p,refined_petroleum,324110,0.039172,0.052429,0.039172,
+111900,Other crop farming,p,crude_oil_gas_extraction,211000,0.000000,0.006099,0.000000,
+111900,Other crop farming,p,gas_distribution,221200,0.004628,0.006080,0.004628,
+111900,Other crop farming,p,electricity,221100,0.014751,0.023609,0.014751,
+111900,Other crop farming,p,fertilizer,325310,0.025437,0.033279,0.025437,
+111900,Other crop farming,p,plastics_packaging_film,326110,0.000188,0.000964,0.000188,
+111900,Other crop farming,p,plastics_bottles,326160,0.000000,0.000786,0.000000,
+111900,Other crop farming,p,plastics_other,326120 326130 326140 326150 326190,0.001468,0.005631,0.001468,
+111900,Other crop farming,p,paper_packaging,322210 322220,0.000828,0.003197,0.000828,computed with paper packaging added to the exogenous set
+111900,Other crop farming,p,fuel,324110 211000,0.039172,0.058528,0.039172,sum of groups
+111900,Other crop farming,p,gas,221200,0.004628,0.006080,0.004628,sum of groups
+111900,Other crop farming,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.001656,0.007382,0.001656,sum of groups
+111900,Other crop farming,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.085644,0.128879,0.085644,sum of groups
+112120,Dairy cattle and milk production,a,refined_petroleum,324110,0.028777,0.044379,0.028777,
+112120,Dairy cattle and milk production,a,crude_oil_gas_extraction,211000,0.000000,0.002105,0.000000,
+112120,Dairy cattle and milk production,a,gas_distribution,221200,0.001842,0.003883,0.001842,
+112120,Dairy cattle and milk production,a,electricity,221100,0.026493,0.038351,0.026493,
+112120,Dairy cattle and milk production,a,fertilizer,325310,0.010535,0.019761,0.010535,
+112120,Dairy cattle and milk production,a,plastics_resin,325211,0.000000,0.003348,0.000000,
+112120,Dairy cattle and milk production,a,paper_packaging,322210 322220,0.000000,0.004646,0.000000,computed with paper packaging added to the exogenous set
+112120,Dairy cattle and milk production,a,fuel,324110 211000,0.028777,0.046484,0.028777,sum of groups
+112120,Dairy cattle and milk production,a,gas,221200,0.001842,0.003883,0.001842,sum of groups
+112120,Dairy cattle and milk production,a,petrochemical,325211,0.000000,0.003348,0.000000,sum of groups
+112120,Dairy cattle and milk production,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.067648,0.111827,0.067648,sum of groups
+112120,Dairy cattle and milk production,b,refined_petroleum,324110,0.028777,0.040269,0.028777,
+112120,Dairy cattle and milk production,b,crude_oil_gas_extraction,211000,0.000000,0.002076,0.000000,
+112120,Dairy cattle and milk production,b,gas_distribution,221200,0.001842,0.003748,0.001842,
+112120,Dairy cattle and milk production,b,electricity,221100,0.026493,0.037585,0.026493,
+112120,Dairy cattle and milk production,b,fertilizer,325310,0.010535,0.019751,0.010535,
+112120,Dairy cattle and milk production,b,plastics_resin,325211,0.000000,0.003239,0.000000,
+112120,Dairy cattle and milk production,b,truck,484000,0.018112,0.037045,0.018112,
+112120,Dairy cattle and milk production,b,rail,482000,0.006072,0.014800,0.006072,
+112120,Dairy cattle and milk production,b,water,483000,0.001713,0.003960,0.001713,
+112120,Dairy cattle and milk production,b,air,481000,0.000130,0.003476,0.000130,
+112120,Dairy cattle and milk production,b,paper_packaging,322210 322220,0.000000,0.004527,0.000000,computed with paper packaging added to the exogenous set
+112120,Dairy cattle and milk production,b,fuel,324110 211000,0.028777,0.042345,0.028777,sum of groups
+112120,Dairy cattle and milk production,b,gas,221200,0.001842,0.003748,0.001842,sum of groups
+112120,Dairy cattle and milk production,b,petrochemical,325211,0.000000,0.003239,0.000000,sum of groups
+112120,Dairy cattle and milk production,b,freight,484000 482000 483000 481000,0.026026,0.059281,0.026026,sum of groups
+112120,Dairy cattle and milk production,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.067648,0.106669,0.067648,sum of groups
+112120,Dairy cattle and milk production,p,refined_petroleum,324110,0.028777,0.044358,0.028777,
+112120,Dairy cattle and milk production,p,crude_oil_gas_extraction,211000,0.000000,0.002161,0.000000,
+112120,Dairy cattle and milk production,p,gas_distribution,221200,0.001842,0.003875,0.001842,
+112120,Dairy cattle and milk production,p,electricity,221100,0.026493,0.038161,0.026493,
+112120,Dairy cattle and milk production,p,fertilizer,325310,0.010535,0.019760,0.010535,
+112120,Dairy cattle and milk production,p,plastics_packaging_film,326110,0.000000,0.001802,0.000000,
+112120,Dairy cattle and milk production,p,plastics_bottles,326160,0.000000,0.000499,0.000000,
+112120,Dairy cattle and milk production,p,plastics_other,326120 326130 326140 326150 326190,0.000000,0.005395,0.000000,
+112120,Dairy cattle and milk production,p,paper_packaging,322210 322220,0.000000,0.004488,0.000000,computed with paper packaging added to the exogenous set
+112120,Dairy cattle and milk production,p,fuel,324110 211000,0.028777,0.046518,0.028777,sum of groups
+112120,Dairy cattle and milk production,p,gas,221200,0.001842,0.003875,0.001842,sum of groups
+112120,Dairy cattle and milk production,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.000000,0.007696,0.000000,sum of groups
+112120,Dairy cattle and milk production,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.067648,0.116009,0.067648,sum of groups
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",a,refined_petroleum,324110,0.009619,0.029265,0.009619,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",a,crude_oil_gas_extraction,211000,0.000000,0.001320,0.000000,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",a,gas_distribution,221200,0.001601,0.004083,0.001601,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",a,electricity,221100,0.002124,0.011460,0.002124,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",a,fertilizer,325310,0.000000,0.009185,0.000000,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",a,plastics_resin,325211,0.000000,0.002407,0.000000,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",a,paper_packaging,322210 322220,0.000000,0.002754,0.000000,computed with paper packaging added to the exogenous set
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",a,fuel,324110 211000,0.009619,0.030585,0.009619,sum of groups
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",a,gas,221200,0.001601,0.004083,0.001601,sum of groups
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",a,petrochemical,325211,0.000000,0.002407,0.000000,sum of groups
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",a,total_hormuz,324110 211000 221200 221100 325310 325211,0.013344,0.057720,0.013344,sum of groups
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",b,refined_petroleum,324110,0.009619,0.023846,0.009619,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",b,crude_oil_gas_extraction,211000,0.000000,0.001281,0.000000,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",b,gas_distribution,221200,0.001601,0.003884,0.001601,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",b,electricity,221100,0.002124,0.010286,0.002124,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",b,fertilizer,325310,0.000000,0.009173,0.000000,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",b,plastics_resin,325211,0.000000,0.002250,0.000000,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",b,truck,484000,0.032606,0.062060,0.032606,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",b,rail,482000,0.004350,0.012460,0.004350,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",b,water,483000,0.001556,0.003944,0.001556,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",b,air,481000,0.000068,0.002191,0.000068,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",b,paper_packaging,322210 322220,0.000000,0.002586,0.000000,computed with paper packaging added to the exogenous set
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",b,fuel,324110 211000,0.009619,0.025126,0.009619,sum of groups
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",b,gas,221200,0.001601,0.003884,0.001601,sum of groups
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",b,petrochemical,325211,0.000000,0.002250,0.000000,sum of groups
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",b,freight,484000 482000 483000 481000,0.038579,0.080655,0.038579,sum of groups
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",b,total_hormuz,324110 211000 221200 221100 325310 325211,0.013344,0.050718,0.013344,sum of groups
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",p,refined_petroleum,324110,0.009619,0.029229,0.009619,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",p,crude_oil_gas_extraction,211000,0.000000,0.001328,0.000000,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",p,gas_distribution,221200,0.001601,0.004073,0.001601,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",p,electricity,221100,0.002124,0.011286,0.002124,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",p,fertilizer,325310,0.000000,0.009181,0.000000,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",p,plastics_packaging_film,326110,0.000000,0.001216,0.000000,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",p,plastics_bottles,326160,0.000000,0.000289,0.000000,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",p,plastics_other,326120 326130 326140 326150 326190,0.000909,0.004960,0.000909,
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",p,paper_packaging,322210 322220,0.000000,0.002630,0.000000,computed with paper packaging added to the exogenous set
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",p,fuel,324110 211000,0.009619,0.030557,0.009619,sum of groups
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",p,gas,221200,0.001601,0.004073,0.001601,sum of groups
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.000909,0.006466,0.000909,sum of groups
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.014253,0.061564,0.014253,sum of groups
+112300,Poultry and egg production,a,refined_petroleum,324110,0.013104,0.035923,0.013104,
+112300,Poultry and egg production,a,crude_oil_gas_extraction,211000,0.000000,0.001820,0.000000,
+112300,Poultry and egg production,a,gas_distribution,221200,0.004084,0.007459,0.004084,
+112300,Poultry and egg production,a,electricity,221100,0.005295,0.021145,0.005295,
+112300,Poultry and egg production,a,fertilizer,325310,0.000000,0.012260,0.000000,
+112300,Poultry and egg production,a,plastics_resin,325211,0.000000,0.003265,0.000000,
+112300,Poultry and egg production,a,paper_packaging,322210 322220,0.000000,0.006353,0.000000,computed with paper packaging added to the exogenous set
+112300,Poultry and egg production,a,fuel,324110 211000,0.013104,0.037743,0.013104,sum of groups
+112300,Poultry and egg production,a,gas,221200,0.004084,0.007459,0.004084,sum of groups
+112300,Poultry and egg production,a,petrochemical,325211,0.000000,0.003265,0.000000,sum of groups
+112300,Poultry and egg production,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.022482,0.081872,0.022482,sum of groups
+112300,Poultry and egg production,b,refined_petroleum,324110,0.013104,0.029145,0.013104,
+112300,Poultry and egg production,b,crude_oil_gas_extraction,211000,0.000000,0.001772,0.000000,
+112300,Poultry and egg production,b,gas_distribution,221200,0.004084,0.007234,0.004084,
+112300,Poultry and egg production,b,electricity,221100,0.005295,0.019853,0.005295,
+112300,Poultry and egg production,b,fertilizer,325310,0.000000,0.012243,0.000000,
+112300,Poultry and egg production,b,plastics_resin,325211,0.000000,0.003081,0.000000,
+112300,Poultry and egg production,b,truck,484000,0.030515,0.063082,0.030515,
+112300,Poultry and egg production,b,rail,482000,0.009065,0.026041,0.009065,
+112300,Poultry and egg production,b,water,483000,0.001795,0.006046,0.001795,
+112300,Poultry and egg production,b,air,481000,0.000090,0.003946,0.000090,
+112300,Poultry and egg production,b,paper_packaging,322210 322220,0.000000,0.006154,0.000000,computed with paper packaging added to the exogenous set
+112300,Poultry and egg production,b,fuel,324110 211000,0.013104,0.030917,0.013104,sum of groups
+112300,Poultry and egg production,b,gas,221200,0.004084,0.007234,0.004084,sum of groups
+112300,Poultry and egg production,b,petrochemical,325211,0.000000,0.003081,0.000000,sum of groups
+112300,Poultry and egg production,b,freight,484000 482000 483000 481000,0.041465,0.099115,0.041465,sum of groups
+112300,Poultry and egg production,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.022482,0.073327,0.022482,sum of groups
+112300,Poultry and egg production,p,refined_petroleum,324110,0.013104,0.035872,0.013104,
+112300,Poultry and egg production,p,crude_oil_gas_extraction,211000,0.000000,0.001834,0.000000,
+112300,Poultry and egg production,p,gas_distribution,221200,0.004084,0.007444,0.004084,
+112300,Poultry and egg production,p,electricity,221100,0.005295,0.020902,0.005295,
+112300,Poultry and egg production,p,fertilizer,325310,0.000000,0.012255,0.000000,
+112300,Poultry and egg production,p,plastics_packaging_film,326110,0.000000,0.002413,0.000000,
+112300,Poultry and egg production,p,plastics_bottles,326160,0.000000,0.000521,0.000000,
+112300,Poultry and egg production,p,plastics_other,326120 326130 326140 326150 326190,0.000000,0.005963,0.000000,
+112300,Poultry and egg production,p,paper_packaging,322210 322220,0.000000,0.006164,0.000000,computed with paper packaging added to the exogenous set
+112300,Poultry and egg production,p,fuel,324110 211000,0.013104,0.037707,0.013104,sum of groups
+112300,Poultry and egg production,p,gas,221200,0.004084,0.007444,0.004084,sum of groups
+112300,Poultry and egg production,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.000000,0.008897,0.000000,sum of groups
+112300,Poultry and egg production,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.022482,0.087204,0.022482,sum of groups
+112A00,"Animal production, except cattle and poultry and eggs",a,refined_petroleum,324110,0.007496,0.013142,0.007356,
+112A00,"Animal production, except cattle and poultry and eggs",a,crude_oil_gas_extraction,211000,0.000000,0.000566,0.000000,
+112A00,"Animal production, except cattle and poultry and eggs",a,gas_distribution,221200,0.001113,0.001802,0.001106,
+112A00,"Animal production, except cattle and poultry and eggs",a,electricity,221100,0.004564,0.008712,0.004575,
+112A00,"Animal production, except cattle and poultry and eggs",a,fertilizer,325310,0.000014,0.002518,0.000000,
+112A00,"Animal production, except cattle and poultry and eggs",a,plastics_resin,325211,0.000000,0.000981,0.000000,
+112A00,"Animal production, except cattle and poultry and eggs",a,paper_packaging,322210 322220,0.000003,0.001370,0.000000,computed with paper packaging added to the exogenous set
+112A00,"Animal production, except cattle and poultry and eggs",a,fuel,324110 211000,0.007496,0.013708,0.007356,sum of groups
+112A00,"Animal production, except cattle and poultry and eggs",a,gas,221200,0.001113,0.001802,0.001106,sum of groups
+112A00,"Animal production, except cattle and poultry and eggs",a,petrochemical,325211,0.000000,0.000981,0.000000,sum of groups
+112A00,"Animal production, except cattle and poultry and eggs",a,total_hormuz,324110 211000 221200 221100 325310 325211,0.013187,0.027722,0.013037,sum of groups
+112A00,"Animal production, except cattle and poultry and eggs",b,refined_petroleum,324110,0.007496,0.011470,0.007356,
+112A00,"Animal production, except cattle and poultry and eggs",b,crude_oil_gas_extraction,211000,0.000000,0.000554,0.000000,
+112A00,"Animal production, except cattle and poultry and eggs",b,gas_distribution,221200,0.001113,0.001742,0.001106,
+112A00,"Animal production, except cattle and poultry and eggs",b,electricity,221100,0.004564,0.008357,0.004575,
+112A00,"Animal production, except cattle and poultry and eggs",b,fertilizer,325310,0.000014,0.002514,0.000000,
+112A00,"Animal production, except cattle and poultry and eggs",b,plastics_resin,325211,0.000000,0.000933,0.000000,
+112A00,"Animal production, except cattle and poultry and eggs",b,truck,484000,0.012037,0.018797,0.012080,
+112A00,"Animal production, except cattle and poultry and eggs",b,rail,482000,0.001016,0.003744,0.001017,
+112A00,"Animal production, except cattle and poultry and eggs",b,water,483000,0.000299,0.001009,0.000299,
+112A00,"Animal production, except cattle and poultry and eggs",b,air,481000,0.000041,0.001142,0.000030,
+112A00,"Animal production, except cattle and poultry and eggs",b,paper_packaging,322210 322220,0.000003,0.001319,0.000000,computed with paper packaging added to the exogenous set
+112A00,"Animal production, except cattle and poultry and eggs",b,fuel,324110 211000,0.007496,0.012024,0.007356,sum of groups
+112A00,"Animal production, except cattle and poultry and eggs",b,gas,221200,0.001113,0.001742,0.001106,sum of groups
+112A00,"Animal production, except cattle and poultry and eggs",b,petrochemical,325211,0.000000,0.000933,0.000000,sum of groups
+112A00,"Animal production, except cattle and poultry and eggs",b,freight,484000 482000 483000 481000,0.013393,0.024692,0.013426,sum of groups
+112A00,"Animal production, except cattle and poultry and eggs",b,total_hormuz,324110 211000 221200 221100 325310 325211,0.013187,0.025570,0.013037,sum of groups
+112A00,"Animal production, except cattle and poultry and eggs",p,refined_petroleum,324110,0.007496,0.013133,0.007356,
+112A00,"Animal production, except cattle and poultry and eggs",p,crude_oil_gas_extraction,211000,0.000000,0.000580,0.000000,
+112A00,"Animal production, except cattle and poultry and eggs",p,gas_distribution,221200,0.001113,0.001799,0.001106,
+112A00,"Animal production, except cattle and poultry and eggs",p,electricity,221100,0.004564,0.008652,0.004575,
+112A00,"Animal production, except cattle and poultry and eggs",p,fertilizer,325310,0.000014,0.002518,0.000000,
+112A00,"Animal production, except cattle and poultry and eggs",p,plastics_packaging_film,326110,0.000001,0.000543,0.000000,
+112A00,"Animal production, except cattle and poultry and eggs",p,plastics_bottles,326160,0.000000,0.000136,0.000000,
+112A00,"Animal production, except cattle and poultry and eggs",p,plastics_other,326120 326130 326140 326150 326190,0.000002,0.001697,0.000000,
+112A00,"Animal production, except cattle and poultry and eggs",p,paper_packaging,322210 322220,0.000003,0.001321,0.000000,computed with paper packaging added to the exogenous set
+112A00,"Animal production, except cattle and poultry and eggs",p,fuel,324110 211000,0.007496,0.013713,0.007356,sum of groups
+112A00,"Animal production, except cattle and poultry and eggs",p,gas,221200,0.001113,0.001799,0.001106,sum of groups
+112A00,"Animal production, except cattle and poultry and eggs",p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.000002,0.002376,0.000000,sum of groups
+112A00,"Animal production, except cattle and poultry and eggs",p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.013189,0.029058,0.013037,sum of groups
+114000,"Fishing, hunting and trapping",a,refined_petroleum,324110,0.029195,0.031831,0.028895,
+114000,"Fishing, hunting and trapping",a,crude_oil_gas_extraction,211000,0.000000,0.001704,0.000000,
+114000,"Fishing, hunting and trapping",a,gas_distribution,221200,0.000411,0.000710,0.000336,
+114000,"Fishing, hunting and trapping",a,electricity,221100,0.001047,0.003724,0.001008,
+114000,"Fishing, hunting and trapping",a,fertilizer,325310,0.000106,0.000274,0.000000,
+114000,"Fishing, hunting and trapping",a,plastics_resin,325211,0.000000,0.001899,0.000000,
+114000,"Fishing, hunting and trapping",a,paper_packaging,322210 322220,0.000020,0.001125,0.000000,computed with paper packaging added to the exogenous set
+114000,"Fishing, hunting and trapping",a,fuel,324110 211000,0.029195,0.033535,0.028895,sum of groups
+114000,"Fishing, hunting and trapping",a,gas,221200,0.000411,0.000710,0.000336,sum of groups
+114000,"Fishing, hunting and trapping",a,petrochemical,325211,0.000000,0.001899,0.000000,sum of groups
+114000,"Fishing, hunting and trapping",a,total_hormuz,324110 211000 221200 221100 325310 325211,0.030759,0.040142,0.030239,sum of groups
+114000,"Fishing, hunting and trapping",b,refined_petroleum,324110,0.029195,0.030931,0.028895,
+114000,"Fishing, hunting and trapping",b,crude_oil_gas_extraction,211000,0.000000,0.001697,0.000000,
+114000,"Fishing, hunting and trapping",b,gas_distribution,221200,0.000411,0.000677,0.000336,
+114000,"Fishing, hunting and trapping",b,electricity,221100,0.001047,0.003527,0.001008,
+114000,"Fishing, hunting and trapping",b,fertilizer,325310,0.000106,0.000272,0.000000,
+114000,"Fishing, hunting and trapping",b,plastics_resin,325211,0.000000,0.001874,0.000000,
+114000,"Fishing, hunting and trapping",b,truck,484000,0.008311,0.010702,0.008512,
+114000,"Fishing, hunting and trapping",b,rail,482000,0.000357,0.001088,0.000336,
+114000,"Fishing, hunting and trapping",b,water,483000,0.000333,0.000421,0.000336,
+114000,"Fishing, hunting and trapping",b,air,481000,0.000085,0.000953,0.000000,
+114000,"Fishing, hunting and trapping",b,paper_packaging,322210 322220,0.000020,0.001097,0.000000,computed with paper packaging added to the exogenous set
+114000,"Fishing, hunting and trapping",b,fuel,324110 211000,0.029195,0.032629,0.028895,sum of groups
+114000,"Fishing, hunting and trapping",b,gas,221200,0.000411,0.000677,0.000336,sum of groups
+114000,"Fishing, hunting and trapping",b,petrochemical,325211,0.000000,0.001874,0.000000,sum of groups
+114000,"Fishing, hunting and trapping",b,freight,484000 482000 483000 481000,0.009086,0.013163,0.009184,sum of groups
+114000,"Fishing, hunting and trapping",b,total_hormuz,324110 211000 221200 221100 325310 325211,0.030759,0.038978,0.030239,sum of groups
+114000,"Fishing, hunting and trapping",p,refined_petroleum,324110,0.029195,0.031820,0.028895,
+114000,"Fishing, hunting and trapping",p,crude_oil_gas_extraction,211000,0.000000,0.001736,0.000000,
+114000,"Fishing, hunting and trapping",p,gas_distribution,221200,0.000411,0.000706,0.000336,
+114000,"Fishing, hunting and trapping",p,electricity,221100,0.001047,0.003617,0.001008,
+114000,"Fishing, hunting and trapping",p,fertilizer,325310,0.000106,0.000274,0.000000,
+114000,"Fishing, hunting and trapping",p,plastics_packaging_film,326110,0.000005,0.000504,0.000000,
+114000,"Fishing, hunting and trapping",p,plastics_bottles,326160,0.000000,0.000070,0.000000,
+114000,"Fishing, hunting and trapping",p,plastics_other,326120 326130 326140 326150 326190,0.002610,0.003883,0.002688,
+114000,"Fishing, hunting and trapping",p,paper_packaging,322210 322220,0.000020,0.001041,0.000000,computed with paper packaging added to the exogenous set
+114000,"Fishing, hunting and trapping",p,fuel,324110 211000,0.029195,0.033556,0.028895,sum of groups
+114000,"Fishing, hunting and trapping",p,gas,221200,0.000411,0.000706,0.000336,sum of groups
+114000,"Fishing, hunting and trapping",p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.002615,0.004458,0.002688,sum of groups
+114000,"Fishing, hunting and trapping",p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.033374,0.042611,0.032926,sum of groups
+311111,Dog and cat food manufacturing,a,refined_petroleum,324110,0.000607,0.016874,0.000607,
+311111,Dog and cat food manufacturing,a,crude_oil_gas_extraction,211000,0.000000,0.002680,0.000000,
+311111,Dog and cat food manufacturing,a,gas_distribution,221200,0.001083,0.003433,0.001084,
+311111,Dog and cat food manufacturing,a,electricity,221100,0.006030,0.020314,0.006025,
+311111,Dog and cat food manufacturing,a,fertilizer,325310,0.000000,0.008264,0.000000,
+311111,Dog and cat food manufacturing,a,plastics_resin,325211,0.000000,0.005945,0.000000,
+311111,Dog and cat food manufacturing,a,paper_packaging,322210 322220,0.022025,0.028817,0.022107,computed with paper packaging added to the exogenous set
+311111,Dog and cat food manufacturing,a,fuel,324110 211000,0.000607,0.019554,0.000607,sum of groups
+311111,Dog and cat food manufacturing,a,gas,221200,0.001083,0.003433,0.001084,sum of groups
+311111,Dog and cat food manufacturing,a,petrochemical,325211,0.000000,0.005945,0.000000,sum of groups
+311111,Dog and cat food manufacturing,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.007720,0.057510,0.007716,sum of groups
+311111,Dog and cat food manufacturing,b,refined_petroleum,324110,0.000607,0.011753,0.000607,
+311111,Dog and cat food manufacturing,b,crude_oil_gas_extraction,211000,0.000000,0.002644,0.000000,
+311111,Dog and cat food manufacturing,b,gas_distribution,221200,0.001083,0.003269,0.001084,
+311111,Dog and cat food manufacturing,b,electricity,221100,0.006030,0.019365,0.006025,
+311111,Dog and cat food manufacturing,b,fertilizer,325310,0.000000,0.008251,0.000000,
+311111,Dog and cat food manufacturing,b,plastics_resin,325211,0.000000,0.005808,0.000000,
+311111,Dog and cat food manufacturing,b,truck,484000,0.014202,0.045640,0.014131,
+311111,Dog and cat food manufacturing,b,rail,482000,0.012455,0.021824,0.012397,
+311111,Dog and cat food manufacturing,b,water,483000,0.001757,0.003927,0.001734,
+311111,Dog and cat food manufacturing,b,air,481000,0.000525,0.003438,0.000520,
+311111,Dog and cat food manufacturing,b,paper_packaging,322210 322220,0.022025,0.028672,0.022107,computed with paper packaging added to the exogenous set
+311111,Dog and cat food manufacturing,b,fuel,324110 211000,0.000607,0.014397,0.000607,sum of groups
+311111,Dog and cat food manufacturing,b,gas,221200,0.001083,0.003269,0.001084,sum of groups
+311111,Dog and cat food manufacturing,b,petrochemical,325211,0.000000,0.005808,0.000000,sum of groups
+311111,Dog and cat food manufacturing,b,freight,484000 482000 483000 481000,0.028939,0.074829,0.028782,sum of groups
+311111,Dog and cat food manufacturing,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.007720,0.051090,0.007716,sum of groups
+311111,Dog and cat food manufacturing,p,refined_petroleum,324110,0.000607,0.016789,0.000607,
+311111,Dog and cat food manufacturing,p,crude_oil_gas_extraction,211000,0.000000,0.002687,0.000000,
+311111,Dog and cat food manufacturing,p,gas_distribution,221200,0.001083,0.003409,0.001084,
+311111,Dog and cat food manufacturing,p,electricity,221100,0.006030,0.019913,0.006025,
+311111,Dog and cat food manufacturing,p,fertilizer,325310,0.000000,0.008254,0.000000,
+311111,Dog and cat food manufacturing,p,plastics_packaging_film,326110,0.006352,0.009005,0.006372,
+311111,Dog and cat food manufacturing,p,plastics_bottles,326160,0.000000,0.000750,0.000000,
+311111,Dog and cat food manufacturing,p,plastics_other,326120 326130 326140 326150 326190,0.000132,0.005084,0.000130,
+311111,Dog and cat food manufacturing,p,paper_packaging,322210 322220,0.022025,0.028533,0.022107,computed with paper packaging added to the exogenous set
+311111,Dog and cat food manufacturing,p,fuel,324110 211000,0.000607,0.019476,0.000607,sum of groups
+311111,Dog and cat food manufacturing,p,gas,221200,0.001083,0.003409,0.001084,sum of groups
+311111,Dog and cat food manufacturing,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.006483,0.014838,0.006502,sum of groups
+311111,Dog and cat food manufacturing,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.014203,0.065889,0.014218,sum of groups
+311119,Other animal food manufacturing,a,refined_petroleum,324110,0.000589,0.027955,0.000578,
+311119,Other animal food manufacturing,a,crude_oil_gas_extraction,211000,0.000003,0.003262,0.000000,
+311119,Other animal food manufacturing,a,gas_distribution,221200,0.000901,0.004342,0.000899,
+311119,Other animal food manufacturing,a,electricity,221100,0.007170,0.022699,0.007156,
+311119,Other animal food manufacturing,a,fertilizer,325310,0.000004,0.021062,0.000000,
+311119,Other animal food manufacturing,a,plastics_resin,325211,0.000003,0.004850,0.000000,
+311119,Other animal food manufacturing,a,paper_packaging,322210 322220,0.004638,0.011483,0.004557,computed with paper packaging added to the exogenous set
+311119,Other animal food manufacturing,a,fuel,324110 211000,0.000592,0.031217,0.000578,sum of groups
+311119,Other animal food manufacturing,a,gas,221200,0.000901,0.004342,0.000899,sum of groups
+311119,Other animal food manufacturing,a,petrochemical,325211,0.000003,0.004850,0.000000,sum of groups
+311119,Other animal food manufacturing,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.008670,0.084170,0.008632,sum of groups
+311119,Other animal food manufacturing,b,refined_petroleum,324110,0.000589,0.020486,0.000578,
+311119,Other animal food manufacturing,b,crude_oil_gas_extraction,211000,0.000003,0.003211,0.000000,
+311119,Other animal food manufacturing,b,gas_distribution,221200,0.000901,0.004110,0.000899,
+311119,Other animal food manufacturing,b,electricity,221100,0.007170,0.021428,0.007156,
+311119,Other animal food manufacturing,b,fertilizer,325310,0.000004,0.021042,0.000000,
+311119,Other animal food manufacturing,b,plastics_resin,325211,0.000003,0.004656,0.000000,
+311119,Other animal food manufacturing,b,truck,484000,0.029344,0.056374,0.029395,
+311119,Other animal food manufacturing,b,rail,482000,0.024676,0.036182,0.024710,
+311119,Other animal food manufacturing,b,water,483000,0.006690,0.009587,0.006707,
+311119,Other animal food manufacturing,b,air,481000,0.001503,0.004923,0.001508,
+311119,Other animal food manufacturing,b,paper_packaging,322210 322220,0.004638,0.011273,0.004557,computed with paper packaging added to the exogenous set
+311119,Other animal food manufacturing,b,fuel,324110 211000,0.000592,0.023697,0.000578,sum of groups
+311119,Other animal food manufacturing,b,gas,221200,0.000901,0.004110,0.000899,sum of groups
+311119,Other animal food manufacturing,b,petrochemical,325211,0.000003,0.004656,0.000000,sum of groups
+311119,Other animal food manufacturing,b,freight,484000 482000 483000 481000,0.062213,0.107066,0.062319,sum of groups
+311119,Other animal food manufacturing,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.008670,0.074933,0.008632,sum of groups
+311119,Other animal food manufacturing,p,refined_petroleum,324110,0.000589,0.027892,0.000578,
+311119,Other animal food manufacturing,p,crude_oil_gas_extraction,211000,0.000003,0.003290,0.000000,
+311119,Other animal food manufacturing,p,gas_distribution,221200,0.000901,0.004323,0.000899,
+311119,Other animal food manufacturing,p,electricity,221100,0.007170,0.022363,0.007156,
+311119,Other animal food manufacturing,p,fertilizer,325310,0.000004,0.021055,0.000000,
+311119,Other animal food manufacturing,p,plastics_packaging_film,326110,0.002103,0.004255,0.002086,
+311119,Other animal food manufacturing,p,plastics_bottles,326160,0.000009,0.001005,0.000000,
+311119,Other animal food manufacturing,p,plastics_other,326120 326130 326140 326150 326190,0.000462,0.007112,0.000449,
+311119,Other animal food manufacturing,p,paper_packaging,322210 322220,0.004638,0.011233,0.004557,computed with paper packaging added to the exogenous set
+311119,Other animal food manufacturing,p,fuel,324110 211000,0.000592,0.031182,0.000578,sum of groups
+311119,Other animal food manufacturing,p,gas,221200,0.000901,0.004323,0.000899,sum of groups
+311119,Other animal food manufacturing,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.002574,0.012372,0.002535,sum of groups
+311119,Other animal food manufacturing,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.011241,0.091296,0.011167,sum of groups
+311210,Flour milling and malt manufacturing,a,refined_petroleum,324110,0.000753,0.033423,0.000554,
+311210,Flour milling and malt manufacturing,a,crude_oil_gas_extraction,211000,0.000060,0.002722,0.000000,
+311210,Flour milling and malt manufacturing,a,gas_distribution,221200,0.000917,0.004654,0.000862,
+311210,Flour milling and malt manufacturing,a,electricity,221100,0.013538,0.025900,0.014096,
+311210,Flour milling and malt manufacturing,a,fertilizer,325310,0.000065,0.030825,0.000000,
+311210,Flour milling and malt manufacturing,a,plastics_resin,325211,0.000016,0.004621,0.000000,
+311210,Flour milling and malt manufacturing,a,paper_packaging,322210 322220,0.019711,0.023696,0.019943,computed with paper packaging added to the exogenous set
+311210,Flour milling and malt manufacturing,a,fuel,324110 211000,0.000813,0.036145,0.000554,sum of groups
+311210,Flour milling and malt manufacturing,a,gas,221200,0.000917,0.004654,0.000862,sum of groups
+311210,Flour milling and malt manufacturing,a,petrochemical,325211,0.000016,0.004621,0.000000,sum of groups
+311210,Flour milling and malt manufacturing,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.015349,0.102146,0.015512,sum of groups
+311210,Flour milling and malt manufacturing,b,refined_petroleum,324110,0.000753,0.024340,0.000554,
+311210,Flour milling and malt manufacturing,b,crude_oil_gas_extraction,211000,0.000060,0.002659,0.000000,
+311210,Flour milling and malt manufacturing,b,gas_distribution,221200,0.000917,0.004387,0.000862,
+311210,Flour milling and malt manufacturing,b,electricity,221100,0.013538,0.024478,0.014096,
+311210,Flour milling and malt manufacturing,b,fertilizer,325310,0.000065,0.030799,0.000000,
+311210,Flour milling and malt manufacturing,b,plastics_resin,325211,0.000016,0.004389,0.000000,
+311210,Flour milling and malt manufacturing,b,truck,484000,0.039619,0.057146,0.040995,
+311210,Flour milling and malt manufacturing,b,rail,482000,0.045806,0.056306,0.049243,
+311210,Flour milling and malt manufacturing,b,water,483000,0.010426,0.013265,0.011203,
+311210,Flour milling and malt manufacturing,b,air,481000,0.000645,0.003711,0.000616,
+311210,Flour milling and malt manufacturing,b,paper_packaging,322210 322220,0.019711,0.023446,0.019943,computed with paper packaging added to the exogenous set
+311210,Flour milling and malt manufacturing,b,fuel,324110 211000,0.000813,0.026999,0.000554,sum of groups
+311210,Flour milling and malt manufacturing,b,gas,221200,0.000917,0.004387,0.000862,sum of groups
+311210,Flour milling and malt manufacturing,b,petrochemical,325211,0.000016,0.004389,0.000000,sum of groups
+311210,Flour milling and malt manufacturing,b,freight,484000 482000 483000 481000,0.096496,0.130427,0.102056,sum of groups
+311210,Flour milling and malt manufacturing,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.015349,0.091053,0.015512,sum of groups
+311210,Flour milling and malt manufacturing,p,refined_petroleum,324110,0.000753,0.033371,0.000554,
+311210,Flour milling and malt manufacturing,p,crude_oil_gas_extraction,211000,0.000060,0.002755,0.000000,
+311210,Flour milling and malt manufacturing,p,gas_distribution,221200,0.000917,0.004638,0.000862,
+311210,Flour milling and malt manufacturing,p,electricity,221100,0.013538,0.025609,0.014096,
+311210,Flour milling and malt manufacturing,p,fertilizer,325310,0.000065,0.030819,0.000000,
+311210,Flour milling and malt manufacturing,p,plastics_packaging_film,326110,0.003346,0.005100,0.003570,
+311210,Flour milling and malt manufacturing,p,plastics_bottles,326160,0.000060,0.000483,0.000000,
+311210,Flour milling and malt manufacturing,p,plastics_other,326120 326130 326140 326150 326190,0.000227,0.005602,0.000062,
+311210,Flour milling and malt manufacturing,p,paper_packaging,322210 322220,0.019711,0.023482,0.019943,computed with paper packaging added to the exogenous set
+311210,Flour milling and malt manufacturing,p,fuel,324110 211000,0.000813,0.036126,0.000554,sum of groups
+311210,Flour milling and malt manufacturing,p,gas,221200,0.000917,0.004638,0.000862,sum of groups
+311210,Flour milling and malt manufacturing,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.003633,0.011185,0.003632,sum of groups
+311210,Flour milling and malt manufacturing,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.018967,0.108378,0.019143,sum of groups
+311221,Wet corn milling,a,refined_petroleum,324110,0.006920,0.033419,0.002593,
+311221,Wet corn milling,a,crude_oil_gas_extraction,211000,0.001665,0.021094,0.000000,
+311221,Wet corn milling,a,gas_distribution,221200,0.004693,0.008108,0.005083,
+311221,Wet corn milling,a,electricity,221100,0.024447,0.036400,0.029564,
+311221,Wet corn milling,a,fertilizer,325310,0.001817,0.022752,0.000000,
+311221,Wet corn milling,a,plastics_resin,325211,0.000439,0.005668,0.000000,
+311221,Wet corn milling,a,paper_packaging,322210 322220,0.006206,0.009354,0.008299,computed with paper packaging added to the exogenous set
+311221,Wet corn milling,a,fuel,324110 211000,0.008585,0.054513,0.002593,sum of groups
+311221,Wet corn milling,a,gas,221200,0.004693,0.008108,0.005083,sum of groups
+311221,Wet corn milling,a,petrochemical,325211,0.000439,0.005668,0.000000,sum of groups
+311221,Wet corn milling,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.039981,0.127441,0.037241,sum of groups
+311221,Wet corn milling,b,refined_petroleum,324110,0.006920,0.026915,0.002593,
+311221,Wet corn milling,b,crude_oil_gas_extraction,211000,0.001665,0.021049,0.000000,
+311221,Wet corn milling,b,gas_distribution,221200,0.004693,0.007899,0.005083,
+311221,Wet corn milling,b,electricity,221100,0.024447,0.035260,0.029564,
+311221,Wet corn milling,b,fertilizer,325310,0.001817,0.022735,0.000000,
+311221,Wet corn milling,b,plastics_resin,325211,0.000439,0.005497,0.000000,
+311221,Wet corn milling,b,truck,484000,0.034171,0.051432,0.042012,
+311221,Wet corn milling,b,rail,482000,0.020948,0.028969,0.024896,
+311221,Wet corn milling,b,water,483000,0.007156,0.009207,0.009959,
+311221,Wet corn milling,b,air,481000,0.000885,0.003686,0.000622,
+311221,Wet corn milling,b,paper_packaging,322210 322220,0.006206,0.009169,0.008299,computed with paper packaging added to the exogenous set
+311221,Wet corn milling,b,fuel,324110 211000,0.008585,0.047964,0.002593,sum of groups
+311221,Wet corn milling,b,gas,221200,0.004693,0.007899,0.005083,sum of groups
+311221,Wet corn milling,b,petrochemical,325211,0.000439,0.005497,0.000000,sum of groups
+311221,Wet corn milling,b,freight,484000 482000 483000 481000,0.063160,0.093293,0.077490,sum of groups
+311221,Wet corn milling,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.039981,0.119355,0.037241,sum of groups
+311221,Wet corn milling,p,refined_petroleum,324110,0.006920,0.033396,0.002593,
+311221,Wet corn milling,p,crude_oil_gas_extraction,211000,0.001665,0.021194,0.000000,
+311221,Wet corn milling,p,gas_distribution,221200,0.004693,0.008098,0.005083,
+311221,Wet corn milling,p,electricity,221100,0.024447,0.036114,0.029564,
+311221,Wet corn milling,p,fertilizer,325310,0.001817,0.022750,0.000000,
+311221,Wet corn milling,p,plastics_packaging_film,326110,0.000891,0.002302,0.000934,
+311221,Wet corn milling,p,plastics_bottles,326160,0.000270,0.000653,0.000000,
+311221,Wet corn milling,p,plastics_other,326120 326130 326140 326150 326190,0.003857,0.009213,0.001349,
+311221,Wet corn milling,p,paper_packaging,322210 322220,0.006206,0.009142,0.008299,computed with paper packaging added to the exogenous set
+311221,Wet corn milling,p,fuel,324110 211000,0.008585,0.054591,0.002593,sum of groups
+311221,Wet corn milling,p,gas,221200,0.004693,0.008098,0.005083,sum of groups
+311221,Wet corn milling,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.005018,0.012167,0.002282,sum of groups
+311221,Wet corn milling,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.044559,0.133720,0.039523,sum of groups
+311225,Fats and oils refining and blending,a,refined_petroleum,324110,0.000414,0.021766,0.000213,
+311225,Fats and oils refining and blending,a,crude_oil_gas_extraction,211000,0.000000,0.001781,0.000000,
+311225,Fats and oils refining and blending,a,gas_distribution,221200,0.000925,0.002871,0.000531,
+311225,Fats and oils refining and blending,a,electricity,221100,0.004367,0.017411,0.002338,
+311225,Fats and oils refining and blending,a,fertilizer,325310,0.000000,0.010326,0.000000,
+311225,Fats and oils refining and blending,a,plastics_resin,325211,0.000058,0.005218,0.000000,
+311225,Fats and oils refining and blending,a,paper_packaging,322210 322220,0.009152,0.016093,0.008608,computed with paper packaging added to the exogenous set
+311225,Fats and oils refining and blending,a,fuel,324110 211000,0.000414,0.023546,0.000213,sum of groups
+311225,Fats and oils refining and blending,a,gas,221200,0.000925,0.002871,0.000531,sum of groups
+311225,Fats and oils refining and blending,a,petrochemical,325211,0.000058,0.005218,0.000000,sum of groups
+311225,Fats and oils refining and blending,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.005764,0.059371,0.003082,sum of groups
+311225,Fats and oils refining and blending,b,refined_petroleum,324110,0.000414,0.014260,0.000213,
+311225,Fats and oils refining and blending,b,crude_oil_gas_extraction,211000,0.000000,0.001727,0.000000,
+311225,Fats and oils refining and blending,b,gas_distribution,221200,0.000925,0.002631,0.000531,
+311225,Fats and oils refining and blending,b,electricity,221100,0.004367,0.016018,0.002338,
+311225,Fats and oils refining and blending,b,fertilizer,325310,0.000000,0.010306,0.000000,
+311225,Fats and oils refining and blending,b,plastics_resin,325211,0.000058,0.005015,0.000000,
+311225,Fats and oils refining and blending,b,truck,484000,0.026938,0.066727,0.017428,
+311225,Fats and oils refining and blending,b,rail,482000,0.021803,0.034288,0.023804,
+311225,Fats and oils refining and blending,b,water,483000,0.002352,0.005460,0.001169,
+311225,Fats and oils refining and blending,b,air,481000,0.000535,0.003965,0.000319,
+311225,Fats and oils refining and blending,b,paper_packaging,322210 322220,0.009152,0.015875,0.008608,computed with paper packaging added to the exogenous set
+311225,Fats and oils refining and blending,b,fuel,324110 211000,0.000414,0.015988,0.000213,sum of groups
+311225,Fats and oils refining and blending,b,gas,221200,0.000925,0.002631,0.000531,sum of groups
+311225,Fats and oils refining and blending,b,petrochemical,325211,0.000058,0.005015,0.000000,sum of groups
+311225,Fats and oils refining and blending,b,freight,484000 482000 483000 481000,0.051628,0.110440,0.042721,sum of groups
+311225,Fats and oils refining and blending,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.005764,0.049958,0.003082,sum of groups
+311225,Fats and oils refining and blending,p,refined_petroleum,324110,0.000414,0.021669,0.000213,
+311225,Fats and oils refining and blending,p,crude_oil_gas_extraction,211000,0.000000,0.001762,0.000000,
+311225,Fats and oils refining and blending,p,gas_distribution,221200,0.000925,0.002844,0.000531,
+311225,Fats and oils refining and blending,p,electricity,221100,0.004367,0.016914,0.002338,
+311225,Fats and oils refining and blending,p,fertilizer,325310,0.000000,0.010315,0.000000,
+311225,Fats and oils refining and blending,p,plastics_packaging_film,326110,0.000388,0.002122,0.000106,
+311225,Fats and oils refining and blending,p,plastics_bottles,326160,0.004247,0.004663,0.003719,
+311225,Fats and oils refining and blending,p,plastics_other,326120 326130 326140 326150 326190,0.002461,0.008230,0.001913,
+311225,Fats and oils refining and blending,p,paper_packaging,322210 322220,0.009152,0.015779,0.008608,computed with paper packaging added to the exogenous set
+311225,Fats and oils refining and blending,p,fuel,324110 211000,0.000414,0.023432,0.000213,sum of groups
+311225,Fats and oils refining and blending,p,gas,221200,0.000925,0.002844,0.000531,sum of groups
+311225,Fats and oils refining and blending,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.007096,0.015015,0.005739,sum of groups
+311225,Fats and oils refining and blending,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.012802,0.068519,0.008820,sum of groups
+311224,Soybean and other oilseed processing,a,refined_petroleum,324110,0.000412,0.023786,0.000376,
+311224,Soybean and other oilseed processing,a,crude_oil_gas_extraction,211000,0.000012,0.001758,0.000000,
+311224,Soybean and other oilseed processing,a,gas_distribution,221200,0.000939,0.002500,0.000941,
+311224,Soybean and other oilseed processing,a,electricity,221100,0.002968,0.015020,0.002854,
+311224,Soybean and other oilseed processing,a,fertilizer,325310,0.000013,0.011431,0.000000,
+311224,Soybean and other oilseed processing,a,plastics_resin,325211,0.000003,0.003048,0.000000,
+311224,Soybean and other oilseed processing,a,paper_packaging,322210 322220,0.008886,0.012530,0.008876,computed with paper packaging added to the exogenous set
+311224,Soybean and other oilseed processing,a,fuel,324110 211000,0.000424,0.025544,0.000376,sum of groups
+311224,Soybean and other oilseed processing,a,gas,221200,0.000939,0.002500,0.000941,sum of groups
+311224,Soybean and other oilseed processing,a,petrochemical,325211,0.000003,0.003048,0.000000,sum of groups
+311224,Soybean and other oilseed processing,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.004346,0.057543,0.004171,sum of groups
+311224,Soybean and other oilseed processing,b,refined_petroleum,324110,0.000412,0.016002,0.000376,
+311224,Soybean and other oilseed processing,b,crude_oil_gas_extraction,211000,0.000012,0.001703,0.000000,
+311224,Soybean and other oilseed processing,b,gas_distribution,221200,0.000939,0.002230,0.000941,
+311224,Soybean and other oilseed processing,b,electricity,221100,0.002968,0.013449,0.002854,
+311224,Soybean and other oilseed processing,b,fertilizer,325310,0.000013,0.011412,0.000000,
+311224,Soybean and other oilseed processing,b,plastics_resin,325211,0.000003,0.002831,0.000000,
+311224,Soybean and other oilseed processing,b,truck,484000,0.052902,0.079663,0.054446,
+311224,Soybean and other oilseed processing,b,rail,482000,0.017049,0.024643,0.016685,
+311224,Soybean and other oilseed processing,b,water,483000,0.004115,0.006158,0.004171,
+311224,Soybean and other oilseed processing,b,air,481000,0.001135,0.004193,0.001160,
+311224,Soybean and other oilseed processing,b,paper_packaging,322210 322220,0.008886,0.012297,0.008876,computed with paper packaging added to the exogenous set
+311224,Soybean and other oilseed processing,b,fuel,324110 211000,0.000424,0.017704,0.000376,sum of groups
+311224,Soybean and other oilseed processing,b,gas,221200,0.000939,0.002230,0.000941,sum of groups
+311224,Soybean and other oilseed processing,b,petrochemical,325211,0.000003,0.002831,0.000000,sum of groups
+311224,Soybean and other oilseed processing,b,freight,484000 482000 483000 481000,0.075200,0.114657,0.076462,sum of groups
+311224,Soybean and other oilseed processing,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.004346,0.047627,0.004171,sum of groups
+311224,Soybean and other oilseed processing,p,refined_petroleum,324110,0.000412,0.023746,0.000376,
+311224,Soybean and other oilseed processing,p,crude_oil_gas_extraction,211000,0.000012,0.001787,0.000000,
+311224,Soybean and other oilseed processing,p,gas_distribution,221200,0.000939,0.002488,0.000941,
+311224,Soybean and other oilseed processing,p,electricity,221100,0.002968,0.014802,0.002854,
+311224,Soybean and other oilseed processing,p,fertilizer,325310,0.000013,0.011428,0.000000,
+311224,Soybean and other oilseed processing,p,plastics_packaging_film,326110,0.000039,0.001620,0.000000,
+311224,Soybean and other oilseed processing,p,plastics_bottles,326160,0.000124,0.000407,0.000000,
+311224,Soybean and other oilseed processing,p,plastics_other,326120 326130 326140 326150 326190,0.000928,0.006134,0.000878,
+311224,Soybean and other oilseed processing,p,paper_packaging,322210 322220,0.008886,0.012360,0.008876,computed with paper packaging added to the exogenous set
+311224,Soybean and other oilseed processing,p,fuel,324110 211000,0.000424,0.025533,0.000376,sum of groups
+311224,Soybean and other oilseed processing,p,gas,221200,0.000939,0.002488,0.000941,sum of groups
+311224,Soybean and other oilseed processing,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.001092,0.008161,0.000878,sum of groups
+311224,Soybean and other oilseed processing,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.005435,0.062412,0.005049,sum of groups
+311230,Breakfast cereal manufacturing,a,refined_petroleum,324110,0.002688,0.018613,0.002781,
+311230,Breakfast cereal manufacturing,a,crude_oil_gas_extraction,211000,0.000000,0.003006,0.000000,
+311230,Breakfast cereal manufacturing,a,gas_distribution,221200,0.004526,0.006604,0.004667,
+311230,Breakfast cereal manufacturing,a,electricity,221100,0.009336,0.023203,0.009235,
+311230,Breakfast cereal manufacturing,a,fertilizer,325310,0.000000,0.006835,0.000000,
+311230,Breakfast cereal manufacturing,a,plastics_resin,325211,0.000001,0.006326,0.000000,
+311230,Breakfast cereal manufacturing,a,paper_packaging,322210 322220,0.050457,0.059441,0.051440,computed with paper packaging added to the exogenous set
+311230,Breakfast cereal manufacturing,a,fuel,324110 211000,0.002688,0.021619,0.002781,sum of groups
+311230,Breakfast cereal manufacturing,a,gas,221200,0.004526,0.006604,0.004667,sum of groups
+311230,Breakfast cereal manufacturing,a,petrochemical,325211,0.000001,0.006326,0.000000,sum of groups
+311230,Breakfast cereal manufacturing,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.016551,0.064587,0.016683,sum of groups
+311230,Breakfast cereal manufacturing,b,refined_petroleum,324110,0.002688,0.013265,0.002781,
+311230,Breakfast cereal manufacturing,b,crude_oil_gas_extraction,211000,0.000000,0.002969,0.000000,
+311230,Breakfast cereal manufacturing,b,gas_distribution,221200,0.004526,0.006443,0.004667,
+311230,Breakfast cereal manufacturing,b,electricity,221100,0.009336,0.022271,0.009235,
+311230,Breakfast cereal manufacturing,b,fertilizer,325310,0.000000,0.006821,0.000000,
+311230,Breakfast cereal manufacturing,b,plastics_resin,325211,0.000001,0.006184,0.000000,
+311230,Breakfast cereal manufacturing,b,truck,484000,0.013038,0.042693,0.012413,
+311230,Breakfast cereal manufacturing,b,rail,482000,0.017309,0.028731,0.017776,
+311230,Breakfast cereal manufacturing,b,water,483000,0.001337,0.003746,0.001291,
+311230,Breakfast cereal manufacturing,b,air,481000,0.000235,0.003195,0.000199,
+311230,Breakfast cereal manufacturing,b,paper_packaging,322210 322220,0.050457,0.059296,0.051440,computed with paper packaging added to the exogenous set
+311230,Breakfast cereal manufacturing,b,fuel,324110 211000,0.002688,0.016233,0.002781,sum of groups
+311230,Breakfast cereal manufacturing,b,gas,221200,0.004526,0.006443,0.004667,sum of groups
+311230,Breakfast cereal manufacturing,b,petrochemical,325211,0.000001,0.006184,0.000000,sum of groups
+311230,Breakfast cereal manufacturing,b,freight,484000 482000 483000 481000,0.031919,0.078365,0.031678,sum of groups
+311230,Breakfast cereal manufacturing,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.016551,0.057953,0.016683,sum of groups
+311230,Breakfast cereal manufacturing,p,refined_petroleum,324110,0.002688,0.018502,0.002781,
+311230,Breakfast cereal manufacturing,p,crude_oil_gas_extraction,211000,0.000000,0.002993,0.000000,
+311230,Breakfast cereal manufacturing,p,gas_distribution,221200,0.004526,0.006573,0.004667,
+311230,Breakfast cereal manufacturing,p,electricity,221100,0.009336,0.022720,0.009235,
+311230,Breakfast cereal manufacturing,p,fertilizer,325310,0.000000,0.006823,0.000000,
+311230,Breakfast cereal manufacturing,p,plastics_packaging_film,326110,0.006234,0.008856,0.006058,
+311230,Breakfast cereal manufacturing,p,plastics_bottles,326160,0.000198,0.001178,0.000099,
+311230,Breakfast cereal manufacturing,p,plastics_other,326120 326130 326140 326150 326190,0.001695,0.007042,0.001291,
+311230,Breakfast cereal manufacturing,p,paper_packaging,322210 322220,0.050457,0.059100,0.051440,computed with paper packaging added to the exogenous set
+311230,Breakfast cereal manufacturing,p,fuel,324110 211000,0.002688,0.021495,0.002781,sum of groups
+311230,Breakfast cereal manufacturing,p,gas,221200,0.004526,0.006573,0.004667,sum of groups
+311230,Breakfast cereal manufacturing,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.008127,0.017076,0.007448,sum of groups
+311230,Breakfast cereal manufacturing,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.024676,0.074687,0.024131,sum of groups
+311300,Sugar and confectionery product manufacturing,a,refined_petroleum,324110,0.001791,0.017339,0.001833,
+311300,Sugar and confectionery product manufacturing,a,crude_oil_gas_extraction,211000,0.000000,0.006671,0.000000,
+311300,Sugar and confectionery product manufacturing,a,gas_distribution,221200,0.003368,0.006204,0.003475,
+311300,Sugar and confectionery product manufacturing,a,electricity,221100,0.011570,0.028530,0.011820,
+311300,Sugar and confectionery product manufacturing,a,fertilizer,325310,0.000000,0.005527,0.000000,
+311300,Sugar and confectionery product manufacturing,a,plastics_resin,325211,0.000018,0.010166,0.000000,
+311300,Sugar and confectionery product manufacturing,a,paper_packaging,322210 322220,0.038975,0.052317,0.039456,computed with paper packaging added to the exogenous set
+311300,Sugar and confectionery product manufacturing,a,fuel,324110 211000,0.001791,0.024010,0.001833,sum of groups
+311300,Sugar and confectionery product manufacturing,a,gas,221200,0.003368,0.006204,0.003475,sum of groups
+311300,Sugar and confectionery product manufacturing,a,petrochemical,325211,0.000018,0.010166,0.000000,sum of groups
+311300,Sugar and confectionery product manufacturing,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.016747,0.074436,0.017129,sum of groups
+311300,Sugar and confectionery product manufacturing,b,refined_petroleum,324110,0.001791,0.013395,0.001833,
+311300,Sugar and confectionery product manufacturing,b,crude_oil_gas_extraction,211000,0.000000,0.006644,0.000000,
+311300,Sugar and confectionery product manufacturing,b,gas_distribution,221200,0.003368,0.006082,0.003475,
+311300,Sugar and confectionery product manufacturing,b,electricity,221100,0.011570,0.027819,0.011820,
+311300,Sugar and confectionery product manufacturing,b,fertilizer,325310,0.000000,0.005517,0.000000,
+311300,Sugar and confectionery product manufacturing,b,plastics_resin,325211,0.000018,0.010062,0.000000,
+311300,Sugar and confectionery product manufacturing,b,truck,484000,0.016677,0.033888,0.016718,
+311300,Sugar and confectionery product manufacturing,b,rail,482000,0.009630,0.017294,0.009768,
+311300,Sugar and confectionery product manufacturing,b,water,483000,0.001140,0.002455,0.001149,
+311300,Sugar and confectionery product manufacturing,b,air,481000,0.000582,0.003618,0.000575,
+311300,Sugar and confectionery product manufacturing,b,paper_packaging,322210 322220,0.038975,0.052211,0.039456,computed with paper packaging added to the exogenous set
+311300,Sugar and confectionery product manufacturing,b,fuel,324110 211000,0.001791,0.020039,0.001833,sum of groups
+311300,Sugar and confectionery product manufacturing,b,gas,221200,0.003368,0.006082,0.003475,sum of groups
+311300,Sugar and confectionery product manufacturing,b,petrochemical,325211,0.000018,0.010062,0.000000,sum of groups
+311300,Sugar and confectionery product manufacturing,b,freight,484000 482000 483000 481000,0.028030,0.057255,0.028210,sum of groups
+311300,Sugar and confectionery product manufacturing,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.016747,0.069519,0.017129,sum of groups
+311300,Sugar and confectionery product manufacturing,p,refined_petroleum,324110,0.001791,0.017163,0.001833,
+311300,Sugar and confectionery product manufacturing,p,crude_oil_gas_extraction,211000,0.000000,0.006640,0.000000,
+311300,Sugar and confectionery product manufacturing,p,gas_distribution,221200,0.003368,0.006156,0.003475,
+311300,Sugar and confectionery product manufacturing,p,electricity,221100,0.011570,0.027743,0.011820,
+311300,Sugar and confectionery product manufacturing,p,fertilizer,325310,0.000000,0.005505,0.000000,
+311300,Sugar and confectionery product manufacturing,p,plastics_packaging_film,326110,0.009476,0.014058,0.009686,
+311300,Sugar and confectionery product manufacturing,p,plastics_bottles,326160,0.001596,0.003387,0.001286,
+311300,Sugar and confectionery product manufacturing,p,plastics_other,326120 326130 326140 326150 326190,0.003438,0.009499,0.003119,
+311300,Sugar and confectionery product manufacturing,p,paper_packaging,322210 322220,0.038975,0.051789,0.039456,computed with paper packaging added to the exogenous set
+311300,Sugar and confectionery product manufacturing,p,fuel,324110 211000,0.001791,0.023803,0.001833,sum of groups
+311300,Sugar and confectionery product manufacturing,p,gas,221200,0.003368,0.006156,0.003475,sum of groups
+311300,Sugar and confectionery product manufacturing,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.014511,0.026943,0.014091,sum of groups
+311300,Sugar and confectionery product manufacturing,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.031240,0.090149,0.031220,sum of groups
+311410,Frozen food manufacturing,a,refined_petroleum,324110,0.000805,0.018932,0.000805,
+311410,Frozen food manufacturing,a,crude_oil_gas_extraction,211000,0.000000,0.001757,0.000000,
+311410,Frozen food manufacturing,a,gas_distribution,221200,0.001422,0.003840,0.001425,
+311410,Frozen food manufacturing,a,electricity,221100,0.010857,0.025626,0.010932,
+311410,Frozen food manufacturing,a,fertilizer,325310,0.000000,0.012150,0.000000,
+311410,Frozen food manufacturing,a,plastics_resin,325211,0.000008,0.006330,0.000000,
+311410,Frozen food manufacturing,a,paper_packaging,322210 322220,0.030896,0.039644,0.030905,computed with paper packaging added to the exogenous set
+311410,Frozen food manufacturing,a,fuel,324110 211000,0.000805,0.020689,0.000805,sum of groups
+311410,Frozen food manufacturing,a,gas,221200,0.001422,0.003840,0.001425,sum of groups
+311410,Frozen food manufacturing,a,petrochemical,325211,0.000008,0.006330,0.000000,sum of groups
+311410,Frozen food manufacturing,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.013092,0.068635,0.013161,sum of groups
+311410,Frozen food manufacturing,b,refined_petroleum,324110,0.000805,0.014026,0.000805,
+311410,Frozen food manufacturing,b,crude_oil_gas_extraction,211000,0.000000,0.001723,0.000000,
+311410,Frozen food manufacturing,b,gas_distribution,221200,0.001422,0.003672,0.001425,
+311410,Frozen food manufacturing,b,electricity,221100,0.010857,0.024661,0.010932,
+311410,Frozen food manufacturing,b,fertilizer,325310,0.000000,0.012138,0.000000,
+311410,Frozen food manufacturing,b,plastics_resin,325211,0.000008,0.006196,0.000000,
+311410,Frozen food manufacturing,b,truck,484000,0.023145,0.048055,0.023009,
+311410,Frozen food manufacturing,b,rail,482000,0.008341,0.015440,0.008392,
+311410,Frozen food manufacturing,b,water,483000,0.003185,0.004808,0.003221,
+311410,Frozen food manufacturing,b,air,481000,0.000416,0.003152,0.000403,
+311410,Frozen food manufacturing,b,paper_packaging,322210 322220,0.030896,0.039503,0.030905,computed with paper packaging added to the exogenous set
+311410,Frozen food manufacturing,b,fuel,324110 211000,0.000805,0.015749,0.000805,sum of groups
+311410,Frozen food manufacturing,b,gas,221200,0.001422,0.003672,0.001425,sum of groups
+311410,Frozen food manufacturing,b,petrochemical,325211,0.000008,0.006196,0.000000,sum of groups
+311410,Frozen food manufacturing,b,freight,484000 482000 483000 481000,0.035088,0.071455,0.035024,sum of groups
+311410,Frozen food manufacturing,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.013092,0.062416,0.013161,sum of groups
+311410,Frozen food manufacturing,p,refined_petroleum,324110,0.000805,0.018821,0.000805,
+311410,Frozen food manufacturing,p,crude_oil_gas_extraction,211000,0.000000,0.001738,0.000000,
+311410,Frozen food manufacturing,p,gas_distribution,221200,0.001422,0.003810,0.001425,
+311410,Frozen food manufacturing,p,electricity,221100,0.010857,0.025156,0.010932,
+311410,Frozen food manufacturing,p,fertilizer,325310,0.000000,0.012137,0.000000,
+311410,Frozen food manufacturing,p,plastics_packaging_film,326110,0.007425,0.010220,0.007463,
+311410,Frozen food manufacturing,p,plastics_bottles,326160,0.000056,0.000815,0.000000,
+311410,Frozen food manufacturing,p,plastics_other,326120 326130 326140 326150 326190,0.000692,0.005765,0.000403,
+311410,Frozen food manufacturing,p,paper_packaging,322210 322220,0.030896,0.039311,0.030905,computed with paper packaging added to the exogenous set
+311410,Frozen food manufacturing,p,fuel,324110 211000,0.000805,0.020559,0.000805,sum of groups
+311410,Frozen food manufacturing,p,gas,221200,0.001422,0.003810,0.001425,sum of groups
+311410,Frozen food manufacturing,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.008173,0.016800,0.007866,sum of groups
+311410,Frozen food manufacturing,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.021257,0.078461,0.021027,sum of groups
+311420,"Fruit and vegetable canning, pickling, and drying",a,refined_petroleum,324110,0.001117,0.013953,0.001172,
+311420,"Fruit and vegetable canning, pickling, and drying",a,crude_oil_gas_extraction,211000,0.000000,0.002247,0.000000,
+311420,"Fruit and vegetable canning, pickling, and drying",a,gas_distribution,221200,0.002027,0.004076,0.002134,
+311420,"Fruit and vegetable canning, pickling, and drying",a,electricity,221100,0.008080,0.025156,0.008174,
+311420,"Fruit and vegetable canning, pickling, and drying",a,fertilizer,325310,0.000000,0.004668,0.000000,
+311420,"Fruit and vegetable canning, pickling, and drying",a,plastics_resin,325211,0.000348,0.010382,0.000000,
+311420,"Fruit and vegetable canning, pickling, and drying",a,paper_packaging,322210 322220,0.015112,0.026185,0.012051,computed with paper packaging added to the exogenous set
+311420,"Fruit and vegetable canning, pickling, and drying",a,fuel,324110 211000,0.001117,0.016199,0.001172,sum of groups
+311420,"Fruit and vegetable canning, pickling, and drying",a,gas,221200,0.002027,0.004076,0.002134,sum of groups
+311420,"Fruit and vegetable canning, pickling, and drying",a,petrochemical,325211,0.000348,0.010382,0.000000,sum of groups
+311420,"Fruit and vegetable canning, pickling, and drying",a,total_hormuz,324110 211000 221200 221100 325310 325211,0.011572,0.060481,0.011480,sum of groups
+311420,"Fruit and vegetable canning, pickling, and drying",b,refined_petroleum,324110,0.001117,0.010234,0.001172,
+311420,"Fruit and vegetable canning, pickling, and drying",b,crude_oil_gas_extraction,211000,0.000000,0.002221,0.000000,
+311420,"Fruit and vegetable canning, pickling, and drying",b,gas_distribution,221200,0.002027,0.003949,0.002134,
+311420,"Fruit and vegetable canning, pickling, and drying",b,electricity,221100,0.008080,0.024402,0.008174,
+311420,"Fruit and vegetable canning, pickling, and drying",b,fertilizer,325310,0.000000,0.004660,0.000000,
+311420,"Fruit and vegetable canning, pickling, and drying",b,plastics_resin,325211,0.000348,0.010280,0.000000,
+311420,"Fruit and vegetable canning, pickling, and drying",b,truck,484000,0.018911,0.039013,0.017400,
+311420,"Fruit and vegetable canning, pickling, and drying",b,rail,482000,0.003781,0.009651,0.003787,
+311420,"Fruit and vegetable canning, pickling, and drying",b,water,483000,0.000852,0.002051,0.000932,
+311420,"Fruit and vegetable canning, pickling, and drying",b,air,481000,0.000549,0.003563,0.000571,
+311420,"Fruit and vegetable canning, pickling, and drying",b,paper_packaging,322210 322220,0.015112,0.026078,0.012051,computed with paper packaging added to the exogenous set
+311420,"Fruit and vegetable canning, pickling, and drying",b,fuel,324110 211000,0.001117,0.012455,0.001172,sum of groups
+311420,"Fruit and vegetable canning, pickling, and drying",b,gas,221200,0.002027,0.003949,0.002134,sum of groups
+311420,"Fruit and vegetable canning, pickling, and drying",b,petrochemical,325211,0.000348,0.010280,0.000000,sum of groups
+311420,"Fruit and vegetable canning, pickling, and drying",b,freight,484000 482000 483000 481000,0.024093,0.054278,0.022689,sum of groups
+311420,"Fruit and vegetable canning, pickling, and drying",b,total_hormuz,324110 211000 221200 221100 325310 325211,0.011572,0.055745,0.011480,sum of groups
+311420,"Fruit and vegetable canning, pickling, and drying",p,refined_petroleum,324110,0.001117,0.013823,0.001172,
+311420,"Fruit and vegetable canning, pickling, and drying",p,crude_oil_gas_extraction,211000,0.000000,0.002276,0.000000,
+311420,"Fruit and vegetable canning, pickling, and drying",p,gas_distribution,221200,0.002027,0.004038,0.002134,
+311420,"Fruit and vegetable canning, pickling, and drying",p,electricity,221100,0.008080,0.024314,0.008174,
+311420,"Fruit and vegetable canning, pickling, and drying",p,fertilizer,325310,0.000000,0.004654,0.000000,
+311420,"Fruit and vegetable canning, pickling, and drying",p,plastics_packaging_film,326110,0.003037,0.006424,0.002885,
+311420,"Fruit and vegetable canning, pickling, and drying",p,plastics_bottles,326160,0.003362,0.008760,0.000000,
+311420,"Fruit and vegetable canning, pickling, and drying",p,plastics_other,326120 326130 326140 326150 326190,0.001933,0.011062,0.000571,
+311420,"Fruit and vegetable canning, pickling, and drying",p,paper_packaging,322210 322220,0.015112,0.025659,0.012051,computed with paper packaging added to the exogenous set
+311420,"Fruit and vegetable canning, pickling, and drying",p,fuel,324110 211000,0.001117,0.016099,0.001172,sum of groups
+311420,"Fruit and vegetable canning, pickling, and drying",p,gas,221200,0.002027,0.004038,0.002134,sum of groups
+311420,"Fruit and vegetable canning, pickling, and drying",p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.008332,0.026246,0.003456,sum of groups
+311420,"Fruit and vegetable canning, pickling, and drying",p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.019557,0.075351,0.014936,sum of groups
+311513,Cheese manufacturing,a,refined_petroleum,324110,0.000468,0.027636,0.000467,
+311513,Cheese manufacturing,a,crude_oil_gas_extraction,211000,0.000000,0.001836,0.000000,
+311513,Cheese manufacturing,a,gas_distribution,221200,0.000871,0.003616,0.000870,
+311513,Cheese manufacturing,a,electricity,221100,0.005758,0.031988,0.005749,
+311513,Cheese manufacturing,a,fertilizer,325310,0.000000,0.009421,0.000000,
+311513,Cheese manufacturing,a,plastics_resin,325211,0.000319,0.007559,0.000276,
+311513,Cheese manufacturing,a,paper_packaging,322210 322220,0.012586,0.022149,0.012537,computed with paper packaging added to the exogenous set
+311513,Cheese manufacturing,a,fuel,324110 211000,0.000468,0.029473,0.000467,sum of groups
+311513,Cheese manufacturing,a,gas,221200,0.000871,0.003616,0.000870,sum of groups
+311513,Cheese manufacturing,a,petrochemical,325211,0.000319,0.007559,0.000276,sum of groups
+311513,Cheese manufacturing,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.007416,0.082057,0.007361,sum of groups
+311513,Cheese manufacturing,b,refined_petroleum,324110,0.000468,0.021621,0.000467,
+311513,Cheese manufacturing,b,crude_oil_gas_extraction,211000,0.000000,0.001793,0.000000,
+311513,Cheese manufacturing,b,gas_distribution,221200,0.000871,0.003391,0.000870,
+311513,Cheese manufacturing,b,electricity,221100,0.005758,0.030627,0.005749,
+311513,Cheese manufacturing,b,fertilizer,325310,0.000000,0.009408,0.000000,
+311513,Cheese manufacturing,b,plastics_resin,325211,0.000319,0.007383,0.000276,
+311513,Cheese manufacturing,b,truck,484000,0.039687,0.074408,0.039711,
+311513,Cheese manufacturing,b,rail,482000,0.001174,0.009883,0.001167,
+311513,Cheese manufacturing,b,water,483000,0.000215,0.002289,0.000212,
+311513,Cheese manufacturing,b,air,481000,0.000260,0.003471,0.000255,
+311513,Cheese manufacturing,b,paper_packaging,322210 322220,0.012586,0.021963,0.012537,computed with paper packaging added to the exogenous set
+311513,Cheese manufacturing,b,fuel,324110 211000,0.000468,0.023414,0.000467,sum of groups
+311513,Cheese manufacturing,b,gas,221200,0.000871,0.003391,0.000870,sum of groups
+311513,Cheese manufacturing,b,petrochemical,325211,0.000319,0.007383,0.000276,sum of groups
+311513,Cheese manufacturing,b,freight,484000 482000 483000 481000,0.041337,0.090050,0.041344,sum of groups
+311513,Cheese manufacturing,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.007416,0.074223,0.007361,sum of groups
+311513,Cheese manufacturing,p,refined_petroleum,324110,0.000468,0.027565,0.000467,
+311513,Cheese manufacturing,p,crude_oil_gas_extraction,211000,0.000000,0.001893,0.000000,
+311513,Cheese manufacturing,p,gas_distribution,221200,0.000871,0.003594,0.000870,
+311513,Cheese manufacturing,p,electricity,221100,0.005758,0.031457,0.005749,
+311513,Cheese manufacturing,p,fertilizer,325310,0.000000,0.009413,0.000000,
+311513,Cheese manufacturing,p,plastics_packaging_film,326110,0.002316,0.005434,0.002291,
+311513,Cheese manufacturing,p,plastics_bottles,326160,0.003156,0.005052,0.003012,
+311513,Cheese manufacturing,p,plastics_other,326120 326130 326140 326150 326190,0.000965,0.007240,0.000764,
+311513,Cheese manufacturing,p,paper_packaging,322210 322220,0.012586,0.021802,0.012537,computed with paper packaging added to the exogenous set
+311513,Cheese manufacturing,p,fuel,324110 211000,0.000468,0.029459,0.000467,sum of groups
+311513,Cheese manufacturing,p,gas,221200,0.000871,0.003594,0.000870,sum of groups
+311513,Cheese manufacturing,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.006436,0.017725,0.006067,sum of groups
+311513,Cheese manufacturing,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.013533,0.091647,0.013152,sum of groups
+311514,"Dry, condensed, and evaporated dairy product manufacturing",a,refined_petroleum,324110,0.000860,0.021686,0.000968,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",a,crude_oil_gas_extraction,211000,0.000000,0.003002,0.000000,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",a,gas_distribution,221200,0.001557,0.003909,0.001810,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",a,electricity,221100,0.007603,0.028995,0.007829,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",a,fertilizer,325310,0.000000,0.006871,0.000000,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",a,plastics_resin,325211,0.003193,0.013773,0.001852,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",a,paper_packaging,322210 322220,0.022667,0.031553,0.025422,computed with paper packaging added to the exogenous set
+311514,"Dry, condensed, and evaporated dairy product manufacturing",a,fuel,324110 211000,0.000860,0.024688,0.000968,sum of groups
+311514,"Dry, condensed, and evaporated dairy product manufacturing",a,gas,221200,0.001557,0.003909,0.001810,sum of groups
+311514,"Dry, condensed, and evaporated dairy product manufacturing",a,petrochemical,325211,0.003193,0.013773,0.001852,sum of groups
+311514,"Dry, condensed, and evaporated dairy product manufacturing",a,total_hormuz,324110 211000 221200 221100 325310 325211,0.013213,0.078236,0.012458,sum of groups
+311514,"Dry, condensed, and evaporated dairy product manufacturing",b,refined_petroleum,324110,0.000860,0.016937,0.000968,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",b,crude_oil_gas_extraction,211000,0.000000,0.002968,0.000000,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",b,gas_distribution,221200,0.001557,0.003739,0.001810,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",b,electricity,221100,0.007603,0.027971,0.007829,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",b,fertilizer,325310,0.000000,0.006861,0.000000,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",b,plastics_resin,325211,0.003193,0.013638,0.001852,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",b,truck,484000,0.030055,0.054702,0.025380,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",b,rail,482000,0.002647,0.010372,0.003115,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",b,water,483000,0.000338,0.002028,0.000379,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",b,air,481000,0.000400,0.003363,0.000253,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",b,paper_packaging,322210 322220,0.022667,0.031411,0.025422,computed with paper packaging added to the exogenous set
+311514,"Dry, condensed, and evaporated dairy product manufacturing",b,fuel,324110 211000,0.000860,0.019905,0.000968,sum of groups
+311514,"Dry, condensed, and evaporated dairy product manufacturing",b,gas,221200,0.001557,0.003739,0.001810,sum of groups
+311514,"Dry, condensed, and evaporated dairy product manufacturing",b,petrochemical,325211,0.003193,0.013638,0.001852,sum of groups
+311514,"Dry, condensed, and evaporated dairy product manufacturing",b,freight,484000 482000 483000 481000,0.033440,0.070465,0.029126,sum of groups
+311514,"Dry, condensed, and evaporated dairy product manufacturing",b,total_hormuz,324110 211000 221200 221100 325310 325211,0.013213,0.072113,0.012458,sum of groups
+311514,"Dry, condensed, and evaporated dairy product manufacturing",p,refined_petroleum,324110,0.000860,0.021691,0.000968,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",p,crude_oil_gas_extraction,211000,0.000000,0.003290,0.000000,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",p,gas_distribution,221200,0.001557,0.003899,0.001810,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",p,electricity,221100,0.007603,0.028289,0.007829,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",p,fertilizer,325310,0.000000,0.006874,0.000000,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",p,plastics_packaging_film,326110,0.002908,0.006079,0.002104,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",p,plastics_bottles,326160,0.007921,0.009706,0.009091,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",p,plastics_other,326120 326130 326140 326150 326190,0.003758,0.009934,0.002946,
+311514,"Dry, condensed, and evaporated dairy product manufacturing",p,paper_packaging,322210 322220,0.022667,0.031077,0.025422,computed with paper packaging added to the exogenous set
+311514,"Dry, condensed, and evaporated dairy product manufacturing",p,fuel,324110 211000,0.000860,0.024981,0.000968,sum of groups
+311514,"Dry, condensed, and evaporated dairy product manufacturing",p,gas,221200,0.001557,0.003899,0.001810,sum of groups
+311514,"Dry, condensed, and evaporated dairy product manufacturing",p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.014587,0.025719,0.014142,sum of groups
+311514,"Dry, condensed, and evaporated dairy product manufacturing",p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.024607,0.089763,0.024749,sum of groups
+31151A,Fluid milk and butter manufacturing,a,refined_petroleum,324110,0.000699,0.026028,0.000701,
+31151A,Fluid milk and butter manufacturing,a,crude_oil_gas_extraction,211000,0.000000,0.002334,0.000000,
+31151A,Fluid milk and butter manufacturing,a,gas_distribution,221200,0.001078,0.003665,0.001051,
+31151A,Fluid milk and butter manufacturing,a,electricity,221100,0.007640,0.032037,0.007664,
+31151A,Fluid milk and butter manufacturing,a,fertilizer,325310,0.000000,0.008696,0.000000,
+31151A,Fluid milk and butter manufacturing,a,plastics_resin,325211,0.008571,0.019512,0.009580,
+31151A,Fluid milk and butter manufacturing,a,paper_packaging,322210 322220,0.017911,0.026255,0.017618,computed with paper packaging added to the exogenous set
+31151A,Fluid milk and butter manufacturing,a,fuel,324110 211000,0.000699,0.028362,0.000701,sum of groups
+31151A,Fluid milk and butter manufacturing,a,gas,221200,0.001078,0.003665,0.001051,sum of groups
+31151A,Fluid milk and butter manufacturing,a,petrochemical,325211,0.008571,0.019512,0.009580,sum of groups
+31151A,Fluid milk and butter manufacturing,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.017987,0.092272,0.018997,sum of groups
+31151A,Fluid milk and butter manufacturing,b,refined_petroleum,324110,0.000699,0.020433,0.000701,
+31151A,Fluid milk and butter manufacturing,b,crude_oil_gas_extraction,211000,0.000000,0.002294,0.000000,
+31151A,Fluid milk and butter manufacturing,b,gas_distribution,221200,0.001078,0.003461,0.001051,
+31151A,Fluid milk and butter manufacturing,b,electricity,221100,0.007640,0.030805,0.007664,
+31151A,Fluid milk and butter manufacturing,b,fertilizer,325310,0.000000,0.008683,0.000000,
+31151A,Fluid milk and butter manufacturing,b,plastics_resin,325211,0.008571,0.019352,0.009580,
+31151A,Fluid milk and butter manufacturing,b,truck,484000,0.040420,0.066650,0.041662,
+31151A,Fluid milk and butter manufacturing,b,rail,482000,0.001736,0.010207,0.001659,
+31151A,Fluid milk and butter manufacturing,b,water,483000,0.000234,0.002180,0.000210,
+31151A,Fluid milk and butter manufacturing,b,air,481000,0.000909,0.004080,0.000981,
+31151A,Fluid milk and butter manufacturing,b,paper_packaging,322210 322220,0.017911,0.026085,0.017618,computed with paper packaging added to the exogenous set
+31151A,Fluid milk and butter manufacturing,b,fuel,324110 211000,0.000699,0.022728,0.000701,sum of groups
+31151A,Fluid milk and butter manufacturing,b,gas,221200,0.001078,0.003461,0.001051,sum of groups
+31151A,Fluid milk and butter manufacturing,b,petrochemical,325211,0.008571,0.019352,0.009580,sum of groups
+31151A,Fluid milk and butter manufacturing,b,freight,484000 482000 483000 481000,0.043299,0.083117,0.044512,sum of groups
+31151A,Fluid milk and butter manufacturing,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.017987,0.085029,0.018997,sum of groups
+31151A,Fluid milk and butter manufacturing,p,refined_petroleum,324110,0.000699,0.026175,0.000701,
+31151A,Fluid milk and butter manufacturing,p,crude_oil_gas_extraction,211000,0.000000,0.002963,0.000000,
+31151A,Fluid milk and butter manufacturing,p,gas_distribution,221200,0.001078,0.003682,0.001051,
+31151A,Fluid milk and butter manufacturing,p,electricity,221100,0.007640,0.031409,0.007664,
+31151A,Fluid milk and butter manufacturing,p,fertilizer,325310,0.000000,0.008719,0.000000,
+31151A,Fluid milk and butter manufacturing,p,plastics_packaging_film,326110,0.005569,0.008376,0.005935,
+31151A,Fluid milk and butter manufacturing,p,plastics_bottles,326160,0.006444,0.008195,0.006543,
+31151A,Fluid milk and butter manufacturing,p,plastics_other,326120 326130 326140 326150 326190,0.007203,0.013399,0.007898,
+31151A,Fluid milk and butter manufacturing,p,paper_packaging,322210 322220,0.017911,0.025705,0.017618,computed with paper packaging added to the exogenous set
+31151A,Fluid milk and butter manufacturing,p,fuel,324110 211000,0.000699,0.029138,0.000701,sum of groups
+31151A,Fluid milk and butter manufacturing,p,gas,221200,0.001078,0.003682,0.001051,sum of groups
+31151A,Fluid milk and butter manufacturing,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.019216,0.029970,0.020375,sum of groups
+31151A,Fluid milk and butter manufacturing,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.028632,0.102918,0.029792,sum of groups
+311520,Ice cream and frozen dessert manufacturing,a,refined_petroleum,324110,0.000414,0.017938,0.000393,
+311520,Ice cream and frozen dessert manufacturing,a,crude_oil_gas_extraction,211000,0.000000,0.005566,0.000000,
+311520,Ice cream and frozen dessert manufacturing,a,gas_distribution,221200,0.001048,0.003569,0.001048,
+311520,Ice cream and frozen dessert manufacturing,a,electricity,221100,0.013435,0.033875,0.013880,
+311520,Ice cream and frozen dessert manufacturing,a,fertilizer,325310,0.000000,0.004745,0.000000,
+311520,Ice cream and frozen dessert manufacturing,a,plastics_resin,325211,0.001550,0.013979,0.001048,
+311520,Ice cream and frozen dessert manufacturing,a,paper_packaging,322210 322220,0.044304,0.057555,0.046222,computed with paper packaging added to the exogenous set
+311520,Ice cream and frozen dessert manufacturing,a,fuel,324110 211000,0.000414,0.023504,0.000393,sum of groups
+311520,Ice cream and frozen dessert manufacturing,a,gas,221200,0.001048,0.003569,0.001048,sum of groups
+311520,Ice cream and frozen dessert manufacturing,a,petrochemical,325211,0.001550,0.013979,0.001048,sum of groups
+311520,Ice cream and frozen dessert manufacturing,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.016448,0.079672,0.016368,sum of groups
+311520,Ice cream and frozen dessert manufacturing,b,refined_petroleum,324110,0.000414,0.013831,0.000393,
+311520,Ice cream and frozen dessert manufacturing,b,crude_oil_gas_extraction,211000,0.000000,0.005537,0.000000,
+311520,Ice cream and frozen dessert manufacturing,b,gas_distribution,221200,0.001048,0.003427,0.001048,
+311520,Ice cream and frozen dessert manufacturing,b,electricity,221100,0.013435,0.033036,0.013880,
+311520,Ice cream and frozen dessert manufacturing,b,fertilizer,325310,0.000000,0.004735,0.000000,
+311520,Ice cream and frozen dessert manufacturing,b,plastics_resin,325211,0.001550,0.013865,0.001048,
+311520,Ice cream and frozen dessert manufacturing,b,truck,484000,0.019241,0.043580,0.017677,
+311520,Ice cream and frozen dessert manufacturing,b,rail,482000,0.002965,0.010673,0.003012,
+311520,Ice cream and frozen dessert manufacturing,b,water,483000,0.000885,0.002326,0.000917,
+311520,Ice cream and frozen dessert manufacturing,b,air,481000,0.000434,0.003573,0.000393,
+311520,Ice cream and frozen dessert manufacturing,b,paper_packaging,322210 322220,0.044304,0.057440,0.046222,computed with paper packaging added to the exogenous set
+311520,Ice cream and frozen dessert manufacturing,b,fuel,324110 211000,0.000414,0.019368,0.000393,sum of groups
+311520,Ice cream and frozen dessert manufacturing,b,gas,221200,0.001048,0.003427,0.001048,sum of groups
+311520,Ice cream and frozen dessert manufacturing,b,petrochemical,325211,0.001550,0.013865,0.001048,sum of groups
+311520,Ice cream and frozen dessert manufacturing,b,freight,484000 482000 483000 481000,0.023525,0.060151,0.021998,sum of groups
+311520,Ice cream and frozen dessert manufacturing,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.016448,0.074431,0.016368,sum of groups
+311520,Ice cream and frozen dessert manufacturing,p,refined_petroleum,324110,0.000414,0.017828,0.000393,
+311520,Ice cream and frozen dessert manufacturing,p,crude_oil_gas_extraction,211000,0.000000,0.005680,0.000000,
+311520,Ice cream and frozen dessert manufacturing,p,gas_distribution,221200,0.001048,0.003532,0.001048,
+311520,Ice cream and frozen dessert manufacturing,p,electricity,221100,0.013435,0.032890,0.013880,
+311520,Ice cream and frozen dessert manufacturing,p,fertilizer,325310,0.000000,0.004732,0.000000,
+311520,Ice cream and frozen dessert manufacturing,p,plastics_packaging_film,326110,0.005158,0.008835,0.005107,
+311520,Ice cream and frozen dessert manufacturing,p,plastics_bottles,326160,0.009173,0.011935,0.009297,
+311520,Ice cream and frozen dessert manufacturing,p,plastics_other,326120 326130 326140 326150 326190,0.004075,0.010739,0.003666,
+311520,Ice cream and frozen dessert manufacturing,p,paper_packaging,322210 322220,0.044304,0.056945,0.046222,computed with paper packaging added to the exogenous set
+311520,Ice cream and frozen dessert manufacturing,p,fuel,324110 211000,0.000414,0.023508,0.000393,sum of groups
+311520,Ice cream and frozen dessert manufacturing,p,gas,221200,0.001048,0.003532,0.001048,sum of groups
+311520,Ice cream and frozen dessert manufacturing,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.018405,0.031508,0.018070,sum of groups
+311520,Ice cream and frozen dessert manufacturing,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.033303,0.096171,0.033390,sum of groups
+311615,Poultry processing,a,refined_petroleum,324110,0.000357,0.022589,0.000356,
+311615,Poultry processing,a,crude_oil_gas_extraction,211000,0.000000,0.001125,0.000000,
+311615,Poultry processing,a,gas_distribution,221200,0.000508,0.004483,0.000504,
+311615,Poultry processing,a,electricity,221100,0.005960,0.020728,0.005978,
+311615,Poultry processing,a,fertilizer,325310,0.000000,0.005903,0.000000,
+311615,Poultry processing,a,plastics_resin,325211,0.000000,0.005055,0.000000,
+311615,Poultry processing,a,paper_packaging,322210 322220,0.010735,0.016775,0.010785,computed with paper packaging added to the exogenous set
+311615,Poultry processing,a,fuel,324110 211000,0.000357,0.023714,0.000356,sum of groups
+311615,Poultry processing,a,gas,221200,0.000508,0.004483,0.000504,sum of groups
+311615,Poultry processing,a,petrochemical,325211,0.000000,0.005055,0.000000,sum of groups
+311615,Poultry processing,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.006825,0.059882,0.006839,sum of groups
+311615,Poultry processing,b,refined_petroleum,324110,0.000357,0.015641,0.000356,
+311615,Poultry processing,b,crude_oil_gas_extraction,211000,0.000000,0.001075,0.000000,
+311615,Poultry processing,b,gas_distribution,221200,0.000508,0.004226,0.000504,
+311615,Poultry processing,b,electricity,221100,0.005960,0.019175,0.005978,
+311615,Poultry processing,b,fertilizer,325310,0.000000,0.005887,0.000000,
+311615,Poultry processing,b,plastics_resin,325211,0.000000,0.004852,0.000000,
+311615,Poultry processing,b,truck,484000,0.043499,0.084153,0.043317,
+311615,Poultry processing,b,rail,482000,0.000411,0.013277,0.000401,
+311615,Poultry processing,b,water,483000,0.000060,0.002971,0.000059,
+311615,Poultry processing,b,air,481000,0.000809,0.003626,0.000816,
+311615,Poultry processing,b,paper_packaging,322210 322220,0.010735,0.016560,0.010785,computed with paper packaging added to the exogenous set
+311615,Poultry processing,b,fuel,324110 211000,0.000357,0.016716,0.000356,sum of groups
+311615,Poultry processing,b,gas,221200,0.000508,0.004226,0.000504,sum of groups
+311615,Poultry processing,b,petrochemical,325211,0.000000,0.004852,0.000000,sum of groups
+311615,Poultry processing,b,freight,484000 482000 483000 481000,0.044780,0.104027,0.044593,sum of groups
+311615,Poultry processing,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.006825,0.050856,0.006839,sum of groups
+311615,Poultry processing,p,refined_petroleum,324110,0.000357,0.022480,0.000356,
+311615,Poultry processing,p,crude_oil_gas_extraction,211000,0.000000,0.001108,0.000000,
+311615,Poultry processing,p,gas_distribution,221200,0.000508,0.004454,0.000504,
+311615,Poultry processing,p,electricity,221100,0.005960,0.020282,0.005978,
+311615,Poultry processing,p,fertilizer,325310,0.000000,0.005892,0.000000,
+311615,Poultry processing,p,plastics_packaging_film,326110,0.002395,0.004608,0.002359,
+311615,Poultry processing,p,plastics_bottles,326160,0.000000,0.000364,0.000000,
+311615,Poultry processing,p,plastics_other,326120 326130 326140 326150 326190,0.005491,0.010654,0.005593,
+311615,Poultry processing,p,paper_packaging,322210 322220,0.010735,0.016442,0.010785,computed with paper packaging added to the exogenous set
+311615,Poultry processing,p,fuel,324110 211000,0.000357,0.023588,0.000356,sum of groups
+311615,Poultry processing,p,gas,221200,0.000508,0.004454,0.000504,sum of groups
+311615,Poultry processing,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.007886,0.015626,0.007951,sum of groups
+311615,Poultry processing,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.014712,0.069841,0.014790,sum of groups
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",a,refined_petroleum,324110,0.000407,0.020779,0.000409,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",a,crude_oil_gas_extraction,211000,0.000000,0.000935,0.000000,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",a,gas_distribution,221200,0.000660,0.003225,0.000663,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",a,electricity,221100,0.005049,0.016160,0.005060,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",a,fertilizer,325310,0.000000,0.004594,0.000000,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",a,plastics_resin,325211,0.000031,0.004192,0.000000,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",a,paper_packaging,322210 322220,0.008191,0.012507,0.008182,computed with paper packaging added to the exogenous set
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",a,fuel,324110 211000,0.000407,0.021714,0.000409,sum of groups
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",a,gas,221200,0.000660,0.003225,0.000663,sum of groups
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",a,petrochemical,325211,0.000031,0.004192,0.000000,sum of groups
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",a,total_hormuz,324110 211000 221200 221100 325310 325211,0.006147,0.049885,0.006132,sum of groups
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",b,refined_petroleum,324110,0.000407,0.013863,0.000409,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",b,crude_oil_gas_extraction,211000,0.000000,0.000883,0.000000,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",b,gas_distribution,221200,0.000660,0.002954,0.000663,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",b,electricity,221100,0.005049,0.014509,0.005060,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",b,fertilizer,325310,0.000000,0.004579,0.000000,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",b,plastics_resin,325211,0.000031,0.003984,0.000000,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",b,truck,484000,0.051778,0.092425,0.052210,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",b,rail,482000,0.000861,0.007820,0.000811,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",b,water,483000,0.000085,0.002062,0.000080,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",b,air,481000,0.000510,0.002581,0.000509,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",b,paper_packaging,322210 322220,0.008191,0.012285,0.008182,computed with paper packaging added to the exogenous set
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",b,fuel,324110 211000,0.000407,0.014747,0.000409,sum of groups
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",b,gas,221200,0.000660,0.002954,0.000663,sum of groups
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",b,petrochemical,325211,0.000031,0.003984,0.000000,sum of groups
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",b,freight,484000 482000 483000 481000,0.053234,0.104888,0.053611,sum of groups
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",b,total_hormuz,324110 211000 221200 221100 325310 325211,0.006147,0.040772,0.006132,sum of groups
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",p,refined_petroleum,324110,0.000407,0.020696,0.000409,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",p,crude_oil_gas_extraction,211000,0.000000,0.000911,0.000000,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",p,gas_distribution,221200,0.000660,0.003202,0.000663,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",p,electricity,221100,0.005049,0.015822,0.005060,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",p,fertilizer,325310,0.000000,0.004585,0.000000,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",p,plastics_packaging_film,326110,0.003994,0.005979,0.004028,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",p,plastics_bottles,326160,0.000009,0.000643,0.000000,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",p,plastics_other,326120 326130 326140 326150 326190,0.000880,0.005176,0.000791,
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",p,paper_packaging,322210 322220,0.008191,0.012269,0.008182,computed with paper packaging added to the exogenous set
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",p,fuel,324110 211000,0.000407,0.021607,0.000409,sum of groups
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",p,gas,221200,0.000660,0.003202,0.000663,sum of groups
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.004883,0.011798,0.004818,sum of groups
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.010999,0.057014,0.010950,sum of groups
+311700,Seafood product preparation and packaging,a,refined_petroleum,324110,0.001523,0.021968,0.001533,
+311700,Seafood product preparation and packaging,a,crude_oil_gas_extraction,211000,0.000000,0.001136,0.000000,
+311700,Seafood product preparation and packaging,a,gas_distribution,221200,0.002755,0.004072,0.002774,
+311700,Seafood product preparation and packaging,a,electricity,221100,0.007483,0.015800,0.007445,
+311700,Seafood product preparation and packaging,a,fertilizer,325310,0.000000,0.000635,0.000000,
+311700,Seafood product preparation and packaging,a,plastics_resin,325211,0.000000,0.003253,0.000000,
+311700,Seafood product preparation and packaging,a,paper_packaging,322210 322220,0.013145,0.017237,0.012993,computed with paper packaging added to the exogenous set
+311700,Seafood product preparation and packaging,a,fuel,324110 211000,0.001523,0.023104,0.001533,sum of groups
+311700,Seafood product preparation and packaging,a,gas,221200,0.002755,0.004072,0.002774,sum of groups
+311700,Seafood product preparation and packaging,a,petrochemical,325211,0.000000,0.003253,0.000000,sum of groups
+311700,Seafood product preparation and packaging,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.011761,0.046864,0.011752,sum of groups
+311700,Seafood product preparation and packaging,b,refined_petroleum,324110,0.001523,0.017666,0.001533,
+311700,Seafood product preparation and packaging,b,crude_oil_gas_extraction,211000,0.000000,0.001104,0.000000,
+311700,Seafood product preparation and packaging,b,gas_distribution,221200,0.002755,0.003905,0.002774,
+311700,Seafood product preparation and packaging,b,electricity,221100,0.007483,0.014776,0.007445,
+311700,Seafood product preparation and packaging,b,fertilizer,325310,0.000000,0.000626,0.000000,
+311700,Seafood product preparation and packaging,b,plastics_resin,325211,0.000000,0.003125,0.000000,
+311700,Seafood product preparation and packaging,b,truck,484000,0.042570,0.057705,0.042993,
+311700,Seafood product preparation and packaging,b,rail,482000,0.001759,0.003844,0.001679,
+311700,Seafood product preparation and packaging,b,water,483000,0.000253,0.000674,0.000219,
+311700,Seafood product preparation and packaging,b,air,481000,0.000797,0.002673,0.000803,
+311700,Seafood product preparation and packaging,b,paper_packaging,322210 322220,0.013145,0.017102,0.012993,computed with paper packaging added to the exogenous set
+311700,Seafood product preparation and packaging,b,fuel,324110 211000,0.001523,0.018770,0.001533,sum of groups
+311700,Seafood product preparation and packaging,b,gas,221200,0.002755,0.003905,0.002774,sum of groups
+311700,Seafood product preparation and packaging,b,petrochemical,325211,0.000000,0.003125,0.000000,sum of groups
+311700,Seafood product preparation and packaging,b,freight,484000 482000 483000 481000,0.045379,0.064896,0.045693,sum of groups
+311700,Seafood product preparation and packaging,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.011761,0.041202,0.011752,sum of groups
+311700,Seafood product preparation and packaging,p,refined_petroleum,324110,0.001523,0.021919,0.001533,
+311700,Seafood product preparation and packaging,p,crude_oil_gas_extraction,211000,0.000000,0.001142,0.000000,
+311700,Seafood product preparation and packaging,p,gas_distribution,221200,0.002755,0.004058,0.002774,
+311700,Seafood product preparation and packaging,p,electricity,221100,0.007483,0.015569,0.007445,
+311700,Seafood product preparation and packaging,p,fertilizer,325310,0.000000,0.000630,0.000000,
+311700,Seafood product preparation and packaging,p,plastics_packaging_film,326110,0.002530,0.003973,0.002482,
+311700,Seafood product preparation and packaging,p,plastics_bottles,326160,0.000143,0.000364,0.000146,
+311700,Seafood product preparation and packaging,p,plastics_other,326120 326130 326140 326150 326190,0.000296,0.004177,0.000292,
+311700,Seafood product preparation and packaging,p,paper_packaging,322210 322220,0.013145,0.017069,0.012993,computed with paper packaging added to the exogenous set
+311700,Seafood product preparation and packaging,p,fuel,324110 211000,0.001523,0.023061,0.001533,sum of groups
+311700,Seafood product preparation and packaging,p,gas,221200,0.002755,0.004058,0.002774,sum of groups
+311700,Seafood product preparation and packaging,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.002969,0.008514,0.002920,sum of groups
+311700,Seafood product preparation and packaging,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.014730,0.051831,0.014672,sum of groups
+311810,Bread and bakery product manufacturing,a,refined_petroleum,324110,0.001269,0.013642,0.001286,
+311810,Bread and bakery product manufacturing,a,crude_oil_gas_extraction,211000,0.000000,0.002361,0.000000,
+311810,Bread and bakery product manufacturing,a,gas_distribution,221200,0.001433,0.003397,0.001437,
+311810,Bread and bakery product manufacturing,a,electricity,221100,0.009241,0.022436,0.009173,
+311810,Bread and bakery product manufacturing,a,fertilizer,325310,0.000000,0.006143,0.000000,
+311810,Bread and bakery product manufacturing,a,plastics_resin,325211,0.000000,0.006184,0.000000,
+311810,Bread and bakery product manufacturing,a,paper_packaging,322210 322220,0.043691,0.051655,0.043199,computed with paper packaging added to the exogenous set
+311810,Bread and bakery product manufacturing,a,fuel,324110 211000,0.001269,0.016003,0.001286,sum of groups
+311810,Bread and bakery product manufacturing,a,gas,221200,0.001433,0.003397,0.001437,sum of groups
+311810,Bread and bakery product manufacturing,a,petrochemical,325211,0.000000,0.006184,0.000000,sum of groups
+311810,Bread and bakery product manufacturing,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.011944,0.054162,0.011897,sum of groups
+311810,Bread and bakery product manufacturing,b,refined_petroleum,324110,0.001269,0.010058,0.001286,
+311810,Bread and bakery product manufacturing,b,crude_oil_gas_extraction,211000,0.000000,0.002338,0.000000,
+311810,Bread and bakery product manufacturing,b,gas_distribution,221200,0.001433,0.003296,0.001437,
+311810,Bread and bakery product manufacturing,b,electricity,221100,0.009241,0.021857,0.009173,
+311810,Bread and bakery product manufacturing,b,fertilizer,325310,0.000000,0.006134,0.000000,
+311810,Bread and bakery product manufacturing,b,plastics_resin,325211,0.000000,0.006097,0.000000,
+311810,Bread and bakery product manufacturing,b,truck,484000,0.010535,0.025775,0.010384,
+311810,Bread and bakery product manufacturing,b,rail,482000,0.007905,0.015912,0.007755,
+311810,Bread and bakery product manufacturing,b,water,483000,0.001197,0.002840,0.001192,
+311810,Bread and bakery product manufacturing,b,air,481000,0.002795,0.005642,0.002856,
+311810,Bread and bakery product manufacturing,b,paper_packaging,322210 322220,0.043691,0.051566,0.043199,computed with paper packaging added to the exogenous set
+311810,Bread and bakery product manufacturing,b,fuel,324110 211000,0.001269,0.012395,0.001286,sum of groups
+311810,Bread and bakery product manufacturing,b,gas,221200,0.001433,0.003296,0.001437,sum of groups
+311810,Bread and bakery product manufacturing,b,petrochemical,325211,0.000000,0.006097,0.000000,sum of groups
+311810,Bread and bakery product manufacturing,b,freight,484000 482000 483000 481000,0.022432,0.050170,0.022186,sum of groups
+311810,Bread and bakery product manufacturing,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.011944,0.049778,0.011897,sum of groups
+311810,Bread and bakery product manufacturing,p,refined_petroleum,324110,0.001269,0.013556,0.001286,
+311810,Bread and bakery product manufacturing,p,crude_oil_gas_extraction,211000,0.000000,0.002372,0.000000,
+311810,Bread and bakery product manufacturing,p,gas_distribution,221200,0.001433,0.003372,0.001437,
+311810,Bread and bakery product manufacturing,p,electricity,221100,0.009241,0.022022,0.009173,
+311810,Bread and bakery product manufacturing,p,fertilizer,325310,0.000000,0.006133,0.000000,
+311810,Bread and bakery product manufacturing,p,plastics_packaging_film,326110,0.006719,0.009488,0.006525,
+311810,Bread and bakery product manufacturing,p,plastics_bottles,326160,0.000004,0.000678,0.000000,
+311810,Bread and bakery product manufacturing,p,plastics_other,326120 326130 326140 326150 326190,0.000544,0.005216,0.000492,
+311810,Bread and bakery product manufacturing,p,paper_packaging,322210 322220,0.043691,0.051362,0.043199,computed with paper packaging added to the exogenous set
+311810,Bread and bakery product manufacturing,p,fuel,324110 211000,0.001269,0.015928,0.001286,sum of groups
+311810,Bread and bakery product manufacturing,p,gas,221200,0.001433,0.003372,0.001437,sum of groups
+311810,Bread and bakery product manufacturing,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.007267,0.015381,0.007017,sum of groups
+311810,Bread and bakery product manufacturing,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.019211,0.062836,0.018914,sum of groups
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",a,refined_petroleum,324110,0.000859,0.017121,0.000829,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",a,crude_oil_gas_extraction,211000,0.000000,0.002784,0.000000,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",a,gas_distribution,221200,0.001347,0.003902,0.001343,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",a,electricity,221100,0.011138,0.027174,0.011255,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",a,fertilizer,325310,0.000000,0.008734,0.000000,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",a,plastics_resin,325211,0.000029,0.009109,0.000000,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",a,paper_packaging,322210 322220,0.055847,0.066178,0.060975,computed with paper packaging added to the exogenous set
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",a,fuel,324110 211000,0.000859,0.019905,0.000829,sum of groups
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",a,gas,221200,0.001347,0.003902,0.001343,sum of groups
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",a,petrochemical,325211,0.000029,0.009109,0.000000,sum of groups
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",a,total_hormuz,324110 211000 221200 221100 325310 325211,0.013373,0.068824,0.013427,sum of groups
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",b,refined_petroleum,324110,0.000859,0.012341,0.000829,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",b,crude_oil_gas_extraction,211000,0.000000,0.002752,0.000000,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",b,gas_distribution,221200,0.001347,0.003763,0.001343,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",b,electricity,221100,0.011138,0.026379,0.011255,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",b,fertilizer,325310,0.000000,0.008721,0.000000,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",b,plastics_resin,325211,0.000029,0.008987,0.000000,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",b,truck,484000,0.014622,0.035277,0.012400,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",b,rail,482000,0.013016,0.025055,0.010939,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",b,water,483000,0.001574,0.003999,0.000869,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",b,air,481000,0.001207,0.004392,0.001145,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",b,paper_packaging,322210 322220,0.055847,0.066054,0.060975,computed with paper packaging added to the exogenous set
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",b,fuel,324110 211000,0.000859,0.015092,0.000829,sum of groups
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",b,gas,221200,0.001347,0.003763,0.001343,sum of groups
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",b,petrochemical,325211,0.000029,0.008987,0.000000,sum of groups
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",b,freight,484000 482000 483000 481000,0.030419,0.068723,0.025353,sum of groups
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",b,total_hormuz,324110 211000 221200 221100 325310 325211,0.013373,0.062942,0.013427,sum of groups
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",p,refined_petroleum,324110,0.000859,0.016980,0.000829,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",p,crude_oil_gas_extraction,211000,0.000000,0.002774,0.000000,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",p,gas_distribution,221200,0.001347,0.003863,0.001343,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",p,electricity,221100,0.011138,0.026534,0.011255,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",p,fertilizer,325310,0.000000,0.008717,0.000000,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",p,plastics_packaging_film,326110,0.011496,0.015044,0.012874,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",p,plastics_bottles,326160,0.000481,0.001437,0.000000,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",p,plastics_other,326120 326130 326140 326150 326190,0.001373,0.006605,0.000948,
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",p,paper_packaging,322210 322220,0.055847,0.065734,0.060975,computed with paper packaging added to the exogenous set
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",p,fuel,324110 211000,0.000859,0.019754,0.000829,sum of groups
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",p,gas,221200,0.001347,0.003863,0.001343,sum of groups
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.013349,0.023087,0.013822,sum of groups
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.026692,0.081955,0.027249,sum of groups
+311910,Snack food manufacturing,a,refined_petroleum,324110,0.000867,0.016241,0.000856,
+311910,Snack food manufacturing,a,crude_oil_gas_extraction,211000,0.000000,0.003185,0.000000,
+311910,Snack food manufacturing,a,gas_distribution,221200,0.001345,0.003230,0.001323,
+311910,Snack food manufacturing,a,electricity,221100,0.006456,0.020120,0.006329,
+311910,Snack food manufacturing,a,fertilizer,325310,0.000000,0.008399,0.000000,
+311910,Snack food manufacturing,a,plastics_resin,325211,0.000000,0.021630,0.000000,
+311910,Snack food manufacturing,a,paper_packaging,322210 322220,0.017384,0.023977,0.016185,computed with paper packaging added to the exogenous set
+311910,Snack food manufacturing,a,fuel,324110 211000,0.000867,0.019426,0.000856,sum of groups
+311910,Snack food manufacturing,a,gas,221200,0.001345,0.003230,0.001323,sum of groups
+311910,Snack food manufacturing,a,petrochemical,325211,0.000000,0.021630,0.000000,sum of groups
+311910,Snack food manufacturing,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.008668,0.072806,0.008508,sum of groups
+311910,Snack food manufacturing,b,refined_petroleum,324110,0.000867,0.012169,0.000856,
+311910,Snack food manufacturing,b,crude_oil_gas_extraction,211000,0.000000,0.003157,0.000000,
+311910,Snack food manufacturing,b,gas_distribution,221200,0.001345,0.003095,0.001323,
+311910,Snack food manufacturing,b,electricity,221100,0.006456,0.019343,0.006329,
+311910,Snack food manufacturing,b,fertilizer,325310,0.000000,0.008390,0.000000,
+311910,Snack food manufacturing,b,plastics_resin,325211,0.000000,0.021521,0.000000,
+311910,Snack food manufacturing,b,truck,484000,0.022073,0.038252,0.022332,
+311910,Snack food manufacturing,b,rail,482000,0.007460,0.014150,0.007340,
+311910,Snack food manufacturing,b,water,483000,0.002066,0.003415,0.002101,
+311910,Snack food manufacturing,b,air,481000,0.000584,0.003293,0.000571,
+311910,Snack food manufacturing,b,paper_packaging,322210 322220,0.017384,0.023862,0.016185,computed with paper packaging added to the exogenous set
+311910,Snack food manufacturing,b,fuel,324110 211000,0.000867,0.015326,0.000856,sum of groups
+311910,Snack food manufacturing,b,gas,221200,0.001345,0.003095,0.001323,sum of groups
+311910,Snack food manufacturing,b,petrochemical,325211,0.000000,0.021521,0.000000,sum of groups
+311910,Snack food manufacturing,b,freight,484000 482000 483000 481000,0.032182,0.059109,0.032344,sum of groups
+311910,Snack food manufacturing,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.008668,0.067674,0.008508,sum of groups
+311910,Snack food manufacturing,p,refined_petroleum,324110,0.000867,0.015727,0.000856,
+311910,Snack food manufacturing,p,crude_oil_gas_extraction,211000,0.000000,0.002841,0.000000,
+311910,Snack food manufacturing,p,gas_distribution,221200,0.001345,0.003095,0.001323,
+311910,Snack food manufacturing,p,electricity,221100,0.006456,0.017645,0.006329,
+311910,Snack food manufacturing,p,fertilizer,325310,0.000000,0.008337,0.000000,
+311910,Snack food manufacturing,p,plastics_packaging_film,326110,0.011572,0.013570,0.011594,
+311910,Snack food manufacturing,p,plastics_bottles,326160,0.028127,0.028757,0.028791,
+311910,Snack food manufacturing,p,plastics_other,326120 326130 326140 326150 326190,0.020498,0.024801,0.020984,
+311910,Snack food manufacturing,p,paper_packaging,322210 322220,0.017384,0.022603,0.016185,computed with paper packaging added to the exogenous set
+311910,Snack food manufacturing,p,fuel,324110 211000,0.000867,0.018568,0.000856,sum of groups
+311910,Snack food manufacturing,p,gas,221200,0.001345,0.003095,0.001323,sum of groups
+311910,Snack food manufacturing,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.060197,0.067128,0.061368,sum of groups
+311910,Snack food manufacturing,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.068865,0.114772,0.069876,sum of groups
+311920,Coffee and tea manufacturing,a,refined_petroleum,324110,0.000380,0.013407,0.000369,
+311920,Coffee and tea manufacturing,a,crude_oil_gas_extraction,211000,0.000000,0.002408,0.000000,
+311920,Coffee and tea manufacturing,a,gas_distribution,221200,0.000611,0.002471,0.000590,
+311920,Coffee and tea manufacturing,a,electricity,221100,0.004215,0.022092,0.004131,
+311920,Coffee and tea manufacturing,a,fertilizer,325310,0.000000,0.007163,0.000000,
+311920,Coffee and tea manufacturing,a,plastics_resin,325211,0.000096,0.058601,0.000000,
+311920,Coffee and tea manufacturing,a,paper_packaging,322210 322220,0.005809,0.014393,0.005385,computed with paper packaging added to the exogenous set
+311920,Coffee and tea manufacturing,a,fuel,324110 211000,0.000380,0.015815,0.000369,sum of groups
+311920,Coffee and tea manufacturing,a,gas,221200,0.000611,0.002471,0.000590,sum of groups
+311920,Coffee and tea manufacturing,a,petrochemical,325211,0.000096,0.058601,0.000000,sum of groups
+311920,Coffee and tea manufacturing,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.005302,0.106143,0.005090,sum of groups
+311920,Coffee and tea manufacturing,b,refined_petroleum,324110,0.000380,0.009696,0.000369,
+311920,Coffee and tea manufacturing,b,crude_oil_gas_extraction,211000,0.000000,0.002382,0.000000,
+311920,Coffee and tea manufacturing,b,gas_distribution,221200,0.000611,0.002338,0.000590,
+311920,Coffee and tea manufacturing,b,electricity,221100,0.004215,0.021306,0.004131,
+311920,Coffee and tea manufacturing,b,fertilizer,325310,0.000000,0.007155,0.000000,
+311920,Coffee and tea manufacturing,b,plastics_resin,325211,0.000096,0.058499,0.000000,
+311920,Coffee and tea manufacturing,b,truck,484000,0.032194,0.041839,0.032239,
+311920,Coffee and tea manufacturing,b,rail,482000,0.001076,0.005160,0.001033,
+311920,Coffee and tea manufacturing,b,water,483000,0.002100,0.002570,0.002139,
+311920,Coffee and tea manufacturing,b,air,481000,0.001239,0.004121,0.001254,
+311920,Coffee and tea manufacturing,b,paper_packaging,322210 322220,0.005809,0.014284,0.005385,computed with paper packaging added to the exogenous set
+311920,Coffee and tea manufacturing,b,fuel,324110 211000,0.000380,0.012079,0.000369,sum of groups
+311920,Coffee and tea manufacturing,b,gas,221200,0.000611,0.002338,0.000590,sum of groups
+311920,Coffee and tea manufacturing,b,petrochemical,325211,0.000096,0.058499,0.000000,sum of groups
+311920,Coffee and tea manufacturing,b,freight,484000 482000 483000 481000,0.036609,0.053689,0.036665,sum of groups
+311920,Coffee and tea manufacturing,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.005302,0.101377,0.005090,sum of groups
+311920,Coffee and tea manufacturing,p,refined_petroleum,324110,0.000380,0.011589,0.000369,
+311920,Coffee and tea manufacturing,p,crude_oil_gas_extraction,211000,0.000000,0.001267,0.000000,
+311920,Coffee and tea manufacturing,p,gas_distribution,221200,0.000611,0.001998,0.000590,
+311920,Coffee and tea manufacturing,p,electricity,221100,0.004215,0.014194,0.004131,
+311920,Coffee and tea manufacturing,p,fertilizer,325310,0.000000,0.006975,0.000000,
+311920,Coffee and tea manufacturing,p,plastics_packaging_film,326110,0.001676,0.002840,0.001623,
+311920,Coffee and tea manufacturing,p,plastics_bottles,326160,0.068291,0.068563,0.069642,
+311920,Coffee and tea manufacturing,p,plastics_other,326120 326130 326140 326150 326190,0.144744,0.148047,0.147916,
+311920,Coffee and tea manufacturing,p,paper_packaging,322210 322220,0.005809,0.009538,0.005385,computed with paper packaging added to the exogenous set
+311920,Coffee and tea manufacturing,p,fuel,324110 211000,0.000380,0.012856,0.000369,sum of groups
+311920,Coffee and tea manufacturing,p,gas,221200,0.000611,0.001998,0.000590,sum of groups
+311920,Coffee and tea manufacturing,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.214711,0.219450,0.219181,sum of groups
+311920,Coffee and tea manufacturing,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.219916,0.255472,0.224271,sum of groups
+311930,Flavoring syrup and concentrate manufacturing,a,refined_petroleum,324110,0.000530,0.007933,0.000516,
+311930,Flavoring syrup and concentrate manufacturing,a,crude_oil_gas_extraction,211000,0.000000,0.003151,0.000000,
+311930,Flavoring syrup and concentrate manufacturing,a,gas_distribution,221200,0.000611,0.001838,0.000601,
+311930,Flavoring syrup and concentrate manufacturing,a,electricity,221100,0.004661,0.013687,0.004468,
+311930,Flavoring syrup and concentrate manufacturing,a,fertilizer,325310,0.000000,0.002561,0.000000,
+311930,Flavoring syrup and concentrate manufacturing,a,plastics_resin,325211,0.000003,0.005095,0.000000,
+311930,Flavoring syrup and concentrate manufacturing,a,paper_packaging,322210 322220,0.006909,0.011920,0.006616,computed with paper packaging added to the exogenous set
+311930,Flavoring syrup and concentrate manufacturing,a,fuel,324110 211000,0.000530,0.011084,0.000516,sum of groups
+311930,Flavoring syrup and concentrate manufacturing,a,gas,221200,0.000611,0.001838,0.000601,sum of groups
+311930,Flavoring syrup and concentrate manufacturing,a,petrochemical,325211,0.000003,0.005095,0.000000,sum of groups
+311930,Flavoring syrup and concentrate manufacturing,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.005804,0.034265,0.005585,sum of groups
+311930,Flavoring syrup and concentrate manufacturing,b,refined_petroleum,324110,0.000530,0.005838,0.000516,
+311930,Flavoring syrup and concentrate manufacturing,b,crude_oil_gas_extraction,211000,0.000000,0.003137,0.000000,
+311930,Flavoring syrup and concentrate manufacturing,b,gas_distribution,221200,0.000611,0.001773,0.000601,
+311930,Flavoring syrup and concentrate manufacturing,b,electricity,221100,0.004661,0.013305,0.004468,
+311930,Flavoring syrup and concentrate manufacturing,b,fertilizer,325310,0.000000,0.002556,0.000000,
+311930,Flavoring syrup and concentrate manufacturing,b,plastics_resin,325211,0.000003,0.005041,0.000000,
+311930,Flavoring syrup and concentrate manufacturing,b,truck,484000,0.009036,0.018753,0.008850,
+311930,Flavoring syrup and concentrate manufacturing,b,rail,482000,0.003412,0.006872,0.003437,
+311930,Flavoring syrup and concentrate manufacturing,b,water,483000,0.000353,0.001099,0.000344,
+311930,Flavoring syrup and concentrate manufacturing,b,air,481000,0.000952,0.003103,0.000945,
+311930,Flavoring syrup and concentrate manufacturing,b,paper_packaging,322210 322220,0.006909,0.011863,0.006616,computed with paper packaging added to the exogenous set
+311930,Flavoring syrup and concentrate manufacturing,b,fuel,324110 211000,0.000530,0.008975,0.000516,sum of groups
+311930,Flavoring syrup and concentrate manufacturing,b,gas,221200,0.000611,0.001773,0.000601,sum of groups
+311930,Flavoring syrup and concentrate manufacturing,b,petrochemical,325211,0.000003,0.005041,0.000000,sum of groups
+311930,Flavoring syrup and concentrate manufacturing,b,freight,484000 482000 483000 481000,0.013753,0.029828,0.013575,sum of groups
+311930,Flavoring syrup and concentrate manufacturing,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.005804,0.031651,0.005585,sum of groups
+311930,Flavoring syrup and concentrate manufacturing,p,refined_petroleum,324110,0.000530,0.007843,0.000516,
+311930,Flavoring syrup and concentrate manufacturing,p,crude_oil_gas_extraction,211000,0.000000,0.003138,0.000000,
+311930,Flavoring syrup and concentrate manufacturing,p,gas_distribution,221200,0.000611,0.001813,0.000601,
+311930,Flavoring syrup and concentrate manufacturing,p,electricity,221100,0.004661,0.013213,0.004468,
+311930,Flavoring syrup and concentrate manufacturing,p,fertilizer,325310,0.000000,0.002552,0.000000,
+311930,Flavoring syrup and concentrate manufacturing,p,plastics_packaging_film,326110,0.000958,0.002469,0.000945,
+311930,Flavoring syrup and concentrate manufacturing,p,plastics_bottles,326160,0.003128,0.003973,0.000086,
+311930,Flavoring syrup and concentrate manufacturing,p,plastics_other,326120 326130 326140 326150 326190,0.004388,0.008178,0.004124,
+311930,Flavoring syrup and concentrate manufacturing,p,paper_packaging,322210 322220,0.006909,0.011618,0.006616,computed with paper packaging added to the exogenous set
+311930,Flavoring syrup and concentrate manufacturing,p,fuel,324110 211000,0.000530,0.010980,0.000516,sum of groups
+311930,Flavoring syrup and concentrate manufacturing,p,gas,221200,0.000611,0.001813,0.000601,sum of groups
+311930,Flavoring syrup and concentrate manufacturing,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.008474,0.014621,0.005155,sum of groups
+311930,Flavoring syrup and concentrate manufacturing,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.014275,0.043179,0.010740,sum of groups
+311940,Seasoning and dressing manufacturing,a,refined_petroleum,324110,0.000507,0.014011,0.000468,
+311940,Seasoning and dressing manufacturing,a,crude_oil_gas_extraction,211000,0.000002,0.003483,0.000000,
+311940,Seasoning and dressing manufacturing,a,gas_distribution,221200,0.000664,0.002703,0.000608,
+311940,Seasoning and dressing manufacturing,a,electricity,221100,0.005361,0.022550,0.005240,
+311940,Seasoning and dressing manufacturing,a,fertilizer,325310,0.000011,0.005322,0.000000,
+311940,Seasoning and dressing manufacturing,a,plastics_resin,325211,0.000119,0.044400,0.000000,
+311940,Seasoning and dressing manufacturing,a,paper_packaging,322210 322220,0.031760,0.040173,0.033173,computed with paper packaging added to the exogenous set
+311940,Seasoning and dressing manufacturing,a,fuel,324110 211000,0.000509,0.017493,0.000468,sum of groups
+311940,Seasoning and dressing manufacturing,a,gas,221200,0.000664,0.002703,0.000608,sum of groups
+311940,Seasoning and dressing manufacturing,a,petrochemical,325211,0.000119,0.044400,0.000000,sum of groups
+311940,Seasoning and dressing manufacturing,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.006665,0.092468,0.006316,sum of groups
+311940,Seasoning and dressing manufacturing,b,refined_petroleum,324110,0.000507,0.010285,0.000468,
+311940,Seasoning and dressing manufacturing,b,crude_oil_gas_extraction,211000,0.000002,0.003457,0.000000,
+311940,Seasoning and dressing manufacturing,b,gas_distribution,221200,0.000664,0.002581,0.000608,
+311940,Seasoning and dressing manufacturing,b,electricity,221100,0.005361,0.021827,0.005240,
+311940,Seasoning and dressing manufacturing,b,fertilizer,325310,0.000011,0.005313,0.000000,
+311940,Seasoning and dressing manufacturing,b,plastics_resin,325211,0.000119,0.044301,0.000000,
+311940,Seasoning and dressing manufacturing,b,truck,484000,0.020188,0.036623,0.019557,
+311940,Seasoning and dressing manufacturing,b,rail,482000,0.004074,0.010871,0.003603,
+311940,Seasoning and dressing manufacturing,b,water,483000,0.000944,0.002083,0.000889,
+311940,Seasoning and dressing manufacturing,b,air,481000,0.001334,0.004275,0.001404,
+311940,Seasoning and dressing manufacturing,b,paper_packaging,322210 322220,0.031760,0.040070,0.033173,computed with paper packaging added to the exogenous set
+311940,Seasoning and dressing manufacturing,b,fuel,324110 211000,0.000509,0.013742,0.000468,sum of groups
+311940,Seasoning and dressing manufacturing,b,gas,221200,0.000664,0.002581,0.000608,sum of groups
+311940,Seasoning and dressing manufacturing,b,petrochemical,325211,0.000119,0.044301,0.000000,sum of groups
+311940,Seasoning and dressing manufacturing,b,freight,484000 482000 483000 481000,0.026541,0.053853,0.025453,sum of groups
+311940,Seasoning and dressing manufacturing,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.006665,0.087764,0.006316,sum of groups
+311940,Seasoning and dressing manufacturing,p,refined_petroleum,324110,0.000507,0.012962,0.000468,
+311940,Seasoning and dressing manufacturing,p,crude_oil_gas_extraction,211000,0.000002,0.002687,0.000000,
+311940,Seasoning and dressing manufacturing,p,gas_distribution,221200,0.000664,0.002429,0.000608,
+311940,Seasoning and dressing manufacturing,p,electricity,221100,0.005361,0.017069,0.005240,
+311940,Seasoning and dressing manufacturing,p,fertilizer,325310,0.000011,0.005190,0.000000,
+311940,Seasoning and dressing manufacturing,p,plastics_packaging_film,326110,0.009556,0.012206,0.010200,
+311940,Seasoning and dressing manufacturing,p,plastics_bottles,326160,0.077808,0.080066,0.085903,
+311940,Seasoning and dressing manufacturing,p,plastics_other,326120 326130 326140 326150 326190,0.040537,0.045651,0.042671,
+311940,Seasoning and dressing manufacturing,p,paper_packaging,322210 322220,0.031760,0.037388,0.033173,computed with paper packaging added to the exogenous set
+311940,Seasoning and dressing manufacturing,p,fuel,324110 211000,0.000509,0.015649,0.000468,sum of groups
+311940,Seasoning and dressing manufacturing,p,gas,221200,0.000664,0.002429,0.000608,sum of groups
+311940,Seasoning and dressing manufacturing,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.127901,0.137923,0.138773,sum of groups
+311940,Seasoning and dressing manufacturing,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.134446,0.178260,0.145090,sum of groups
+311990,All other food manufacturing,a,refined_petroleum,324110,0.000631,0.017735,0.000577,
+311990,All other food manufacturing,a,crude_oil_gas_extraction,211000,0.000000,0.002394,0.000000,
+311990,All other food manufacturing,a,gas_distribution,221200,0.000974,0.003205,0.000882,
+311990,All other food manufacturing,a,electricity,221100,0.007401,0.023079,0.007023,
+311990,All other food manufacturing,a,fertilizer,325310,0.000001,0.011049,0.000000,
+311990,All other food manufacturing,a,plastics_resin,325211,0.000036,0.012220,0.000000,
+311990,All other food manufacturing,a,paper_packaging,322210 322220,0.034284,0.042978,0.032299,computed with paper packaging added to the exogenous set
+311990,All other food manufacturing,a,fuel,324110 211000,0.000632,0.020129,0.000577,sum of groups
+311990,All other food manufacturing,a,gas,221200,0.000974,0.003205,0.000882,sum of groups
+311990,All other food manufacturing,a,petrochemical,325211,0.000036,0.012220,0.000000,sum of groups
+311990,All other food manufacturing,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.009043,0.069682,0.008482,sum of groups
+311990,All other food manufacturing,b,refined_petroleum,324110,0.000631,0.012822,0.000577,
+311990,All other food manufacturing,b,crude_oil_gas_extraction,211000,0.000000,0.002360,0.000000,
+311990,All other food manufacturing,b,gas_distribution,221200,0.000974,0.003040,0.000882,
+311990,All other food manufacturing,b,electricity,221100,0.007401,0.022118,0.007023,
+311990,All other food manufacturing,b,fertilizer,325310,0.000001,0.011037,0.000000,
+311990,All other food manufacturing,b,plastics_resin,325211,0.000036,0.012086,0.000000,
+311990,All other food manufacturing,b,truck,484000,0.030624,0.048209,0.032909,
+311990,All other food manufacturing,b,rail,482000,0.007466,0.015482,0.007226,
+311990,All other food manufacturing,b,water,483000,0.002203,0.003890,0.002409,
+311990,All other food manufacturing,b,air,481000,0.001053,0.003924,0.001052,
+311990,All other food manufacturing,b,paper_packaging,322210 322220,0.034284,0.042839,0.032299,computed with paper packaging added to the exogenous set
+311990,All other food manufacturing,b,fuel,324110 211000,0.000632,0.015182,0.000577,sum of groups
+311990,All other food manufacturing,b,gas,221200,0.000974,0.003040,0.000882,sum of groups
+311990,All other food manufacturing,b,petrochemical,325211,0.000036,0.012086,0.000000,sum of groups
+311990,All other food manufacturing,b,freight,484000 482000 483000 481000,0.041346,0.071505,0.043596,sum of groups
+311990,All other food manufacturing,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.009043,0.063464,0.008482,sum of groups
+311990,All other food manufacturing,p,refined_petroleum,324110,0.000631,0.017452,0.000577,
+311990,All other food manufacturing,p,crude_oil_gas_extraction,211000,0.000000,0.002316,0.000000,
+311990,All other food manufacturing,p,gas_distribution,221200,0.000974,0.003129,0.000882,
+311990,All other food manufacturing,p,electricity,221100,0.007401,0.021888,0.007023,
+311990,All other food manufacturing,p,fertilizer,325310,0.000001,0.011021,0.000000,
+311990,All other food manufacturing,p,plastics_packaging_film,326110,0.007196,0.010034,0.006751,
+311990,All other food manufacturing,p,plastics_bottles,326160,0.002707,0.003517,0.001696,
+311990,All other food manufacturing,p,plastics_other,326120 326130 326140 326150 326190,0.020389,0.025753,0.022561,
+311990,All other food manufacturing,p,paper_packaging,322210 322220,0.034284,0.042133,0.032299,computed with paper packaging added to the exogenous set
+311990,All other food manufacturing,p,fuel,324110 211000,0.000632,0.019768,0.000577,sum of groups
+311990,All other food manufacturing,p,gas,221200,0.000974,0.003129,0.000882,sum of groups
+311990,All other food manufacturing,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.030292,0.039304,0.031009,sum of groups
+311990,All other food manufacturing,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.039299,0.095111,0.039491,sum of groups
+312110,Soft drink and ice manufacturing,a,refined_petroleum,324110,0.000763,0.010182,0.000755,
+312110,Soft drink and ice manufacturing,a,crude_oil_gas_extraction,211000,0.000000,0.004115,0.000000,
+312110,Soft drink and ice manufacturing,a,gas_distribution,221200,0.000807,0.002552,0.000778,
+312110,Soft drink and ice manufacturing,a,electricity,221100,0.009552,0.027862,0.009608,
+312110,Soft drink and ice manufacturing,a,fertilizer,325310,0.000000,0.001412,0.000000,
+312110,Soft drink and ice manufacturing,a,plastics_resin,325211,0.000184,0.032032,0.000000,
+312110,Soft drink and ice manufacturing,a,paper_packaging,322210 322220,0.009654,0.017098,0.009173,computed with paper packaging added to the exogenous set
+312110,Soft drink and ice manufacturing,a,fuel,324110 211000,0.000763,0.014298,0.000755,sum of groups
+312110,Soft drink and ice manufacturing,a,gas,221200,0.000807,0.002552,0.000778,sum of groups
+312110,Soft drink and ice manufacturing,a,petrochemical,325211,0.000184,0.032032,0.000000,sum of groups
+312110,Soft drink and ice manufacturing,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.011307,0.078155,0.011141,sum of groups
+312110,Soft drink and ice manufacturing,b,refined_petroleum,324110,0.000763,0.007493,0.000755,
+312110,Soft drink and ice manufacturing,b,crude_oil_gas_extraction,211000,0.000000,0.004097,0.000000,
+312110,Soft drink and ice manufacturing,b,gas_distribution,221200,0.000807,0.002468,0.000778,
+312110,Soft drink and ice manufacturing,b,electricity,221100,0.009552,0.027358,0.009608,
+312110,Soft drink and ice manufacturing,b,fertilizer,325310,0.000000,0.001406,0.000000,
+312110,Soft drink and ice manufacturing,b,plastics_resin,325211,0.000184,0.031963,0.000000,
+312110,Soft drink and ice manufacturing,b,truck,484000,0.011857,0.025367,0.011118,
+312110,Soft drink and ice manufacturing,b,rail,482000,0.002482,0.007367,0.002471,
+312110,Soft drink and ice manufacturing,b,water,483000,0.000444,0.001154,0.000435,
+312110,Soft drink and ice manufacturing,b,air,481000,0.001124,0.004347,0.001144,
+312110,Soft drink and ice manufacturing,b,paper_packaging,322210 322220,0.009654,0.017025,0.009173,computed with paper packaging added to the exogenous set
+312110,Soft drink and ice manufacturing,b,fuel,324110 211000,0.000763,0.011590,0.000755,sum of groups
+312110,Soft drink and ice manufacturing,b,gas,221200,0.000807,0.002468,0.000778,sum of groups
+312110,Soft drink and ice manufacturing,b,petrochemical,325211,0.000184,0.031963,0.000000,sum of groups
+312110,Soft drink and ice manufacturing,b,freight,484000 482000 483000 481000,0.015907,0.038235,0.015167,sum of groups
+312110,Soft drink and ice manufacturing,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.011307,0.074785,0.011141,sum of groups
+312110,Soft drink and ice manufacturing,p,refined_petroleum,324110,0.000763,0.009541,0.000755,
+312110,Soft drink and ice manufacturing,p,crude_oil_gas_extraction,211000,0.000000,0.003546,0.000000,
+312110,Soft drink and ice manufacturing,p,gas_distribution,221200,0.000807,0.002384,0.000778,
+312110,Soft drink and ice manufacturing,p,electricity,221100,0.009552,0.023893,0.009608,
+312110,Soft drink and ice manufacturing,p,fertilizer,325310,0.000000,0.001320,0.000000,
+312110,Soft drink and ice manufacturing,p,plastics_packaging_film,326110,0.000195,0.002667,0.000000,
+312110,Soft drink and ice manufacturing,p,plastics_bottles,326160,0.075251,0.076136,0.078579,
+312110,Soft drink and ice manufacturing,p,plastics_other,326120 326130 326140 326150 326190,0.006077,0.011844,0.005925,
+312110,Soft drink and ice manufacturing,p,paper_packaging,322210 322220,0.009654,0.015369,0.009173,computed with paper packaging added to the exogenous set
+312110,Soft drink and ice manufacturing,p,fuel,324110 211000,0.000763,0.013087,0.000755,sum of groups
+312110,Soft drink and ice manufacturing,p,gas,221200,0.000807,0.002384,0.000778,sum of groups
+312110,Soft drink and ice manufacturing,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.081523,0.090646,0.084504,sum of groups
+312110,Soft drink and ice manufacturing,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.092645,0.131330,0.095644,sum of groups
+312120,Breweries,a,refined_petroleum,324110,0.000913,0.011932,0.000911,
+312120,Breweries,a,crude_oil_gas_extraction,211000,0.000004,0.001730,0.000000,
+312120,Breweries,a,gas_distribution,221200,0.001032,0.002989,0.001036,
+312120,Breweries,a,electricity,221100,0.007335,0.022663,0.007221,
+312120,Breweries,a,fertilizer,325310,0.000005,0.005024,0.000000,
+312120,Breweries,a,plastics_resin,325211,0.000001,0.005626,0.000000,
+312120,Breweries,a,paper_packaging,322210 322220,0.026923,0.033806,0.027347,computed with paper packaging added to the exogenous set
+312120,Breweries,a,fuel,324110 211000,0.000918,0.013662,0.000911,sum of groups
+312120,Breweries,a,gas,221200,0.001032,0.002989,0.001036,sum of groups
+312120,Breweries,a,petrochemical,325211,0.000001,0.005626,0.000000,sum of groups
+312120,Breweries,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.009291,0.049963,0.009168,sum of groups
+312120,Breweries,b,refined_petroleum,324110,0.000913,0.008547,0.000911,
+312120,Breweries,b,crude_oil_gas_extraction,211000,0.000004,0.001707,0.000000,
+312120,Breweries,b,gas_distribution,221200,0.001032,0.002881,0.001036,
+312120,Breweries,b,electricity,221100,0.007335,0.022037,0.007221,
+312120,Breweries,b,fertilizer,325310,0.000005,0.005015,0.000000,
+312120,Breweries,b,plastics_resin,325211,0.000001,0.005536,0.000000,
+312120,Breweries,b,truck,484000,0.016016,0.030359,0.015479,
+312120,Breweries,b,rail,482000,0.006002,0.013315,0.005024,
+312120,Breweries,b,water,483000,0.001045,0.002443,0.000816,
+312120,Breweries,b,air,481000,0.000565,0.002984,0.000565,
+312120,Breweries,b,paper_packaging,322210 322220,0.026923,0.033713,0.027347,computed with paper packaging added to the exogenous set
+312120,Breweries,b,fuel,324110 211000,0.000918,0.010254,0.000911,sum of groups
+312120,Breweries,b,gas,221200,0.001032,0.002881,0.001036,sum of groups
+312120,Breweries,b,petrochemical,325211,0.000001,0.005536,0.000000,sum of groups
+312120,Breweries,b,freight,484000 482000 483000 481000,0.023627,0.049101,0.021884,sum of groups
+312120,Breweries,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.009291,0.045723,0.009168,sum of groups
+312120,Breweries,p,refined_petroleum,324110,0.000913,0.012009,0.000911,
+312120,Breweries,p,crude_oil_gas_extraction,211000,0.000004,0.001967,0.000000,
+312120,Breweries,p,gas_distribution,221200,0.001032,0.003002,0.001036,
+312120,Breweries,p,electricity,221100,0.007335,0.022596,0.007221,
+312120,Breweries,p,fertilizer,325310,0.000005,0.005035,0.000000,
+312120,Breweries,p,plastics_packaging_film,326110,0.001110,0.003376,0.001068,
+312120,Breweries,p,plastics_bottles,326160,0.000032,0.000221,0.000000,
+312120,Breweries,p,plastics_other,326120 326130 326140 326150 326190,0.000344,0.003227,0.000345,
+312120,Breweries,p,paper_packaging,322210 322220,0.026923,0.033698,0.027347,computed with paper packaging added to the exogenous set
+312120,Breweries,p,fuel,324110 211000,0.000918,0.013976,0.000911,sum of groups
+312120,Breweries,p,gas,221200,0.001032,0.003002,0.001036,sum of groups
+312120,Breweries,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.001486,0.006823,0.001413,sum of groups
+312120,Breweries,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.010776,0.051433,0.010581,sum of groups
+312130,Wineries,a,refined_petroleum,324110,0.000328,0.008804,0.000327,
+312130,Wineries,a,crude_oil_gas_extraction,211000,0.000000,0.000740,0.000000,
+312130,Wineries,a,gas_distribution,221200,0.000375,0.001674,0.000374,
+312130,Wineries,a,electricity,221100,0.004440,0.015303,0.004437,
+312130,Wineries,a,fertilizer,325310,0.000000,0.004639,0.000000,
+312130,Wineries,a,plastics_resin,325211,0.000000,0.003458,0.000000,
+312130,Wineries,a,paper_packaging,322210 322220,0.015053,0.019974,0.015040,computed with paper packaging added to the exogenous set
+312130,Wineries,a,fuel,324110 211000,0.000328,0.009544,0.000327,sum of groups
+312130,Wineries,a,gas,221200,0.000375,0.001674,0.000374,sum of groups
+312130,Wineries,a,petrochemical,325211,0.000000,0.003458,0.000000,sum of groups
+312130,Wineries,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.005143,0.034619,0.005138,sum of groups
+312130,Wineries,b,refined_petroleum,324110,0.000328,0.005894,0.000327,
+312130,Wineries,b,crude_oil_gas_extraction,211000,0.000000,0.000720,0.000000,
+312130,Wineries,b,gas_distribution,221200,0.000375,0.001569,0.000374,
+312130,Wineries,b,electricity,221100,0.004440,0.014678,0.004437,
+312130,Wineries,b,fertilizer,325310,0.000000,0.004633,0.000000,
+312130,Wineries,b,plastics_resin,325211,0.000000,0.003378,0.000000,
+312130,Wineries,b,truck,484000,0.025995,0.033708,0.026016,
+312130,Wineries,b,rail,482000,0.000895,0.002856,0.000887,
+312130,Wineries,b,water,483000,0.001447,0.001777,0.001448,
+312130,Wineries,b,air,481000,0.001213,0.003651,0.001214,
+312130,Wineries,b,paper_packaging,322210 322220,0.015053,0.019890,0.015040,computed with paper packaging added to the exogenous set
+312130,Wineries,b,fuel,324110 211000,0.000328,0.006614,0.000327,sum of groups
+312130,Wineries,b,gas,221200,0.000375,0.001569,0.000374,sum of groups
+312130,Wineries,b,petrochemical,325211,0.000000,0.003378,0.000000,sum of groups
+312130,Wineries,b,freight,484000 482000 483000 481000,0.029549,0.041992,0.029566,sum of groups
+312130,Wineries,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.005143,0.030872,0.005138,sum of groups
+312130,Wineries,p,refined_petroleum,324110,0.000328,0.008842,0.000327,
+312130,Wineries,p,crude_oil_gas_extraction,211000,0.000000,0.000877,0.000000,
+312130,Wineries,p,gas_distribution,221200,0.000375,0.001680,0.000374,
+312130,Wineries,p,electricity,221100,0.004440,0.015240,0.004437,
+312130,Wineries,p,fertilizer,325310,0.000000,0.004645,0.000000,
+312130,Wineries,p,plastics_packaging_film,326110,0.000002,0.001635,0.000000,
+312130,Wineries,p,plastics_bottles,326160,0.000010,0.000175,0.000000,
+312130,Wineries,p,plastics_other,326120 326130 326140 326150 326190,0.000051,0.002971,0.000047,
+312130,Wineries,p,paper_packaging,322210 322220,0.015053,0.019891,0.015040,computed with paper packaging added to the exogenous set
+312130,Wineries,p,fuel,324110 211000,0.000328,0.009719,0.000327,sum of groups
+312130,Wineries,p,gas,221200,0.000375,0.001680,0.000374,sum of groups
+312130,Wineries,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.000063,0.004780,0.000047,sum of groups
+312130,Wineries,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.005206,0.036065,0.005184,sum of groups
+312140,Distilleries,a,refined_petroleum,324110,0.003389,0.011894,0.000678,
+312140,Distilleries,a,crude_oil_gas_extraction,211000,0.000886,0.011844,0.000000,
+312140,Distilleries,a,gas_distribution,221200,0.001426,0.002974,0.000740,
+312140,Distilleries,a,electricity,221100,0.005772,0.014935,0.003021,
+312140,Distilleries,a,fertilizer,325310,0.000966,0.004153,0.000000,
+312140,Distilleries,a,plastics_resin,325211,0.000234,0.005552,0.000000,
+312140,Distilleries,a,paper_packaging,322210 322220,0.004507,0.007895,0.005055,computed with paper packaging added to the exogenous set
+312140,Distilleries,a,fuel,324110 211000,0.004275,0.023738,0.000678,sum of groups
+312140,Distilleries,a,gas,221200,0.001426,0.002974,0.000740,sum of groups
+312140,Distilleries,a,petrochemical,325211,0.000234,0.005552,0.000000,sum of groups
+312140,Distilleries,a,total_hormuz,324110 211000 221200 221100 325310 325211,0.012673,0.051352,0.004439,sum of groups
+312140,Distilleries,b,refined_petroleum,324110,0.003389,0.009752,0.000678,
+312140,Distilleries,b,crude_oil_gas_extraction,211000,0.000886,0.011830,0.000000,
+312140,Distilleries,b,gas_distribution,221200,0.001426,0.002910,0.000740,
+312140,Distilleries,b,electricity,221100,0.005772,0.014565,0.003021,
+312140,Distilleries,b,fertilizer,325310,0.000966,0.004148,0.000000,
+312140,Distilleries,b,plastics_resin,325211,0.000234,0.005498,0.000000,
+312140,Distilleries,b,truck,484000,0.009872,0.017288,0.007707,
+312140,Distilleries,b,rail,482000,0.005612,0.009367,0.004254,
+312140,Distilleries,b,water,483000,0.000786,0.001390,0.000370,
+312140,Distilleries,b,air,481000,0.000457,0.002605,0.000247,
+312140,Distilleries,b,paper_packaging,322210 322220,0.004507,0.007837,0.005055,computed with paper packaging added to the exogenous set
+312140,Distilleries,b,fuel,324110 211000,0.004275,0.021582,0.000678,sum of groups
+312140,Distilleries,b,gas,221200,0.001426,0.002910,0.000740,sum of groups
+312140,Distilleries,b,petrochemical,325211,0.000234,0.005498,0.000000,sum of groups
+312140,Distilleries,b,freight,484000 482000 483000 481000,0.016726,0.030649,0.012577,sum of groups
+312140,Distilleries,b,total_hormuz,324110 211000 221200 221100 325310 325211,0.012673,0.048702,0.004439,sum of groups
+312140,Distilleries,p,refined_petroleum,324110,0.003389,0.011903,0.000678,
+312140,Distilleries,p,crude_oil_gas_extraction,211000,0.000886,0.011968,0.000000,
+312140,Distilleries,p,gas_distribution,221200,0.001426,0.002971,0.000740,
+312140,Distilleries,p,electricity,221100,0.005772,0.014674,0.003021,
+312140,Distilleries,p,fertilizer,325310,0.000966,0.004155,0.000000,
+312140,Distilleries,p,plastics_packaging_film,326110,0.000165,0.001616,0.000000,
+312140,Distilleries,p,plastics_bottles,326160,0.002790,0.003363,0.003329,
+312140,Distilleries,p,plastics_other,326120 326130 326140 326150 326190,0.001538,0.005096,0.000000,
+312140,Distilleries,p,paper_packaging,322210 322220,0.004507,0.007724,0.005055,computed with paper packaging added to the exogenous set
+312140,Distilleries,p,fuel,324110 211000,0.004275,0.023871,0.000678,sum of groups
+312140,Distilleries,p,gas,221200,0.001426,0.002971,0.000740,sum of groups
+312140,Distilleries,p,petrochemical_products,326110 326160 326120 326130 326140 326150 326190,0.004492,0.010075,0.003329,sum of groups
+312140,Distilleries,p,total_hormuz_products,324110 211000 221200 221100 325310 326110 326160 326120 326130 326140 326150 326190,0.016931,0.055747,0.007768,sum of groups

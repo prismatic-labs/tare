@@ -1,0 +1,745 @@
+{
+  "_about": "Inputs set by hand for the Red Sea page: what share of each food's cost depends on the route, seen from Europe, and what uses it. These are assumptions: no source measures them. scripts/build.py combines them with the observed freight index and writes data/red-sea.json.",
+  "crisis_start": "2023-11-19",
+  "baseline_month": "2023-11",
+  "context_start": "2022-11",
+  "share_uncertainty_pct": 15,
+  "countries": [
+    {
+      "code": "IT",
+      "name": "Italy",
+      "suez_dependency_pct": 95,
+      "impact_multiplier": 1.0,
+      "data_confidence": "high"
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "suez_dependency_pct": 90,
+      "impact_multiplier": 0.95,
+      "data_confidence": "high"
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "suez_dependency_pct": 30,
+      "impact_multiplier": 0.3,
+      "data_confidence": "medium"
+    },
+    {
+      "code": "PH",
+      "name": "Philippines",
+      "suez_dependency_pct": 25,
+      "impact_multiplier": 0.25,
+      "data_confidence": "low"
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "suez_dependency_pct": 35,
+      "impact_multiplier": 0.35,
+      "data_confidence": "high"
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "suez_dependency_pct": 95,
+      "impact_multiplier": 1.0,
+      "data_confidence": "high"
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "suez_dependency_pct": 65,
+      "impact_multiplier": 0.65,
+      "data_confidence": "low"
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "suez_dependency_pct": 45,
+      "impact_multiplier": 0.45,
+      "data_confidence": "medium"
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "suez_dependency_pct": 25,
+      "impact_multiplier": 0.25,
+      "data_confidence": "medium"
+    },
+    {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "suez_dependency_pct": 80,
+      "impact_multiplier": 0.8,
+      "data_confidence": "low"
+    }
+  ],
+  "foods": [
+    {
+      "id": "shrimp",
+      "name": "Shrimp",
+      "category": "seafood",
+      "emoji": "🦐",
+      "dietary": [],
+      "exposure_share_pct": 18,
+      "route": "Frozen shrimp from India, Bangladesh, Vietnam and Thailand."
+    },
+    {
+      "id": "canned_tuna",
+      "name": "Canned Tuna",
+      "category": "seafood",
+      "emoji": "🥫",
+      "dietary": [],
+      "exposure_share_pct": 18,
+      "route": "Canned tuna from Thailand, the Philippines and the Indian Ocean islands."
+    },
+    {
+      "id": "salmon",
+      "name": "Salmon",
+      "category": "seafood",
+      "emoji": "🍣",
+      "dietary": [],
+      "exposure_share_pct": 2,
+      "route": "Almost nothing. Most salmon sold in Europe is farmed in Norway and Scotland."
+    },
+    {
+      "id": "canned_sardines",
+      "name": "Canned Sardines",
+      "category": "seafood",
+      "emoji": "🐟",
+      "dietary": [],
+      "exposure_share_pct": 3,
+      "route": "Very little. Most come from Morocco and Portugal, on the Atlantic side."
+    },
+    {
+      "id": "cod",
+      "name": "Cod",
+      "category": "seafood",
+      "emoji": "🐠",
+      "dietary": [],
+      "exposure_share_pct": 5,
+      "route": "Some cod is frozen, filleted in China and shipped back."
+    },
+    {
+      "id": "chicken",
+      "name": "Chicken",
+      "category": "meat",
+      "emoji": "🍗",
+      "dietary": [],
+      "exposure_share_pct": 2,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "beef",
+      "name": "Beef",
+      "category": "meat",
+      "emoji": "🥩",
+      "dietary": [],
+      "exposure_share_pct": 2,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "pork",
+      "name": "Pork",
+      "category": "meat",
+      "emoji": "🥓",
+      "dietary": [],
+      "exposure_share_pct": 2,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "lamb",
+      "name": "Lamb",
+      "category": "meat",
+      "emoji": "🍖",
+      "dietary": [],
+      "exposure_share_pct": 7,
+      "route": "Some lamb from New Zealand and Australia."
+    },
+    {
+      "id": "turkey",
+      "name": "Turkey",
+      "category": "meat",
+      "emoji": "🦃",
+      "dietary": [],
+      "exposure_share_pct": 2,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "sausages",
+      "name": "Sausages",
+      "category": "meat",
+      "emoji": "🌭",
+      "dietary": [],
+      "exposure_share_pct": 7,
+      "route": "Casings cleaned and sorted in China, and spices from Asia."
+    },
+    {
+      "id": "milk",
+      "name": "Milk",
+      "category": "dairy",
+      "emoji": "🥛",
+      "dietary": [
+        "v"
+      ],
+      "exposure_share_pct": 1,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "cheese",
+      "name": "Cheese",
+      "category": "dairy",
+      "emoji": "🧀",
+      "dietary": [
+        "v"
+      ],
+      "exposure_share_pct": 2,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "butter",
+      "name": "Butter",
+      "category": "dairy",
+      "emoji": "🧈",
+      "dietary": [
+        "v"
+      ],
+      "exposure_share_pct": 7,
+      "route": "Some butter from New Zealand."
+    },
+    {
+      "id": "yoghurt",
+      "name": "Yoghurt",
+      "category": "dairy",
+      "emoji": "🫙",
+      "dietary": [
+        "v"
+      ],
+      "exposure_share_pct": 1,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "eggs",
+      "name": "Eggs",
+      "category": "dairy",
+      "emoji": "🥚",
+      "dietary": [
+        "v"
+      ],
+      "exposure_share_pct": 1,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "cream",
+      "name": "Cream",
+      "category": "dairy",
+      "emoji": "🍦",
+      "dietary": [
+        "v"
+      ],
+      "exposure_share_pct": 1,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "bread",
+      "name": "Bread",
+      "category": "grains",
+      "emoji": "🍞",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 1,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "rice",
+      "name": "Rice",
+      "category": "grains",
+      "emoji": "🍚",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 13,
+      "route": "Basmati from India and Pakistan, and rice from Thailand, Cambodia and Myanmar."
+    },
+    {
+      "id": "pasta",
+      "name": "Pasta",
+      "category": "grains",
+      "emoji": "🍝",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 4,
+      "route": "Very little. Some packaging and ingredients from Asia."
+    },
+    {
+      "id": "flour",
+      "name": "Flour",
+      "category": "grains",
+      "emoji": "🌾",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 1,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "oats",
+      "name": "Oats",
+      "category": "grains",
+      "emoji": "🥣",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 2,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "cornflakes",
+      "name": "Cornflakes",
+      "category": "grains",
+      "emoji": "🌽",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 5,
+      "route": "Vitamins and additives, many of them made in China."
+    },
+    {
+      "id": "couscous",
+      "name": "Couscous",
+      "category": "grains",
+      "emoji": "🫙",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 2,
+      "route": "Almost nothing. It is made in Europe or shipped across the Mediterranean."
+    },
+    {
+      "id": "noodles",
+      "name": "Instant Noodles",
+      "category": "grains",
+      "emoji": "🍜",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 15,
+      "route": "Noodles made in China, Indonesia, South Korea, Thailand and Vietnam."
+    },
+    {
+      "id": "crackers",
+      "name": "Crackers",
+      "category": "grains",
+      "emoji": "🍘",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 5,
+      "route": "Palm oil from Indonesia and Malaysia, and sesame seeds from Asia and East Africa."
+    },
+    {
+      "id": "tomatoes",
+      "name": "Tomatoes",
+      "category": "produce",
+      "emoji": "🍅",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 1,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "potatoes",
+      "name": "Potatoes",
+      "category": "produce",
+      "emoji": "🥔",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 1,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "onions",
+      "name": "Onions",
+      "category": "produce",
+      "emoji": "🧅",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 1,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "bananas",
+      "name": "Bananas",
+      "category": "produce",
+      "emoji": "🍌",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 2,
+      "route": "Almost nothing. Most come from Latin America and West Africa, across the Atlantic."
+    },
+    {
+      "id": "apples",
+      "name": "Apples",
+      "category": "produce",
+      "emoji": "🍎",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 1,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "oranges",
+      "name": "Oranges",
+      "category": "produce",
+      "emoji": "🍊",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 2,
+      "route": "Almost nothing. Egyptian oranges leave from Mediterranean ports and South African ones sail up the Atlantic."
+    },
+    {
+      "id": "lettuce",
+      "name": "Lettuce",
+      "category": "produce",
+      "emoji": "🥬",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 1,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "peppers",
+      "name": "Bell Peppers",
+      "category": "produce",
+      "emoji": "🫑",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 1,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "carrots",
+      "name": "Carrots",
+      "category": "produce",
+      "emoji": "🥕",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 1,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "avocado",
+      "name": "Avocado",
+      "category": "produce",
+      "emoji": "🥑",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 10,
+      "route": "Avocados from Kenya and Tanzania. Those from Latin America do not use it."
+    },
+    {
+      "id": "garlic",
+      "name": "Garlic",
+      "category": "produce",
+      "emoji": "🧄",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 15,
+      "route": "Garlic from China, the world's largest exporter."
+    },
+    {
+      "id": "cucumber",
+      "name": "Cucumber",
+      "category": "produce",
+      "emoji": "🥒",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 1,
+      "route": "Nothing direct. Some of the packaging is made in Asia."
+    },
+    {
+      "id": "frozen_peas",
+      "name": "Frozen Peas",
+      "category": "produce",
+      "emoji": "🟢",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 2,
+      "route": "Very little. Most frozen peas sold in Europe are grown there."
+    },
+    {
+      "id": "cooking_oil",
+      "name": "Cooking Oil",
+      "category": "packaged",
+      "emoji": "🫙",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 17,
+      "route": "Palm oil from Indonesia and Malaysia. Sunflower and rapeseed oil do not use it."
+    },
+    {
+      "id": "frozen_pizza",
+      "name": "Frozen Pizza",
+      "category": "packaged",
+      "emoji": "🍕",
+      "dietary": [
+        "v"
+      ],
+      "exposure_share_pct": 10,
+      "route": "Palm oil, and some seasonings and packaging from Asia."
+    },
+    {
+      "id": "chocolate",
+      "name": "Chocolate",
+      "category": "packaged",
+      "emoji": "🍫",
+      "dietary": [
+        "v"
+      ],
+      "exposure_share_pct": 10,
+      "route": "Cocoa butter and palm oil from Indonesia and Malaysia. West African cocoa does not use it."
+    },
+    {
+      "id": "crisps",
+      "name": "Crisps / Chips",
+      "category": "packaged",
+      "emoji": "🥔",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 12,
+      "route": "Palm oil from Indonesia and Malaysia, when it is used for frying."
+    },
+    {
+      "id": "biscuits",
+      "name": "Biscuits / Cookies",
+      "category": "packaged",
+      "emoji": "🍪",
+      "dietary": [
+        "v"
+      ],
+      "exposure_share_pct": 10,
+      "route": "Palm oil from Indonesia and Malaysia."
+    },
+    {
+      "id": "soft_drinks",
+      "name": "Soft Drinks",
+      "category": "packaged",
+      "emoji": "🥤",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 6,
+      "route": "Citric acid and sweeteners, many of them made in China."
+    },
+    {
+      "id": "beer",
+      "name": "Beer",
+      "category": "packaged",
+      "emoji": "🍺",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 5,
+      "route": "Hops from New Zealand and Australia, in some beers."
+    },
+    {
+      "id": "coffee",
+      "name": "Coffee",
+      "category": "packaged",
+      "emoji": "☕",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 13,
+      "route": "Coffee from Vietnam, Indonesia, India, Ethiopia and Uganda. Latin American coffee does not use it."
+    },
+    {
+      "id": "sugar",
+      "name": "Sugar",
+      "category": "packaged",
+      "emoji": "🍬",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 8,
+      "route": "Some cane sugar from India, Thailand and Mauritius."
+    },
+    {
+      "id": "peanut_butter",
+      "name": "Peanut Butter",
+      "category": "packaged",
+      "emoji": "🥜",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 12,
+      "route": "Peanuts from China and India. Those from Argentina and the United States do not use it."
+    },
+    {
+      "id": "orange_juice",
+      "name": "Orange Juice",
+      "category": "packaged",
+      "emoji": "🍊",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 2,
+      "route": "Almost nothing. Most juice comes from Brazil, across the Atlantic."
+    },
+    {
+      "id": "mayonnaise",
+      "name": "Mayonnaise",
+      "category": "packaged",
+      "emoji": "🫙",
+      "dietary": [
+        "v"
+      ],
+      "exposure_share_pct": 7,
+      "route": "Some vegetable oil and seasonings from Asia."
+    },
+    {
+      "id": "tomato_sauce",
+      "name": "Tomato Sauce",
+      "category": "packaged",
+      "emoji": "🍅",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 6,
+      "route": "Some tomato concentrate from China."
+    },
+    {
+      "id": "baby_formula",
+      "name": "Baby Formula",
+      "category": "packaged",
+      "emoji": "🍼",
+      "dietary": [
+        "v"
+      ],
+      "exposure_share_pct": 4,
+      "route": "Palm oil for the fats, and some milk powder from New Zealand. Europe makes most of its own formula."
+    },
+    {
+      "id": "lentils",
+      "name": "Lentils",
+      "category": "staples",
+      "emoji": "🫘",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 4,
+      "route": "Some lentils from India and Australia. Those from Canada do not use it."
+    },
+    {
+      "id": "chickpeas",
+      "name": "Chickpeas",
+      "category": "staples",
+      "emoji": "🫘",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 4,
+      "route": "Some chickpeas from India and Australia."
+    },
+    {
+      "id": "tofu",
+      "name": "Tofu",
+      "category": "staples",
+      "emoji": "🫕",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 8,
+      "route": "Some soybeans and soy protein from India and China."
+    },
+    {
+      "id": "beans",
+      "name": "Dried Beans",
+      "category": "staples",
+      "emoji": "🫘",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 3,
+      "route": "Some beans from China, Myanmar and East Africa."
+    },
+    {
+      "id": "quinoa",
+      "name": "Quinoa",
+      "category": "staples",
+      "emoji": "🌾",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 2,
+      "route": "Almost nothing. It is shipped from Peru and Bolivia."
+    },
+    {
+      "id": "olive_oil",
+      "name": "Olive Oil",
+      "category": "staples",
+      "emoji": "🫒",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "exposure_share_pct": 1,
+      "route": "Nothing direct. It is pressed and sold around the Mediterranean."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+food_id,bea_code,bea_name,match_quality,note
+chicken,311615,Poultry processing,good,Poultry processing (NAICS 311615); includes turkey.
+bread,311810,Bread and bakery product manufacturing,good,Bread and bakery products (NAICS 31181).
+tomatoes,111200,Vegetable and melon farming,poor,"Field vegetable and melon farming. Heated-greenhouse tomatoes, which Tare's note stresses, are not represented; greenhouse food crops sit in 111400, which is mostly nursery and flowers (poor match), and is reported in industry_shares.csv."
+salmon,311700,Seafood product preparation and packaging,partial,"Seafood preparation and packaging; US output is mostly wild catch, so farmed-salmon feed is under-represented."
+rice,311210,Flour milling and malt manufacturing,partial,"Flour milling, rice milling and malt (NAICS 31121); rice milling is one part."
+pasta,3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",partial,"Cookies, crackers, pasta and tortillas (NAICS 31182-3) pooled."
+flour,311210,Flour milling and malt manufacturing,good,Flour milling dominates NAICS 31121 (also rice milling and malt).
+oats,311230,Breakfast cereal manufacturing,partial,"Breakfast cereal manufacturing, where rolled oats are made; mostly ready-to-eat cereals."
+cornflakes,311230,Breakfast cereal manufacturing,good,Breakfast cereal manufacturing.
+couscous,3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",partial,"Dry pasta and flour mixes are inside 3118A0, pooled with cookies and tortillas."
+noodles,3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",partial,Dry pasta and noodles are inside 3118A0; instant (fried) noodles are not separated.
+crackers,3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",partial,"Cookie and cracker manufacturing is inside 3118A0, pooled with pasta and tortillas."
+beef,31161A,"Animal (except poultry) slaughtering, rendering, and processing",partial,"Animal (except poultry) slaughtering and processing pools beef, pork and lamb."
+pork,31161A,"Animal (except poultry) slaughtering, rendering, and processing",partial,"Animal (except poultry) slaughtering and processing pools beef, pork and lamb."
+lamb,31161A,"Animal (except poultry) slaughtering, rendering, and processing",partial,Pooled with beef and pork; US lamb is a very small part.
+turkey,311615,Poultry processing,partial,"Poultry processing, where chicken is the larger part."
+sausages,31161A,"Animal (except poultry) slaughtering, rendering, and processing",partial,"Meat processed from carcasses (NAICS 311612) is inside 31161A, pooled with slaughtering and rendering."
+milk,31151A,Fluid milk and butter manufacturing,good,Fluid milk and butter (NAICS 311511-2).
+cheese,311513,Cheese manufacturing,good,Cheese manufacturing.
+butter,31151A,Fluid milk and butter manufacturing,partial,"Butter (311512) is pooled with fluid milk, the larger part."
+yoghurt,31151A,Fluid milk and butter manufacturing,partial,Fluid milk manufacturing (311511) includes cultured products; pooled with milk.
+eggs,112300,Poultry and egg production,partial,Poultry and egg production; pools egg farms with broiler and turkey farms.
+cream,31151A,Fluid milk and butter manufacturing,partial,"Cream is a fluid milk product (311511), a smaller part of the commodity than milk."
+potatoes,111200,Vegetable and melon farming,partial,Vegetable and melon farming (NAICS 1112) pools potatoes with other vegetables.
+onions,111200,Vegetable and melon farming,partial,"Vegetable and melon farming, pooled."
+bananas,111300,Fruit and tree nut farming,poor,Fruit and tree nut farming; bananas are almost all imported into the US.
+apples,111300,Fruit and tree nut farming,partial,"Fruit and tree nut farming, pooled (includes nuts and citrus)."
+oranges,111300,Fruit and tree nut farming,partial,"Fruit and tree nut farming, pooled."
+lettuce,111200,Vegetable and melon farming,partial,"Vegetable and melon farming, pooled."
+peppers,111200,Vegetable and melon farming,poor,"Field vegetables; Tare's note is about heated greenhouses, which this industry does not capture."
+carrots,111200,Vegetable and melon farming,partial,"Vegetable and melon farming, pooled."
+avocado,111300,Fruit and tree nut farming,partial,"Fruit and tree nut farming, pooled; most US avocados are imported."
+garlic,111200,Vegetable and melon farming,partial,"Vegetable and melon farming, pooled."
+cucumber,111200,Vegetable and melon farming,poor,Field vegetables; heated-greenhouse production is not captured.
+shrimp,311700,Seafood product preparation and packaging,partial,Seafood preparation and packaging; most US shrimp is imported and farmed.
+canned_sardines,311700,Seafood product preparation and packaging,partial,"Seafood preparation and packaging, pooled."
+cod,311700,Seafood product preparation and packaging,partial,"Seafood preparation and packaging, pooled; wild fish like cod is closer to its structure."
+canned_tuna,311700,Seafood product preparation and packaging,partial,"Seafood preparation and packaging, pooled; can-making is inside it as a purchased input."
+cooking_oil,311225,Fats and oils refining and blending,good,Fats and oils refining and blending.
+frozen_pizza,311410,Frozen food manufacturing,partial,"Frozen food manufacturing; frozen specialty foods (311412) include pizza, pooled with frozen fruit and vegetables."
+chocolate,311300,Sugar and confectionery product manufacturing,partial,Sugar and confectionery (NAICS 3113) pools chocolate with sugar and sweets.
+crisps,311910,Snack food manufacturing,good,Snack food manufacturing (NAICS 31191).
+biscuits,3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",partial,"Cookie and cracker manufacturing is inside 3118A0, pooled with crackers, pasta and tortillas."
+soft_drinks,312110,Soft drink and ice manufacturing,good,Soft drink and ice manufacturing (includes bottled water).
+beer,312120,Breweries,good,Breweries.
+coffee,311920,Coffee and tea manufacturing,partial,"Coffee and tea manufacturing; plastics bought by the industry dominate its share, and the tables do not say which products use them."
+sugar,311300,Sugar and confectionery product manufacturing,partial,Sugar manufacturing is pooled with confectionery.
+peanut_butter,311910,Snack food manufacturing,partial,"Roasted nuts and peanut butter (311911) are inside snack food manufacturing, pooled with crisps and other snacks."
+orange_juice,311420,"Fruit and vegetable canning, pickling, and drying",partial,Fruit and vegetable canning (juices); frozen concentrate sits in 311410.
+mayonnaise,311940,Seasoning and dressing manufacturing,partial,"Seasoning and dressing manufacturing, pooled with spices and sauces; plastics are a large part of its share."
+tomato_sauce,311420,"Fruit and vegetable canning, pickling, and drying",partial,"Fruit and vegetable canning, pickling and drying, pooled with juices, fruit and pickles."
+baby_formula,311514,"Dry, condensed, and evaporated dairy product manufacturing",partial,"Dry, condensed and evaporated dairy products, which include infant formula among milk powders."
+lentils,1111B0,Grain farming,poor,"Grain farming includes dry peas and beans but is dominated by maize and wheat, which use far more nitrogen."
+chickpeas,1111B0,Grain farming,poor,As for lentils.
+tofu,311990,All other food manufacturing,poor,No soy-food industry at BEA detail; all other food manufacturing is the residual.
+beans,1111B0,Grain farming,poor,As for lentils.
+quinoa,1111B0,Grain farming,poor,Grain farming; quinoa is Andean and barely grown in the US.
+olive_oil,311225,Fats and oils refining and blending,poor,Fats and oils refining; US olive oil is mostly imported and pressing differs from seed-oil refining.
+frozen_peas,311410,Frozen food manufacturing,partial,Frozen fruit and vegetables (311411) pooled with frozen specialty foods.

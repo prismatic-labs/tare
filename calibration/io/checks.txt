@@ -1,0 +1,10 @@
+commodities 402, industries 402
+industry output in use vs make table: max abs diff 1.0 $m
+column sums of A: max over food commodities 0.9138; columns >= 1: ['S00102 (1.354)'] (government enterprises with negative value added)
+negative entries in A: 17 (min -0.00344; scrap and similar rows)
+(I - BD)^-1 vs BEA published CxC total requirements: max abs diff 5.82e-04; food columns 9.89e-05 (published make and use tables are rounded to $1m; BEA computes from unrounded data)
+variant a: partitioned shares from our A vs from BEA's published L (L_XX^-1 L_XN), food columns: max abs diff 5.71e-05
+variant b: partitioned shares from our A vs from BEA's published L (L_XX^-1 L_XN), food columns: max abs diff 5.86e-05
+variant p: partitioned shares from our A vs from BEA's published L (L_XX^-1 L_XN), food columns: max abs diff 5.84e-05
+rows where total share < direct share: 0
+Tare foods 59, mapped 59, missing [], extra []

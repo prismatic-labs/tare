@@ -1,0 +1,3118 @@
+{
+  "_about": "Parameters for the Hormuz page. cost_share is measured: the share of each food's US producer price spent, directly and through the whole supply chain, on oil products, gas, electricity, fertilizer and plastics resin (calibration/io, written in by calibration/apply_io_shares.py). Its categories weight the input price changes. handset_share_v1_pct and the drivers' importance ranks are the version 1 estimates, kept for comparison and for the descriptions; no figure uses them. scripts/build.py combines the parameters with observed prices and writes data/foods.json.",
+  "crisis_start": "2026-02-28",
+  "baseline_month": "2026-02",
+  "context_start": "2025-02",
+  "share_uncertainty_pct": 15,
+  "scenarios": {
+    "escalated": {
+      "label": "Escalated",
+      "brent": 145,
+      "gas": 49,
+      "urea": 857,
+      "basis": "Oil at $145 is our assumption. Gas at $49 is halfway between the autumn 2026 price and the August 2022 record. Urea at $857 is the April 2026 monthly average."
+    },
+    "full_closure": {
+      "label": "Full closure",
+      "brent": 190,
+      "gas": 70,
+      "urea": 925,
+      "basis": "Oil at $190 is our assumption. Gas at $70 and urea at $925 are the record monthly averages of August and April 2022."
+    }
+  },
+  "countries": [
+    {
+      "code": "IT",
+      "name": "Italy",
+      "hormuz_oil_dependency_pct": 14,
+      "hormuz_lng_dependency_pct": 12,
+      "hormuz_fertilizer_dependency_pct": 30,
+      "impact_multiplier": 1.0,
+      "data_confidence": "high"
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "hormuz_oil_dependency_pct": 12,
+      "hormuz_lng_dependency_pct": 14,
+      "hormuz_fertilizer_dependency_pct": 28,
+      "impact_multiplier": 0.9,
+      "data_confidence": "high"
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "hormuz_oil_dependency_pct": 87,
+      "hormuz_lng_dependency_pct": 20,
+      "hormuz_fertilizer_dependency_pct": 28,
+      "impact_multiplier": 2.3,
+      "data_confidence": "high"
+    },
+    {
+      "code": "PH",
+      "name": "Philippines",
+      "hormuz_oil_dependency_pct": 52,
+      "hormuz_lng_dependency_pct": 8,
+      "hormuz_fertilizer_dependency_pct": 38,
+      "impact_multiplier": 1.9,
+      "data_confidence": "medium"
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "hormuz_oil_dependency_pct": 5,
+      "hormuz_lng_dependency_pct": 2,
+      "hormuz_fertilizer_dependency_pct": 15,
+      "impact_multiplier": 0.65,
+      "data_confidence": "high"
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "hormuz_oil_dependency_pct": 10,
+      "hormuz_lng_dependency_pct": 15,
+      "hormuz_fertilizer_dependency_pct": 28,
+      "impact_multiplier": 1.0,
+      "data_confidence": "high"
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "hormuz_oil_dependency_pct": 52,
+      "hormuz_lng_dependency_pct": 22,
+      "hormuz_fertilizer_dependency_pct": 40,
+      "impact_multiplier": 1.9,
+      "data_confidence": "medium"
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "hormuz_oil_dependency_pct": 5,
+      "hormuz_lng_dependency_pct": 3,
+      "hormuz_fertilizer_dependency_pct": 22,
+      "impact_multiplier": 0.85,
+      "data_confidence": "medium"
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "hormuz_oil_dependency_pct": 15,
+      "hormuz_lng_dependency_pct": 5,
+      "hormuz_fertilizer_dependency_pct": 20,
+      "impact_multiplier": 0.7,
+      "data_confidence": "medium"
+    },
+    {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "hormuz_oil_dependency_pct": 25,
+      "hormuz_lng_dependency_pct": 12,
+      "hormuz_fertilizer_dependency_pct": 38,
+      "impact_multiplier": 1.8,
+      "data_confidence": "low"
+    },
+    {
+      "code": "CN",
+      "name": "China",
+      "hormuz_oil_dependency_pct": 38,
+      "hormuz_lng_dependency_pct": 16,
+      "hormuz_fertilizer_dependency_pct": 8,
+      "impact_multiplier": 1.5,
+      "data_confidence": "high"
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "hormuz_oil_dependency_pct": 72,
+      "hormuz_lng_dependency_pct": 32,
+      "hormuz_fertilizer_dependency_pct": 28,
+      "impact_multiplier": 2.2,
+      "data_confidence": "high"
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "hormuz_oil_dependency_pct": 9,
+      "hormuz_lng_dependency_pct": 6,
+      "hormuz_fertilizer_dependency_pct": 18,
+      "impact_multiplier": 0.75,
+      "data_confidence": "high"
+    },
+    {
+      "code": "LB",
+      "name": "Lebanon",
+      "hormuz_oil_dependency_pct": 55,
+      "hormuz_lng_dependency_pct": 5,
+      "hormuz_fertilizer_dependency_pct": 40,
+      "impact_multiplier": 1.5,
+      "data_confidence": "low"
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "hormuz_oil_dependency_pct": 88,
+      "hormuz_lng_dependency_pct": 38,
+      "hormuz_fertilizer_dependency_pct": 15,
+      "impact_multiplier": 2.3,
+      "data_confidence": "high"
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan",
+      "hormuz_oil_dependency_pct": 82,
+      "hormuz_lng_dependency_pct": 22,
+      "hormuz_fertilizer_dependency_pct": 22,
+      "impact_multiplier": 2.2,
+      "data_confidence": "medium"
+    },
+    {
+      "code": "TH",
+      "name": "Thailand",
+      "hormuz_oil_dependency_pct": 45,
+      "hormuz_lng_dependency_pct": 15,
+      "hormuz_fertilizer_dependency_pct": 35,
+      "impact_multiplier": 1.8,
+      "data_confidence": "medium"
+    }
+  ],
+  "foods": [
+    {
+      "id": "chicken",
+      "name": "Chicken",
+      "category": "meat",
+      "emoji": "🍗",
+      "dietary": [],
+      "drivers": [
+        {
+          "input": "Animal feed",
+          "description": "Fertilizer for the crops that feed the birds",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Heating",
+          "description": "Gas for sheds and processing plants",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Transport",
+          "description": "Diesel for feed, live birds and chilled meat",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Trays and film",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Feed is the largest cost of raising chickens, and feed crops need nitrogen fertilizer. Gas heats the sheds and diesel moves feed, birds and meat.",
+      "handset_share_v1_pct": 60,
+      "cost_share": {
+        "total_pct": 5.9883,
+        "by_category_pct": {
+          "fuel": 2.3714,
+          "gas": 0.4483,
+          "electricity": 2.0728,
+          "fertilizer": 0.5903,
+          "petrochemical": 0.5055
+        },
+        "bea_code": "311615",
+        "bea_industry": "Poultry processing",
+        "match": "good",
+        "note": "Poultry processing (NAICS 311615); includes turkey.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "bread",
+      "name": "Bread",
+      "category": "grains",
+      "emoji": "🍞",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Baking",
+          "description": "Gas for industrial ovens",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Wheat",
+          "description": "Fertilizer for the crop",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Transport",
+          "description": "Diesel for grain, flour and daily deliveries",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Plastic bags",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Wheat needs nitrogen fertilizer, and most industrial ovens burn gas.",
+      "handset_share_v1_pct": 32,
+      "cost_share": {
+        "total_pct": 5.4163,
+        "by_category_pct": {
+          "fuel": 1.6003,
+          "gas": 0.3397,
+          "electricity": 2.2436,
+          "fertilizer": 0.6143,
+          "petrochemical": 0.6184
+        },
+        "bea_code": "311810",
+        "bea_industry": "Bread and bakery product manufacturing",
+        "match": "good",
+        "note": "Bread and bakery products (NAICS 31181).",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "tomatoes",
+      "name": "Tomatoes",
+      "category": "produce",
+      "emoji": "🍅",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Greenhouse heating",
+          "description": "Gas to keep the crop warm in the cold months",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Refrigerated transport",
+          "description": "Diesel for chilled lorries",
+          "category": "fuel",
+          "importance": 1
+        },
+        {
+          "input": "Fertilizer",
+          "description": "Nitrogen for an intensive crop",
+          "category": "fertilizer",
+          "importance": 1
+        }
+      ],
+      "explanation": "In northern Europe tomatoes grow in heated greenhouses for much of the year, so their cost follows the gas price. Field-grown summer tomatoes are much less exposed.",
+      "handset_share_v1_pct": 45,
+      "cost_share": {
+        "total_pct": 11.1363,
+        "by_category_pct": {
+          "fuel": 3.3436,
+          "gas": 0.2152,
+          "electricity": 2.4394,
+          "fertilizer": 4.8515,
+          "petrochemical": 0.2866
+        },
+        "bea_code": "111200",
+        "bea_industry": "Vegetable and melon farming",
+        "match": "poor",
+        "note": "Field vegetable and melon farming. Heated-greenhouse tomatoes, which Tare's note stresses, are not represented; greenhouse food crops sit in 111400, which is mostly nursery and flowers (poor match), and is reported in industry_shares.csv.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "salmon",
+      "name": "Salmon",
+      "category": "seafood",
+      "emoji": "🍣",
+      "dietary": [],
+      "drivers": [
+        {
+          "input": "Fish feed",
+          "description": "Fertilizer for the soy, wheat and rapeseed in the feed",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Transport",
+          "description": "Fuel for refrigerated lorries, ships and planes",
+          "category": "fuel",
+          "importance": 3
+        },
+        {
+          "input": "Farm and cold storage energy",
+          "description": "Pumps, oxygen and chilling",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Trays and film",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Feed is the largest cost of farmed salmon. The fish is sold fresh, so it also travels quickly and cold, sometimes by air.",
+      "handset_share_v1_pct": 65,
+      "cost_share": {
+        "total_pct": 4.6864,
+        "by_category_pct": {
+          "fuel": 2.3104,
+          "gas": 0.4072,
+          "electricity": 1.58,
+          "fertilizer": 0.0635,
+          "petrochemical": 0.3253
+        },
+        "bea_code": "311700",
+        "bea_industry": "Seafood product preparation and packaging",
+        "match": "partial",
+        "note": "Seafood preparation and packaging; US output is mostly wild catch, so farmed-salmon feed is under-represented.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "rice",
+      "name": "Rice",
+      "category": "grains",
+      "emoji": "🍚",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Fertilizer",
+          "description": "Urea for the paddy",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Irrigation",
+          "description": "Diesel for pumps",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Shipping",
+          "description": "Fuel for the sea journey",
+          "category": "fuel",
+          "importance": 1
+        }
+      ],
+      "explanation": "Rice takes a lot of urea. Many fields are irrigated with diesel or electric pumps, and exported rice travels by sea.",
+      "handset_share_v1_pct": 28,
+      "cost_share": {
+        "total_pct": 10.2145,
+        "by_category_pct": {
+          "fuel": 3.6145,
+          "gas": 0.4654,
+          "electricity": 2.59,
+          "fertilizer": 3.0825,
+          "petrochemical": 0.4621
+        },
+        "bea_code": "311210",
+        "bea_industry": "Flour milling and malt manufacturing",
+        "match": "partial",
+        "note": "Flour milling, rice milling and malt (NAICS 31121); rice milling is one part.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "pasta",
+      "name": "Pasta",
+      "category": "grains",
+      "emoji": "🍝",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Durum wheat",
+          "description": "Fertilizer for the crop",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Drying",
+          "description": "Heat for the driers",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Transport",
+          "description": "Diesel and shipping fuel for grain and pasta",
+          "category": "fuel",
+          "importance": 1
+        }
+      ],
+      "explanation": "Durum wheat needs nitrogen fertilizer, and dry pasta spends hours in heated driers.",
+      "handset_share_v1_pct": 35,
+      "cost_share": {
+        "total_pct": 6.8824,
+        "by_category_pct": {
+          "fuel": 1.9905,
+          "gas": 0.3902,
+          "electricity": 2.7174,
+          "fertilizer": 0.8734,
+          "petrochemical": 0.9109
+        },
+        "bea_code": "3118A0",
+        "bea_industry": "Cookie, cracker, pasta, and tortilla manufacturing",
+        "match": "partial",
+        "note": "Cookies, crackers, pasta and tortillas (NAICS 31182-3) pooled.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "flour",
+      "name": "Flour",
+      "category": "grains",
+      "emoji": "🌾",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Wheat",
+          "description": "Fertilizer for the crop",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Milling",
+          "description": "Energy for the mill",
+          "category": "gas",
+          "importance": 1
+        },
+        {
+          "input": "Transport",
+          "description": "Diesel for grain and flour",
+          "category": "fuel",
+          "importance": 1
+        }
+      ],
+      "explanation": "Most of the exposure is the fertilizer used to grow the wheat. Milling adds energy, and the grain and flour both travel by lorry.",
+      "handset_share_v1_pct": 30,
+      "cost_share": {
+        "total_pct": 10.2145,
+        "by_category_pct": {
+          "fuel": 3.6145,
+          "gas": 0.4654,
+          "electricity": 2.59,
+          "fertilizer": 3.0825,
+          "petrochemical": 0.4621
+        },
+        "bea_code": "311210",
+        "bea_industry": "Flour milling and malt manufacturing",
+        "match": "good",
+        "note": "Flour milling dominates NAICS 31121 (also rice milling and malt).",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "oats",
+      "name": "Oats",
+      "category": "grains",
+      "emoji": "🥣",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Steaming and rolling",
+          "description": "Heat for the mill",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Oats",
+          "description": "Fertilizer for the crop",
+          "category": "fertilizer",
+          "importance": 2
+        },
+        {
+          "input": "Transport",
+          "description": "Diesel for grain and packs",
+          "category": "fuel",
+          "importance": 1
+        }
+      ],
+      "explanation": "Oats need less nitrogen than wheat or maize. They are steamed and rolled, with little other processing.",
+      "handset_share_v1_pct": 16,
+      "cost_share": {
+        "total_pct": 6.4587,
+        "by_category_pct": {
+          "fuel": 2.1619,
+          "gas": 0.6604,
+          "electricity": 2.3203,
+          "fertilizer": 0.6835,
+          "petrochemical": 0.6326
+        },
+        "bea_code": "311230",
+        "bea_industry": "Breakfast cereal manufacturing",
+        "match": "partial",
+        "note": "Breakfast cereal manufacturing, where rolled oats are made; mostly ready-to-eat cereals.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "cornflakes",
+      "name": "Cornflakes",
+      "category": "grains",
+      "emoji": "🌽",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Maize",
+          "description": "Fertilizer for the crop",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Cooking and toasting",
+          "description": "Heat for the factory",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Packaging",
+          "description": "Inner bags",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Maize needs a lot of nitrogen. The grain is then cooked, flaked and toasted, which takes heat at each step.",
+      "handset_share_v1_pct": 28,
+      "cost_share": {
+        "total_pct": 6.4587,
+        "by_category_pct": {
+          "fuel": 2.1619,
+          "gas": 0.6604,
+          "electricity": 2.3203,
+          "fertilizer": 0.6835,
+          "petrochemical": 0.6326
+        },
+        "bea_code": "311230",
+        "bea_industry": "Breakfast cereal manufacturing",
+        "match": "good",
+        "note": "Breakfast cereal manufacturing.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "couscous",
+      "name": "Couscous",
+      "category": "grains",
+      "emoji": "🫙",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Durum wheat",
+          "description": "Fertilizer for the crop",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Steaming and drying",
+          "description": "Heat for the factory",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Transport",
+          "description": "Fuel for shipping across the Mediterranean and by road",
+          "category": "fuel",
+          "importance": 1
+        }
+      ],
+      "explanation": "Couscous is made from durum wheat that is steamed and then dried, so it needs both fertilizer and heat.",
+      "handset_share_v1_pct": 33,
+      "cost_share": {
+        "total_pct": 6.8824,
+        "by_category_pct": {
+          "fuel": 1.9905,
+          "gas": 0.3902,
+          "electricity": 2.7174,
+          "fertilizer": 0.8734,
+          "petrochemical": 0.9109
+        },
+        "bea_code": "3118A0",
+        "bea_industry": "Cookie, cracker, pasta, and tortilla manufacturing",
+        "match": "partial",
+        "note": "Dry pasta and flour mixes are inside 3118A0, pooled with cookies and tortillas.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "noodles",
+      "name": "Instant Noodles",
+      "category": "grains",
+      "emoji": "🍜",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Steaming and frying",
+          "description": "Heat for the factory",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Wheat and palm oil",
+          "description": "Fertilizer for the crops",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Packaging",
+          "description": "Plastic wrappers, sachets and cups",
+          "category": "petrochemical",
+          "importance": 2
+        }
+      ],
+      "explanation": "Instant noodles are steamed and fried before packing. The frying oil and wheat both come from fertilized crops.",
+      "handset_share_v1_pct": 45,
+      "cost_share": {
+        "total_pct": 6.8824,
+        "by_category_pct": {
+          "fuel": 1.9905,
+          "gas": 0.3902,
+          "electricity": 2.7174,
+          "fertilizer": 0.8734,
+          "petrochemical": 0.9109
+        },
+        "bea_code": "3118A0",
+        "bea_industry": "Cookie, cracker, pasta, and tortilla manufacturing",
+        "match": "partial",
+        "note": "Dry pasta and noodles are inside 3118A0; instant (fried) noodles are not separated.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "crackers",
+      "name": "Crackers",
+      "category": "grains",
+      "emoji": "🍘",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Baking",
+          "description": "Gas for tunnel ovens",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Wheat",
+          "description": "Fertilizer for the crop",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Packaging",
+          "description": "Plastic wrapping",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Crackers are baked in long gas ovens until dry. Wheat flour is the main ingredient.",
+      "handset_share_v1_pct": 24,
+      "cost_share": {
+        "total_pct": 6.8824,
+        "by_category_pct": {
+          "fuel": 1.9905,
+          "gas": 0.3902,
+          "electricity": 2.7174,
+          "fertilizer": 0.8734,
+          "petrochemical": 0.9109
+        },
+        "bea_code": "3118A0",
+        "bea_industry": "Cookie, cracker, pasta, and tortilla manufacturing",
+        "match": "partial",
+        "note": "Cookie and cracker manufacturing is inside 3118A0, pooled with pasta and tortillas.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "beef",
+      "name": "Beef",
+      "category": "meat",
+      "emoji": "🥩",
+      "dietary": [],
+      "drivers": [
+        {
+          "input": "Animal feed",
+          "description": "Fertilizer for the crops that feed cattle, and for pasture",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Farm work and transport",
+          "description": "Diesel for machinery, feed and chilled meat",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Processing and cooling",
+          "description": "Energy for slaughterhouses and cold stores",
+          "category": "gas",
+          "importance": 1
+        },
+        {
+          "input": "Packaging",
+          "description": "Trays and film",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Cattle need more feed for each kilo of meat than pigs or poultry. Fertilizer used on feed crops and pasture is the main link to the strait.",
+      "handset_share_v1_pct": 55,
+      "cost_share": {
+        "total_pct": 4.9885,
+        "by_category_pct": {
+          "fuel": 2.1714,
+          "gas": 0.3225,
+          "electricity": 1.616,
+          "fertilizer": 0.4594,
+          "petrochemical": 0.4192
+        },
+        "bea_code": "31161A",
+        "bea_industry": "Animal (except poultry) slaughtering, rendering, and processing",
+        "match": "partial",
+        "note": "Animal (except poultry) slaughtering and processing pools beef, pork and lamb.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "pork",
+      "name": "Pork",
+      "category": "meat",
+      "emoji": "🥓",
+      "dietary": [],
+      "drivers": [
+        {
+          "input": "Animal feed",
+          "description": "Fertilizer for the crops that feed the pigs",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Heating and processing",
+          "description": "Gas for barns and slaughterhouses",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Transport",
+          "description": "Diesel for feed, live animals and chilled meat",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Trays and film",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Feed is the largest cost of raising pigs. Farrowing sheds are heated, and slaughter and chilling use more energy.",
+      "handset_share_v1_pct": 48,
+      "cost_share": {
+        "total_pct": 4.9885,
+        "by_category_pct": {
+          "fuel": 2.1714,
+          "gas": 0.3225,
+          "electricity": 1.616,
+          "fertilizer": 0.4594,
+          "petrochemical": 0.4192
+        },
+        "bea_code": "31161A",
+        "bea_industry": "Animal (except poultry) slaughtering, rendering, and processing",
+        "match": "partial",
+        "note": "Animal (except poultry) slaughtering and processing pools beef, pork and lamb.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "lamb",
+      "name": "Lamb",
+      "category": "meat",
+      "emoji": "🍖",
+      "dietary": [],
+      "drivers": [
+        {
+          "input": "Pasture and feed",
+          "description": "Fertilizer for grass and winter feed",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Long-distance shipping",
+          "description": "Fuel for refrigerated ships from New Zealand and Australia",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Cold storage",
+          "description": "Energy for freezing and chilling",
+          "category": "gas",
+          "importance": 1
+        }
+      ],
+      "explanation": "Sheep graze more than they eat bought feed, so fertilizer for pasture matters most. Much of the lamb sold in Europe also comes by sea from New Zealand.",
+      "handset_share_v1_pct": 52,
+      "cost_share": {
+        "total_pct": 4.9885,
+        "by_category_pct": {
+          "fuel": 2.1714,
+          "gas": 0.3225,
+          "electricity": 1.616,
+          "fertilizer": 0.4594,
+          "petrochemical": 0.4192
+        },
+        "bea_code": "31161A",
+        "bea_industry": "Animal (except poultry) slaughtering, rendering, and processing",
+        "match": "partial",
+        "note": "Pooled with beef and pork; US lamb is a very small part.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "turkey",
+      "name": "Turkey",
+      "category": "meat",
+      "emoji": "🦃",
+      "dietary": [],
+      "drivers": [
+        {
+          "input": "Animal feed",
+          "description": "Fertilizer for the crops that feed the birds",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Heating",
+          "description": "Gas for sheds and processing plants",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Transport",
+          "description": "Diesel for feed, live birds and chilled meat",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Trays and film",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Turkeys eat the same kind of feed as chickens and take longer to rear. Their sheds are heated and the meat is moved chilled.",
+      "handset_share_v1_pct": 45,
+      "cost_share": {
+        "total_pct": 5.9883,
+        "by_category_pct": {
+          "fuel": 2.3714,
+          "gas": 0.4483,
+          "electricity": 2.0728,
+          "fertilizer": 0.5903,
+          "petrochemical": 0.5055
+        },
+        "bea_code": "311615",
+        "bea_industry": "Poultry processing",
+        "match": "partial",
+        "note": "Poultry processing, where chicken is the larger part.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "sausages",
+      "name": "Sausages",
+      "category": "meat",
+      "emoji": "🌭",
+      "dietary": [],
+      "drivers": [
+        {
+          "input": "Animal feed",
+          "description": "Fertilizer for the crops that feed the animals",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Cooking and smoking",
+          "description": "Gas for processing plants",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Refrigerated transport",
+          "description": "Diesel from factory to shop",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Casings, trays and film",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Sausages carry the feed costs of the meat inside them, then add cooking or smoking, chilling and packaging.",
+      "handset_share_v1_pct": 58,
+      "cost_share": {
+        "total_pct": 4.9885,
+        "by_category_pct": {
+          "fuel": 2.1714,
+          "gas": 0.3225,
+          "electricity": 1.616,
+          "fertilizer": 0.4594,
+          "petrochemical": 0.4192
+        },
+        "bea_code": "31161A",
+        "bea_industry": "Animal (except poultry) slaughtering, rendering, and processing",
+        "match": "partial",
+        "note": "Meat processed from carcasses (NAICS 311612) is inside 31161A, pooled with slaughtering and rendering.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "milk",
+      "name": "Milk",
+      "category": "dairy",
+      "emoji": "🥛",
+      "dietary": [
+        "v"
+      ],
+      "drivers": [
+        {
+          "input": "Animal feed",
+          "description": "Fertilizer for the crops that feed the cows, and for pasture",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Pasteurising",
+          "description": "Heat and cooling at the dairy",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Refrigerated transport",
+          "description": "Diesel for daily collection and delivery",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Bottles and cartons",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Cows eat fertilized grass and feed crops. The milk is then heated to pasteurise it and kept cold until it is sold.",
+      "handset_share_v1_pct": 35,
+      "cost_share": {
+        "total_pct": 9.2272,
+        "by_category_pct": {
+          "fuel": 2.8362,
+          "gas": 0.3665,
+          "electricity": 3.2037,
+          "fertilizer": 0.8696,
+          "petrochemical": 1.9512
+        },
+        "bea_code": "31151A",
+        "bea_industry": "Fluid milk and butter manufacturing",
+        "match": "good",
+        "note": "Fluid milk and butter (NAICS 311511-2).",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "cheese",
+      "name": "Cheese",
+      "category": "dairy",
+      "emoji": "🧀",
+      "dietary": [
+        "v"
+      ],
+      "drivers": [
+        {
+          "input": "Milk",
+          "description": "Fertilizer for the cows' feed and pasture",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Making and maturing",
+          "description": "Heat for the vats and cooling for the stores",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Film and trays",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "About 10 litres of milk go into a kilo of hard cheese, so cheese carries the feed costs of all that milk, plus the energy used to make and mature it.",
+      "handset_share_v1_pct": 42,
+      "cost_share": {
+        "total_pct": 8.2057,
+        "by_category_pct": {
+          "fuel": 2.9473,
+          "gas": 0.3616,
+          "electricity": 3.1988,
+          "fertilizer": 0.9421,
+          "petrochemical": 0.7559
+        },
+        "bea_code": "311513",
+        "bea_industry": "Cheese manufacturing",
+        "match": "good",
+        "note": "Cheese manufacturing.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "butter",
+      "name": "Butter",
+      "category": "dairy",
+      "emoji": "🧈",
+      "dietary": [
+        "v"
+      ],
+      "drivers": [
+        {
+          "input": "Cream",
+          "description": "Fertilizer for the cows' feed and pasture",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Churning and cooling",
+          "description": "Energy at the dairy",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Refrigerated transport",
+          "description": "Diesel from dairy to shop",
+          "category": "fuel",
+          "importance": 1
+        }
+      ],
+      "explanation": "About 20 litres of milk go into a kilo of butter. The skimmed milk is sold too, but butter still carries a large part of the feed cost.",
+      "handset_share_v1_pct": 48,
+      "cost_share": {
+        "total_pct": 9.2272,
+        "by_category_pct": {
+          "fuel": 2.8362,
+          "gas": 0.3665,
+          "electricity": 3.2037,
+          "fertilizer": 0.8696,
+          "petrochemical": 1.9512
+        },
+        "bea_code": "31151A",
+        "bea_industry": "Fluid milk and butter manufacturing",
+        "match": "partial",
+        "note": "Butter (311512) is pooled with fluid milk, the larger part.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "yoghurt",
+      "name": "Yoghurt",
+      "category": "dairy",
+      "emoji": "🫙",
+      "dietary": [
+        "v"
+      ],
+      "drivers": [
+        {
+          "input": "Milk",
+          "description": "Fertilizer for the cows' feed and pasture",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Heating and cooling",
+          "description": "Energy at the dairy",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Plastic pots and lids",
+          "category": "petrochemical",
+          "importance": 2
+        }
+      ],
+      "explanation": "Yoghurt is mostly milk. It is heated, kept warm while it ferments, then cooled and sold in plastic pots.",
+      "handset_share_v1_pct": 38,
+      "cost_share": {
+        "total_pct": 9.2272,
+        "by_category_pct": {
+          "fuel": 2.8362,
+          "gas": 0.3665,
+          "electricity": 3.2037,
+          "fertilizer": 0.8696,
+          "petrochemical": 1.9512
+        },
+        "bea_code": "31151A",
+        "bea_industry": "Fluid milk and butter manufacturing",
+        "match": "partial",
+        "note": "Fluid milk manufacturing (311511) includes cultured products; pooled with milk.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "eggs",
+      "name": "Eggs",
+      "category": "dairy",
+      "emoji": "🥚",
+      "dietary": [
+        "v"
+      ],
+      "drivers": [
+        {
+          "input": "Animal feed",
+          "description": "Fertilizer for the crops that feed the hens",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Heating and ventilation",
+          "description": "Energy for laying sheds",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Transport",
+          "description": "Diesel for feed and deliveries",
+          "category": "fuel",
+          "importance": 1
+        }
+      ],
+      "explanation": "Feed is the largest cost of producing eggs. Sheds are ventilated and kept at a steady temperature all year.",
+      "handset_share_v1_pct": 55,
+      "cost_share": {
+        "total_pct": 8.1872,
+        "by_category_pct": {
+          "fuel": 3.7743,
+          "gas": 0.7459,
+          "electricity": 2.1145,
+          "fertilizer": 1.226,
+          "petrochemical": 0.3265
+        },
+        "bea_code": "112300",
+        "bea_industry": "Poultry and egg production",
+        "match": "partial",
+        "note": "Poultry and egg production; pools egg farms with broiler and turkey farms.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "cream",
+      "name": "Cream",
+      "category": "dairy",
+      "emoji": "🍦",
+      "dietary": [
+        "v"
+      ],
+      "drivers": [
+        {
+          "input": "Milk",
+          "description": "Fertilizer for the cows' feed and pasture",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Separating and heating",
+          "description": "Energy at the dairy",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Pots and cartons",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Cream is separated from milk and shares its feed costs. Long-life cream is also heated to a high temperature.",
+      "handset_share_v1_pct": 40,
+      "cost_share": {
+        "total_pct": 9.2272,
+        "by_category_pct": {
+          "fuel": 2.8362,
+          "gas": 0.3665,
+          "electricity": 3.2037,
+          "fertilizer": 0.8696,
+          "petrochemical": 1.9512
+        },
+        "bea_code": "31151A",
+        "bea_industry": "Fluid milk and butter manufacturing",
+        "match": "partial",
+        "note": "Cream is a fluid milk product (311511), a smaller part of the commodity than milk.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "potatoes",
+      "name": "Potatoes",
+      "category": "produce",
+      "emoji": "🥔",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Fertilizer",
+          "description": "Nitrogen for the crop",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Planting and harvest",
+          "description": "Diesel for machinery and lorries",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Cold storage",
+          "description": "Energy for the stores",
+          "category": "gas",
+          "importance": 1
+        }
+      ],
+      "explanation": "Potatoes need a lot of fertilizer and heavy machinery at harvest. They are then stored cold for months.",
+      "handset_share_v1_pct": 28,
+      "cost_share": {
+        "total_pct": 11.1363,
+        "by_category_pct": {
+          "fuel": 3.3436,
+          "gas": 0.2152,
+          "electricity": 2.4394,
+          "fertilizer": 4.8515,
+          "petrochemical": 0.2866
+        },
+        "bea_code": "111200",
+        "bea_industry": "Vegetable and melon farming",
+        "match": "partial",
+        "note": "Vegetable and melon farming (NAICS 1112) pools potatoes with other vegetables.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "onions",
+      "name": "Onions",
+      "category": "produce",
+      "emoji": "🧅",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Fertilizer",
+          "description": "Nitrogen for the crop",
+          "category": "fertilizer",
+          "importance": 2
+        },
+        {
+          "input": "Farm work and transport",
+          "description": "Diesel for machinery and lorries",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Drying and storage",
+          "description": "Heat to cure the bulbs",
+          "category": "gas",
+          "importance": 1
+        }
+      ],
+      "explanation": "Onions are grown in open fields and store for months without much cooling.",
+      "handset_share_v1_pct": 22,
+      "cost_share": {
+        "total_pct": 11.1363,
+        "by_category_pct": {
+          "fuel": 3.3436,
+          "gas": 0.2152,
+          "electricity": 2.4394,
+          "fertilizer": 4.8515,
+          "petrochemical": 0.2866
+        },
+        "bea_code": "111200",
+        "bea_industry": "Vegetable and melon farming",
+        "match": "partial",
+        "note": "Vegetable and melon farming, pooled.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "bananas",
+      "name": "Bananas",
+      "category": "produce",
+      "emoji": "🍌",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Refrigerated shipping",
+          "description": "Fuel for the ships and lorries",
+          "category": "fuel",
+          "importance": 3
+        },
+        {
+          "input": "Fertilizer",
+          "description": "Nitrogen for the plantations",
+          "category": "fertilizer",
+          "importance": 2
+        },
+        {
+          "input": "Ripening",
+          "description": "Energy for the ripening rooms",
+          "category": "gas",
+          "importance": 1
+        },
+        {
+          "input": "Packaging",
+          "description": "Liners and bags",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Bananas travel for weeks in refrigerated ships and are then ripened in heated rooms. Plantations use a lot of fertilizer.",
+      "handset_share_v1_pct": 32,
+      "cost_share": {
+        "total_pct": 6.0497,
+        "by_category_pct": {
+          "fuel": 1.7652,
+          "gas": 0.2589,
+          "electricity": 1.5579,
+          "fertilizer": 2.2965,
+          "petrochemical": 0.1712
+        },
+        "bea_code": "111300",
+        "bea_industry": "Fruit and tree nut farming",
+        "match": "poor",
+        "note": "Fruit and tree nut farming; bananas are almost all imported into the US.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "apples",
+      "name": "Apples",
+      "category": "produce",
+      "emoji": "🍎",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Cold storage",
+          "description": "Energy to keep the fruit for months",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Transport",
+          "description": "Diesel for lorries",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Fertilizer",
+          "description": "Modest amounts for the orchard",
+          "category": "fertilizer",
+          "importance": 1
+        }
+      ],
+      "explanation": "Orchards need little fertilizer. Apples sold in spring have spent months in cold stores.",
+      "handset_share_v1_pct": 18,
+      "cost_share": {
+        "total_pct": 6.0497,
+        "by_category_pct": {
+          "fuel": 1.7652,
+          "gas": 0.2589,
+          "electricity": 1.5579,
+          "fertilizer": 2.2965,
+          "petrochemical": 0.1712
+        },
+        "bea_code": "111300",
+        "bea_industry": "Fruit and tree nut farming",
+        "match": "partial",
+        "note": "Fruit and tree nut farming, pooled (includes nuts and citrus).",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "oranges",
+      "name": "Oranges",
+      "category": "produce",
+      "emoji": "🍊",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Transport",
+          "description": "Diesel for lorries",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Fertilizer",
+          "description": "Modest amounts for the grove",
+          "category": "fertilizer",
+          "importance": 2
+        }
+      ],
+      "explanation": "Oranges sold in Europe mostly come from the Mediterranean, so the journey is short and they need little storage.",
+      "handset_share_v1_pct": 16,
+      "cost_share": {
+        "total_pct": 6.0497,
+        "by_category_pct": {
+          "fuel": 1.7652,
+          "gas": 0.2589,
+          "electricity": 1.5579,
+          "fertilizer": 2.2965,
+          "petrochemical": 0.1712
+        },
+        "bea_code": "111300",
+        "bea_industry": "Fruit and tree nut farming",
+        "match": "partial",
+        "note": "Fruit and tree nut farming, pooled.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "lettuce",
+      "name": "Lettuce",
+      "category": "produce",
+      "emoji": "🥬",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Refrigerated transport",
+          "description": "Diesel for chilled lorries",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Fertilizer",
+          "description": "Small amounts for the crop",
+          "category": "fertilizer",
+          "importance": 1
+        },
+        {
+          "input": "Packaging",
+          "description": "Plastic sleeves and bags",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Field-grown lettuce needs little fertilizer and almost no processing. It is kept cold on the way to the shop.",
+      "handset_share_v1_pct": 12,
+      "cost_share": {
+        "total_pct": 11.1363,
+        "by_category_pct": {
+          "fuel": 3.3436,
+          "gas": 0.2152,
+          "electricity": 2.4394,
+          "fertilizer": 4.8515,
+          "petrochemical": 0.2866
+        },
+        "bea_code": "111200",
+        "bea_industry": "Vegetable and melon farming",
+        "match": "partial",
+        "note": "Vegetable and melon farming, pooled.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "peppers",
+      "name": "Bell Peppers",
+      "category": "produce",
+      "emoji": "🫑",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Greenhouse heating",
+          "description": "Gas to keep the crop warm in the cold months",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Refrigerated transport",
+          "description": "Diesel for chilled lorries",
+          "category": "fuel",
+          "importance": 1
+        },
+        {
+          "input": "Fertilizer",
+          "description": "Nitrogen for an intensive crop",
+          "category": "fertilizer",
+          "importance": 1
+        }
+      ],
+      "explanation": "Peppers grown in northern Europe come from heated greenhouses. Those from southern Spain need less heat and travel further.",
+      "handset_share_v1_pct": 42,
+      "cost_share": {
+        "total_pct": 11.1363,
+        "by_category_pct": {
+          "fuel": 3.3436,
+          "gas": 0.2152,
+          "electricity": 2.4394,
+          "fertilizer": 4.8515,
+          "petrochemical": 0.2866
+        },
+        "bea_code": "111200",
+        "bea_industry": "Vegetable and melon farming",
+        "match": "poor",
+        "note": "Field vegetables; Tare's note is about heated greenhouses, which this industry does not capture.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "carrots",
+      "name": "Carrots",
+      "category": "produce",
+      "emoji": "🥕",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Farm work and transport",
+          "description": "Diesel for harvesting and lorries",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Fertilizer",
+          "description": "Small amounts for the crop",
+          "category": "fertilizer",
+          "importance": 1
+        },
+        {
+          "input": "Washing and cooling",
+          "description": "Energy for the packhouse",
+          "category": "gas",
+          "importance": 1
+        }
+      ],
+      "explanation": "Carrots are grown in open fields, need little nitrogen and are mostly sold in the region where they grow.",
+      "handset_share_v1_pct": 14,
+      "cost_share": {
+        "total_pct": 11.1363,
+        "by_category_pct": {
+          "fuel": 3.3436,
+          "gas": 0.2152,
+          "electricity": 2.4394,
+          "fertilizer": 4.8515,
+          "petrochemical": 0.2866
+        },
+        "bea_code": "111200",
+        "bea_industry": "Vegetable and melon farming",
+        "match": "partial",
+        "note": "Vegetable and melon farming, pooled.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "avocado",
+      "name": "Avocado",
+      "category": "produce",
+      "emoji": "🥑",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Refrigerated shipping",
+          "description": "Fuel for the ships and lorries",
+          "category": "fuel",
+          "importance": 3
+        },
+        {
+          "input": "Fertilizer",
+          "description": "Nitrogen for the orchards",
+          "category": "fertilizer",
+          "importance": 2
+        },
+        {
+          "input": "Ripening and cooling",
+          "description": "Energy for the stores",
+          "category": "gas",
+          "importance": 1
+        }
+      ],
+      "explanation": "Most avocados come from Latin America and Africa in refrigerated ships, and are ripened before sale.",
+      "handset_share_v1_pct": 48,
+      "cost_share": {
+        "total_pct": 6.0497,
+        "by_category_pct": {
+          "fuel": 1.7652,
+          "gas": 0.2589,
+          "electricity": 1.5579,
+          "fertilizer": 2.2965,
+          "petrochemical": 0.1712
+        },
+        "bea_code": "111300",
+        "bea_industry": "Fruit and tree nut farming",
+        "match": "partial",
+        "note": "Fruit and tree nut farming, pooled; most US avocados are imported.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "garlic",
+      "name": "Garlic",
+      "category": "produce",
+      "emoji": "🧄",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Transport",
+          "description": "Fuel for ships and lorries",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Fertilizer",
+          "description": "Nitrogen for the crop",
+          "category": "fertilizer",
+          "importance": 2
+        }
+      ],
+      "explanation": "Garlic needs modest amounts of fertilizer and keeps well. Part of Europe's supply is shipped from China.",
+      "handset_share_v1_pct": 16,
+      "cost_share": {
+        "total_pct": 11.1363,
+        "by_category_pct": {
+          "fuel": 3.3436,
+          "gas": 0.2152,
+          "electricity": 2.4394,
+          "fertilizer": 4.8515,
+          "petrochemical": 0.2866
+        },
+        "bea_code": "111200",
+        "bea_industry": "Vegetable and melon farming",
+        "match": "partial",
+        "note": "Vegetable and melon farming, pooled.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "cucumber",
+      "name": "Cucumber",
+      "category": "produce",
+      "emoji": "🥒",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Greenhouse heating",
+          "description": "Gas to keep the crop warm in the cold months",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Refrigerated transport",
+          "description": "Diesel for chilled lorries",
+          "category": "fuel",
+          "importance": 1
+        },
+        {
+          "input": "Fertilizer",
+          "description": "Nitrogen for an intensive crop",
+          "category": "fertilizer",
+          "importance": 1
+        }
+      ],
+      "explanation": "Cucumbers need warmth all year, so in northern Europe they grow in heated greenhouses, like tomatoes and peppers.",
+      "handset_share_v1_pct": 38,
+      "cost_share": {
+        "total_pct": 11.1363,
+        "by_category_pct": {
+          "fuel": 3.3436,
+          "gas": 0.2152,
+          "electricity": 2.4394,
+          "fertilizer": 4.8515,
+          "petrochemical": 0.2866
+        },
+        "bea_code": "111200",
+        "bea_industry": "Vegetable and melon farming",
+        "match": "poor",
+        "note": "Field vegetables; heated-greenhouse production is not captured.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "shrimp",
+      "name": "Shrimp",
+      "category": "seafood",
+      "emoji": "🦐",
+      "dietary": [],
+      "drivers": [
+        {
+          "input": "Shrimp feed",
+          "description": "Fertilizer for the soy and wheat in the feed",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Long-distance shipping",
+          "description": "Fuel for refrigerated ships and lorries",
+          "category": "fuel",
+          "importance": 3
+        },
+        {
+          "input": "Freezing and processing",
+          "description": "Energy for freezing plants",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Bags and trays",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Most shrimp is farmed on bought feed in Asia and Latin America, frozen, and shipped a long way.",
+      "handset_share_v1_pct": 65,
+      "cost_share": {
+        "total_pct": 4.6864,
+        "by_category_pct": {
+          "fuel": 2.3104,
+          "gas": 0.4072,
+          "electricity": 1.58,
+          "fertilizer": 0.0635,
+          "petrochemical": 0.3253
+        },
+        "bea_code": "311700",
+        "bea_industry": "Seafood product preparation and packaging",
+        "match": "partial",
+        "note": "Seafood preparation and packaging; most US shrimp is imported and farmed.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "canned_sardines",
+      "name": "Canned Sardines",
+      "category": "seafood",
+      "emoji": "🐟",
+      "dietary": [],
+      "drivers": [
+        {
+          "input": "Steel cans and sterilising",
+          "description": "Energy for steelmaking and cooking",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Fishing fuel",
+          "description": "Marine diesel for coastal boats",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Oil filling",
+          "description": "Fertilizer for the oil crop",
+          "category": "fertilizer",
+          "importance": 1
+        }
+      ],
+      "explanation": "Sardines are caught close to shore, so boats use less fuel than tuna fleets. The steel can and its sterilising need a similar amount of heat.",
+      "handset_share_v1_pct": 35,
+      "cost_share": {
+        "total_pct": 4.6864,
+        "by_category_pct": {
+          "fuel": 2.3104,
+          "gas": 0.4072,
+          "electricity": 1.58,
+          "fertilizer": 0.0635,
+          "petrochemical": 0.3253
+        },
+        "bea_code": "311700",
+        "bea_industry": "Seafood product preparation and packaging",
+        "match": "partial",
+        "note": "Seafood preparation and packaging, pooled.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "cod",
+      "name": "Cod",
+      "category": "seafood",
+      "emoji": "🐠",
+      "dietary": [],
+      "drivers": [
+        {
+          "input": "Fishing fuel",
+          "description": "Marine diesel for trawlers",
+          "category": "fuel",
+          "importance": 3
+        },
+        {
+          "input": "Freezing and processing",
+          "description": "Energy for filleting plants and cold stores",
+          "category": "gas",
+          "importance": 1
+        },
+        {
+          "input": "Packaging",
+          "description": "Trays and film",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Cod is wild and needs no feed. Trawling burns a lot of diesel, and most of the catch is frozen or chilled straight away.",
+      "handset_share_v1_pct": 38,
+      "cost_share": {
+        "total_pct": 4.6864,
+        "by_category_pct": {
+          "fuel": 2.3104,
+          "gas": 0.4072,
+          "electricity": 1.58,
+          "fertilizer": 0.0635,
+          "petrochemical": 0.3253
+        },
+        "bea_code": "311700",
+        "bea_industry": "Seafood product preparation and packaging",
+        "match": "partial",
+        "note": "Seafood preparation and packaging, pooled; wild fish like cod is closer to its structure.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "canned_tuna",
+      "name": "Canned Tuna",
+      "category": "seafood",
+      "emoji": "🥫",
+      "dietary": [],
+      "drivers": [
+        {
+          "input": "Fishing fuel",
+          "description": "Marine diesel for long trips",
+          "category": "fuel",
+          "importance": 3
+        },
+        {
+          "input": "Steel cans and sterilising",
+          "description": "Energy for steelmaking and cooking",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Shipping",
+          "description": "Fuel to bring the cans to market",
+          "category": "fuel",
+          "importance": 1
+        },
+        {
+          "input": "Oil filling",
+          "description": "Fertilizer for the oil crop",
+          "category": "fertilizer",
+          "importance": 1
+        }
+      ],
+      "explanation": "Tuna fleets burn a lot of fuel to reach distant waters. Making and sterilising the steel can takes a lot of heat.",
+      "handset_share_v1_pct": 50,
+      "cost_share": {
+        "total_pct": 4.6864,
+        "by_category_pct": {
+          "fuel": 2.3104,
+          "gas": 0.4072,
+          "electricity": 1.58,
+          "fertilizer": 0.0635,
+          "petrochemical": 0.3253
+        },
+        "bea_code": "311700",
+        "bea_industry": "Seafood product preparation and packaging",
+        "match": "partial",
+        "note": "Seafood preparation and packaging, pooled; can-making is inside it as a purchased input.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "cooking_oil",
+      "name": "Cooking Oil",
+      "category": "packaged",
+      "emoji": "🫙",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Oil crops",
+          "description": "Fertilizer for sunflower, rapeseed and palm",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Pressing and refining",
+          "description": "Heat for the refinery",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Plastic bottles",
+          "category": "petrochemical",
+          "importance": 1
+        },
+        {
+          "input": "Transport",
+          "description": "Fuel for ships and lorries",
+          "category": "fuel",
+          "importance": 1
+        }
+      ],
+      "explanation": "Sunflower, rapeseed and palm are fertilized crops. Pressing and refining the oil takes heat, and most of it is sold in plastic bottles.",
+      "handset_share_v1_pct": 50,
+      "cost_share": {
+        "total_pct": 5.9372,
+        "by_category_pct": {
+          "fuel": 2.3546,
+          "gas": 0.2871,
+          "electricity": 1.7411,
+          "fertilizer": 1.0326,
+          "petrochemical": 0.5218
+        },
+        "bea_code": "311225",
+        "bea_industry": "Fats and oils refining and blending",
+        "match": "good",
+        "note": "Fats and oils refining and blending.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "frozen_pizza",
+      "name": "Frozen Pizza",
+      "category": "packaged",
+      "emoji": "🍕",
+      "dietary": [
+        "v"
+      ],
+      "drivers": [
+        {
+          "input": "Wheat, cheese and meat",
+          "description": "Fertilizer for the crops and feed",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Baking and freezing",
+          "description": "Energy for the factory and cold stores",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Frozen transport",
+          "description": "Diesel for freezer lorries",
+          "category": "fuel",
+          "importance": 1
+        },
+        {
+          "input": "Packaging",
+          "description": "Film and trays",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "A frozen pizza combines wheat, cheese and often meat, which all depend on fertilizer. It is baked, frozen and kept frozen until sale.",
+      "handset_share_v1_pct": 55,
+      "cost_share": {
+        "total_pct": 6.8635,
+        "by_category_pct": {
+          "fuel": 2.0689,
+          "gas": 0.384,
+          "electricity": 2.5626,
+          "fertilizer": 1.215,
+          "petrochemical": 0.633
+        },
+        "bea_code": "311410",
+        "bea_industry": "Frozen food manufacturing",
+        "match": "partial",
+        "note": "Frozen food manufacturing; frozen specialty foods (311412) include pizza, pooled with frozen fruit and vegetables.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "chocolate",
+      "name": "Chocolate",
+      "category": "packaged",
+      "emoji": "🍫",
+      "dietary": [
+        "v"
+      ],
+      "drivers": [
+        {
+          "input": "Roasting and conching",
+          "description": "Heat for the factory",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Cocoa, sugar and milk",
+          "description": "Fertilizer for the crops and feed",
+          "category": "fertilizer",
+          "importance": 2
+        },
+        {
+          "input": "Long-distance shipping",
+          "description": "Fuel to bring cocoa from West Africa and Latin America",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Foil and film",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Cocoa and sugar are shipped long distances. Roasting, refining and conching the chocolate takes hours of heat.",
+      "handset_share_v1_pct": 50,
+      "cost_share": {
+        "total_pct": 7.4437,
+        "by_category_pct": {
+          "fuel": 2.401,
+          "gas": 0.6204,
+          "electricity": 2.853,
+          "fertilizer": 0.5527,
+          "petrochemical": 1.0166
+        },
+        "bea_code": "311300",
+        "bea_industry": "Sugar and confectionery product manufacturing",
+        "match": "partial",
+        "note": "Sugar and confectionery (NAICS 3113) pools chocolate with sugar and sweets.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "crisps",
+      "name": "Crisps / Chips",
+      "category": "packaged",
+      "emoji": "🥔",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Frying",
+          "description": "Heat for the fryers",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Potatoes and frying oil",
+          "description": "Fertilizer for the crops",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Packaging",
+          "description": "Laminated bags",
+          "category": "petrochemical",
+          "importance": 2
+        }
+      ],
+      "explanation": "Crisps are fried, which takes heat and a lot of vegetable oil. Potatoes and oil crops both need fertilizer.",
+      "handset_share_v1_pct": 50,
+      "cost_share": {
+        "total_pct": 7.2805,
+        "by_category_pct": {
+          "fuel": 1.9426,
+          "gas": 0.323,
+          "electricity": 2.012,
+          "fertilizer": 0.8399,
+          "petrochemical": 2.163
+        },
+        "bea_code": "311910",
+        "bea_industry": "Snack food manufacturing",
+        "match": "good",
+        "note": "Snack food manufacturing (NAICS 31191).",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "biscuits",
+      "name": "Biscuits / Cookies",
+      "category": "packaged",
+      "emoji": "🍪",
+      "dietary": [
+        "v"
+      ],
+      "drivers": [
+        {
+          "input": "Baking",
+          "description": "Gas for tunnel ovens",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Wheat, sugar and palm oil",
+          "description": "Fertilizer for the crops",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Packaging",
+          "description": "Trays and film",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Wheat, sugar and palm oil are all fertilized crops. The biscuits are then baked in long gas ovens.",
+      "handset_share_v1_pct": 42,
+      "cost_share": {
+        "total_pct": 6.8824,
+        "by_category_pct": {
+          "fuel": 1.9905,
+          "gas": 0.3902,
+          "electricity": 2.7174,
+          "fertilizer": 0.8734,
+          "petrochemical": 0.9109
+        },
+        "bea_code": "3118A0",
+        "bea_industry": "Cookie, cracker, pasta, and tortilla manufacturing",
+        "match": "partial",
+        "note": "Cookie and cracker manufacturing is inside 3118A0, pooled with crackers, pasta and tortillas.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "soft_drinks",
+      "name": "Soft Drinks",
+      "category": "packaged",
+      "emoji": "🥤",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Plastic bottles",
+          "description": "PET made from oil and gas",
+          "category": "petrochemical",
+          "importance": 3
+        },
+        {
+          "input": "Carbon dioxide and bottling",
+          "description": "Gas used at ammonia plants and bottling lines",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Sugar or syrup",
+          "description": "Fertilizer for beet, cane or maize",
+          "category": "fertilizer",
+          "importance": 1
+        },
+        {
+          "input": "Transport",
+          "description": "Diesel for a heavy product",
+          "category": "fuel",
+          "importance": 1
+        }
+      ],
+      "explanation": "Plastic bottles are made from oil and gas. The carbon dioxide for the bubbles is often a by-product of ammonia plants, which run on gas.",
+      "handset_share_v1_pct": 45,
+      "cost_share": {
+        "total_pct": 7.8156,
+        "by_category_pct": {
+          "fuel": 1.4298,
+          "gas": 0.2552,
+          "electricity": 2.7862,
+          "fertilizer": 0.1412,
+          "petrochemical": 3.2032
+        },
+        "bea_code": "312110",
+        "bea_industry": "Soft drink and ice manufacturing",
+        "match": "good",
+        "note": "Soft drink and ice manufacturing (includes bottled water).",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "beer",
+      "name": "Beer",
+      "category": "packaged",
+      "emoji": "🍺",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Malting and brewing",
+          "description": "Heat for the maltings and brewery",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Bottles and cans",
+          "description": "Energy for glass and aluminium",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Barley",
+          "description": "Fertilizer for the crop",
+          "category": "fertilizer",
+          "importance": 1
+        },
+        {
+          "input": "Transport",
+          "description": "Diesel for a heavy product",
+          "category": "fuel",
+          "importance": 1
+        }
+      ],
+      "explanation": "Brewing needs heat to malt the barley and boil the wort, and glass bottles and cans take a lot of energy to make.",
+      "handset_share_v1_pct": 40,
+      "cost_share": {
+        "total_pct": 4.9964,
+        "by_category_pct": {
+          "fuel": 1.3662,
+          "gas": 0.2989,
+          "electricity": 2.2663,
+          "fertilizer": 0.5024,
+          "petrochemical": 0.5626
+        },
+        "bea_code": "312120",
+        "bea_industry": "Breweries",
+        "match": "good",
+        "note": "Breweries.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "coffee",
+      "name": "Coffee",
+      "category": "packaged",
+      "emoji": "☕",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Coffee farming",
+          "description": "Fertilizer for the plantations",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Roasting",
+          "description": "Gas for the roasters",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Long-distance shipping",
+          "description": "Fuel for ships and lorries",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Laminated bags and capsules",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Coffee is grown with nitrogen fertilizer, shipped from the tropics and roasted, usually over gas.",
+      "handset_share_v1_pct": 55,
+      "cost_share": {
+        "total_pct": 10.6142,
+        "by_category_pct": {
+          "fuel": 1.5815,
+          "gas": 0.2471,
+          "electricity": 2.2092,
+          "fertilizer": 0.7163,
+          "petrochemical": 5.8601
+        },
+        "bea_code": "311920",
+        "bea_industry": "Coffee and tea manufacturing",
+        "match": "partial",
+        "note": "Coffee and tea manufacturing; plastics bought by the industry dominate its share, and the tables do not say which products use them.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "sugar",
+      "name": "Sugar",
+      "category": "packaged",
+      "emoji": "🍬",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Refining",
+          "description": "Heat to extract and crystallise the sugar",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Sugar beet and cane",
+          "description": "Fertilizer for the crops",
+          "category": "fertilizer",
+          "importance": 2
+        },
+        {
+          "input": "Transport",
+          "description": "Diesel for moving beet, and fuel for shipping cane sugar",
+          "category": "fuel",
+          "importance": 1
+        }
+      ],
+      "explanation": "Beet sugar needs fertilizer in the field and a lot of heat to extract and crystallise. Cane mills burn their own waste and use less fuel.",
+      "handset_share_v1_pct": 30,
+      "cost_share": {
+        "total_pct": 7.4437,
+        "by_category_pct": {
+          "fuel": 2.401,
+          "gas": 0.6204,
+          "electricity": 2.853,
+          "fertilizer": 0.5527,
+          "petrochemical": 1.0166
+        },
+        "bea_code": "311300",
+        "bea_industry": "Sugar and confectionery product manufacturing",
+        "match": "partial",
+        "note": "Sugar manufacturing is pooled with confectionery.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "peanut_butter",
+      "name": "Peanut Butter",
+      "category": "packaged",
+      "emoji": "🥜",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Roasting and grinding",
+          "description": "Heat for the factory",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Long-distance shipping",
+          "description": "Fuel to bring peanuts from the Americas, Asia and Africa",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Glass or plastic jars",
+          "category": "petrochemical",
+          "importance": 2
+        }
+      ],
+      "explanation": "Peanuts make much of their own nitrogen. The exposure comes from roasting, from the jar and from shipping the nuts.",
+      "handset_share_v1_pct": 50,
+      "cost_share": {
+        "total_pct": 7.2805,
+        "by_category_pct": {
+          "fuel": 1.9426,
+          "gas": 0.323,
+          "electricity": 2.012,
+          "fertilizer": 0.8399,
+          "petrochemical": 2.163
+        },
+        "bea_code": "311910",
+        "bea_industry": "Snack food manufacturing",
+        "match": "partial",
+        "note": "Roasted nuts and peanut butter (311911) are inside snack food manufacturing, pooled with crisps and other snacks.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "orange_juice",
+      "name": "Orange Juice",
+      "category": "packaged",
+      "emoji": "🍊",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Refrigerated shipping",
+          "description": "Fuel for tanker ships and lorries",
+          "category": "fuel",
+          "importance": 3
+        },
+        {
+          "input": "Pasteurising and cooling",
+          "description": "Energy for processing",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Oranges",
+          "description": "Fertilizer for the groves",
+          "category": "fertilizer",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Cartons and bottles",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Most of the world's orange juice comes from Brazil by tanker ship. It is squeezed, pasteurised and kept cold.",
+      "handset_share_v1_pct": 32,
+      "cost_share": {
+        "total_pct": 6.0481,
+        "by_category_pct": {
+          "fuel": 1.6199,
+          "gas": 0.4076,
+          "electricity": 2.5156,
+          "fertilizer": 0.4668,
+          "petrochemical": 1.0382
+        },
+        "bea_code": "311420",
+        "bea_industry": "Fruit and vegetable canning, pickling, and drying",
+        "match": "partial",
+        "note": "Fruit and vegetable canning (juices); frozen concentrate sits in 311410.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "mayonnaise",
+      "name": "Mayonnaise",
+      "category": "packaged",
+      "emoji": "🫙",
+      "dietary": [
+        "v"
+      ],
+      "drivers": [
+        {
+          "input": "Vegetable oil",
+          "description": "Fertilizer for the oil crops",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Refining and mixing",
+          "description": "Heat for the oil refinery and factory",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Squeeze bottles and jars",
+          "category": "petrochemical",
+          "importance": 2
+        },
+        {
+          "input": "Transport",
+          "description": "Diesel for delivery",
+          "category": "fuel",
+          "importance": 1
+        }
+      ],
+      "explanation": "Mayonnaise is mostly vegetable oil, so it carries the fertilizer and refining costs of the oil crops.",
+      "handset_share_v1_pct": 48,
+      "cost_share": {
+        "total_pct": 9.2468,
+        "by_category_pct": {
+          "fuel": 1.7493,
+          "gas": 0.2703,
+          "electricity": 2.255,
+          "fertilizer": 0.5322,
+          "petrochemical": 4.44
+        },
+        "bea_code": "311940",
+        "bea_industry": "Seasoning and dressing manufacturing",
+        "match": "partial",
+        "note": "Seasoning and dressing manufacturing, pooled with spices and sauces; plastics are a large part of its share.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "tomato_sauce",
+      "name": "Tomato Sauce",
+      "category": "packaged",
+      "emoji": "🍅",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Cooking and sterilising",
+          "description": "Heat for the factory",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Jars and cans",
+          "description": "Energy for glass and steel",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Tomatoes",
+          "description": "Fertilizer for the crop",
+          "category": "fertilizer",
+          "importance": 1
+        },
+        {
+          "input": "Transport",
+          "description": "Diesel for harvest and delivery",
+          "category": "fuel",
+          "importance": 1
+        }
+      ],
+      "explanation": "Tomatoes for sauce grow in open fields without heating. They are then boiled down, sterilised and packed in jars or cans.",
+      "handset_share_v1_pct": 36,
+      "cost_share": {
+        "total_pct": 6.0481,
+        "by_category_pct": {
+          "fuel": 1.6199,
+          "gas": 0.4076,
+          "electricity": 2.5156,
+          "fertilizer": 0.4668,
+          "petrochemical": 1.0382
+        },
+        "bea_code": "311420",
+        "bea_industry": "Fruit and vegetable canning, pickling, and drying",
+        "match": "partial",
+        "note": "Fruit and vegetable canning, pickling and drying, pooled with juices, fruit and pickles.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "baby_formula",
+      "name": "Baby Formula",
+      "category": "packaged",
+      "emoji": "🍼",
+      "dietary": [
+        "v"
+      ],
+      "drivers": [
+        {
+          "input": "Spray drying",
+          "description": "Heat for the driers",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Milk and vegetable oils",
+          "description": "Fertilizer for the feed and oil crops",
+          "category": "fertilizer",
+          "importance": 3
+        },
+        {
+          "input": "Packaging",
+          "description": "Sealed tins and pouches",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Baby formula is made from milk and vegetable oils. Spray drying the liquid into powder takes a lot of heat.",
+      "handset_share_v1_pct": 50,
+      "cost_share": {
+        "total_pct": 7.8236,
+        "by_category_pct": {
+          "fuel": 2.4688,
+          "gas": 0.3909,
+          "electricity": 2.8995,
+          "fertilizer": 0.6871,
+          "petrochemical": 1.3773
+        },
+        "bea_code": "311514",
+        "bea_industry": "Dry, condensed, and evaporated dairy product manufacturing",
+        "match": "partial",
+        "note": "Dry, condensed and evaporated dairy products, which include infant formula among milk powders.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "lentils",
+      "name": "Lentils",
+      "category": "staples",
+      "emoji": "🫘",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Harvest and shipping",
+          "description": "Fuel for machinery and ships from Canada and elsewhere",
+          "category": "fuel",
+          "importance": 3
+        },
+        {
+          "input": "Fertilizer",
+          "description": "Small amounts for the crop",
+          "category": "fertilizer",
+          "importance": 1
+        }
+      ],
+      "explanation": "Lentils make their own nitrogen from the air, so they need little fertilizer. They are dried and shipped in bulk without cooling.",
+      "handset_share_v1_pct": 18,
+      "cost_share": {
+        "total_pct": 16.8579,
+        "by_category_pct": {
+          "fuel": 6.3033,
+          "gas": 0.7847,
+          "electricity": 1.4735,
+          "fertilizer": 7.9208,
+          "petrochemical": 0.3756
+        },
+        "bea_code": "1111B0",
+        "bea_industry": "Grain farming",
+        "match": "poor",
+        "note": "Grain farming includes dry peas and beans but is dominated by maize and wheat, which use far more nitrogen.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "chickpeas",
+      "name": "Chickpeas",
+      "category": "staples",
+      "emoji": "🫘",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Harvest and shipping",
+          "description": "Fuel for machinery and ships",
+          "category": "fuel",
+          "importance": 3
+        },
+        {
+          "input": "Fertilizer",
+          "description": "Small amounts for the crop",
+          "category": "fertilizer",
+          "importance": 1
+        }
+      ],
+      "explanation": "Chickpeas make their own nitrogen from the air, so they need little fertilizer. They are dried and shipped in bulk without cooling.",
+      "handset_share_v1_pct": 15,
+      "cost_share": {
+        "total_pct": 16.8579,
+        "by_category_pct": {
+          "fuel": 6.3033,
+          "gas": 0.7847,
+          "electricity": 1.4735,
+          "fertilizer": 7.9208,
+          "petrochemical": 0.3756
+        },
+        "bea_code": "1111B0",
+        "bea_industry": "Grain farming",
+        "match": "poor",
+        "note": "As for lentils.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "tofu",
+      "name": "Tofu",
+      "category": "staples",
+      "emoji": "🫕",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Cooking",
+          "description": "Heat for the factory",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Transport",
+          "description": "Fuel for soybeans and chilled tofu",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Plastic tubs",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Soybeans make much of their own nitrogen. Cooking the soy milk takes heat, and tofu is sold chilled in plastic.",
+      "handset_share_v1_pct": 25,
+      "cost_share": {
+        "total_pct": 6.9682,
+        "by_category_pct": {
+          "fuel": 2.0129,
+          "gas": 0.3205,
+          "electricity": 2.3079,
+          "fertilizer": 1.1049,
+          "petrochemical": 1.222
+        },
+        "bea_code": "311990",
+        "bea_industry": "All other food manufacturing",
+        "match": "poor",
+        "note": "No soy-food industry at BEA detail; all other food manufacturing is the residual.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "beans",
+      "name": "Dried Beans",
+      "category": "staples",
+      "emoji": "🫘",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Harvest and shipping",
+          "description": "Fuel for machinery and ships",
+          "category": "fuel",
+          "importance": 3
+        },
+        {
+          "input": "Fertilizer",
+          "description": "Small amounts for the crop",
+          "category": "fertilizer",
+          "importance": 1
+        }
+      ],
+      "explanation": "Beans make part of their own nitrogen from the air and keep for years once dried, with no cooling.",
+      "handset_share_v1_pct": 12,
+      "cost_share": {
+        "total_pct": 16.8579,
+        "by_category_pct": {
+          "fuel": 6.3033,
+          "gas": 0.7847,
+          "electricity": 1.4735,
+          "fertilizer": 7.9208,
+          "petrochemical": 0.3756
+        },
+        "bea_code": "1111B0",
+        "bea_industry": "Grain farming",
+        "match": "poor",
+        "note": "As for lentils.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "quinoa",
+      "name": "Quinoa",
+      "category": "staples",
+      "emoji": "🌾",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Long-distance shipping",
+          "description": "Fuel from Peru and Bolivia",
+          "category": "fuel",
+          "importance": 3
+        },
+        {
+          "input": "Washing and drying",
+          "description": "Energy to remove the bitter coating",
+          "category": "gas",
+          "importance": 1
+        },
+        {
+          "input": "Fertilizer",
+          "description": "Modest amounts for the crop",
+          "category": "fertilizer",
+          "importance": 1
+        }
+      ],
+      "explanation": "Quinoa is grown in the Andes with little fertilizer. Most of its exposure is the journey to market.",
+      "handset_share_v1_pct": 28,
+      "cost_share": {
+        "total_pct": 16.8579,
+        "by_category_pct": {
+          "fuel": 6.3033,
+          "gas": 0.7847,
+          "electricity": 1.4735,
+          "fertilizer": 7.9208,
+          "petrochemical": 0.3756
+        },
+        "bea_code": "1111B0",
+        "bea_industry": "Grain farming",
+        "match": "poor",
+        "note": "Grain farming; quinoa is Andean and barely grown in the US.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "olive_oil",
+      "name": "Olive Oil",
+      "category": "staples",
+      "emoji": "🫒",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Fertilizer",
+          "description": "Modest amounts for the grove",
+          "category": "fertilizer",
+          "importance": 2
+        },
+        {
+          "input": "Glass bottles and pressing",
+          "description": "Heat for the glassworks and mill",
+          "category": "gas",
+          "importance": 2
+        },
+        {
+          "input": "Transport",
+          "description": "Diesel for harvest and delivery",
+          "category": "fuel",
+          "importance": 1
+        }
+      ],
+      "explanation": "Olive groves need less fertilizer than annual crops. Pressing uses little heat, but glass bottles take a lot of energy to make.",
+      "handset_share_v1_pct": 38,
+      "cost_share": {
+        "total_pct": 5.9372,
+        "by_category_pct": {
+          "fuel": 2.3546,
+          "gas": 0.2871,
+          "electricity": 1.7411,
+          "fertilizer": 1.0326,
+          "petrochemical": 0.5218
+        },
+        "bea_code": "311225",
+        "bea_industry": "Fats and oils refining and blending",
+        "match": "poor",
+        "note": "Fats and oils refining; US olive oil is mostly imported and pressing differs from seed-oil refining.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    },
+    {
+      "id": "frozen_peas",
+      "name": "Frozen Peas",
+      "category": "produce",
+      "emoji": "🟢",
+      "dietary": [
+        "v",
+        "vg"
+      ],
+      "drivers": [
+        {
+          "input": "Blanching and freezing",
+          "description": "Energy for the factory and cold stores",
+          "category": "gas",
+          "importance": 3
+        },
+        {
+          "input": "Frozen transport",
+          "description": "Diesel for freezer lorries",
+          "category": "fuel",
+          "importance": 2
+        },
+        {
+          "input": "Packaging",
+          "description": "Plastic bags",
+          "category": "petrochemical",
+          "importance": 1
+        }
+      ],
+      "explanation": "Peas make much of their own nitrogen. The exposure comes from blanching and freezing them and keeping them frozen until sale.",
+      "handset_share_v1_pct": 28,
+      "cost_share": {
+        "total_pct": 6.8635,
+        "by_category_pct": {
+          "fuel": 2.0689,
+          "gas": 0.384,
+          "electricity": 2.5626,
+          "fertilizer": 1.215,
+          "petrochemical": 0.633
+        },
+        "bea_code": "311410",
+        "bea_industry": "Frozen food manufacturing",
+        "match": "partial",
+        "note": "Frozen fruit and vegetables (311411) pooled with frozen specialty foods.",
+        "year": 2017,
+        "geography": "United States",
+        "measure": "share of the producer price"
+      }
+    }
+  ],
+  "cost_share_source": "US Bureau of Economic Analysis, 2017 benchmark input-output accounts, detail level, use and make tables after redefinitions; total (direct and indirect) requirements, variant (a) in calibration/io/README.md"
+}

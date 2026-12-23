@@ -1,0 +1,202 @@
+[
+  {
+    "id": "usda_ers_ccr",
+    "title": "Commodity Costs and Returns (data files for corn, soybeans, wheat, rice, milk and cow-calf)",
+    "publisher": "USDA Economic Research Service",
+    "year": 2026,
+    "url": "https://www.ers.usda.gov/data-products/commodity-costs-and-returns",
+    "accessed": "2026-12-21",
+    "kind": "survey",
+    "notes": "CSV files read: https://www.ers.usda.gov/media/4962/corn.csv, /media/4976/soybeans.csv, /media/4978/wheat.csv, /media/4970/rice.csv, /media/4980/milk.csv, /media/4982/cow-calf.csv. Rows used: Region \"U.S. total\", Size \"No specific size\". Survey base years in the 2024-2025 rows: corn 2021, soybeans 2023, wheat 2022, rice 2021, milk 2021, cow-calf 2018. Values for other years are ERS estimates indexed from the base survey. Fertilizer is not a separate line for milk or cow-calf; feed is."
+  },
+  {
+    "id": "usda_ers_food_dollar",
+    "title": "Food Dollar: nominal data, 2007-2025 (Ag-FEDS model)",
+    "publisher": "USDA Economic Research Service",
+    "year": 2026,
+    "url": "https://www.ers.usda.gov/data-products/food-dollar",
+    "accessed": "2026-12-21",
+    "kind": "model",
+    "notes": "File https://www.ers.usda.gov/media/7051/food-dollar-nominal-data.xlsx, released November 2026, sheet \"Data by year\". Industry group bill = value added by groups of supply chain industries per dollar of domestically produced food; imported inputs are counted in the importing group. 13 groups, with no separate packaging group in this version. Food-level detail accounts include Poultry, Beef, Fresh milk, Fresh eggs, Bakery products, Cereals, Fats and oils, Fish and seafood, Fresh vegetables."
+  },
+  {
+    "id": "usda_ers_food_dollar_2011",
+    "title": "Food Dollar nominal data, 2011 model, 1993-2023",
+    "publisher": "USDA Economic Research Service",
+    "year": 2026,
+    "url": "https://www.ers.usda.gov/media/7055/food-dollar-nominal-data-2011-model-1993-2023.csv",
+    "accessed": "2026-12-21",
+    "kind": "model",
+    "notes": "Legacy model with 12 industry groups including Packaging; food-at-home detail tables run 1997-2017 only. Used only for the packaging share."
+  },
+  {
+    "id": "usda_ers_price_spreads",
+    "title": "Price Spreads from Farm to Consumer",
+    "publisher": "USDA Economic Research Service",
+    "year": 2026,
+    "url": "https://www.ers.usda.gov/data-products/price-spreads-from-farm-to-consumer",
+    "accessed": "2026-12-21",
+    "kind": "statistics",
+    "notes": "CSV files read: /media/5732/white-pan-bread-per-pound.csv, /media/5726/flour-white-all-purpose-per-pound.csv, /media/5724/whole-milk-1-gallon.csv, /media/5758/fresh-potatoes.csv, /media/5760/fresh-tomatoes.csv, /media/5728/vegetable-soybean-oil-per-gallon.csv (all under https://www.ers.usda.gov). Attribute \"Farm share (percent)\". Potatoes stop at 2024."
+  },
+  {
+    "id": "usda_ers_meat_price_spreads",
+    "title": "Meat Price Spreads: Choice beef values and spreads",
+    "publisher": "USDA Economic Research Service",
+    "year": 2026,
+    "url": "https://www.ers.usda.gov/data-products/meat-price-spreads",
+    "accessed": "2026-12-21",
+    "kind": "statistics",
+    "notes": "File https://www.ers.usda.gov/media/5020/choice-beef-values-and-spreads-and-the-all-fresh-retail-value.csv, Annual rows. ERS no longer publishes a farm share for broilers or eggs, only wholesale-to-retail spreads."
+  },
+  {
+    "id": "eurostat_eaa",
+    "title": "Economic accounts for agriculture: values at current prices (aact_eaa01)",
+    "publisher": "Eurostat",
+    "year": 2026,
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/aact_eaa01/default/table",
+    "accessed": "2026-12-21",
+    "kind": "statistics",
+    "notes": "Read through the API: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/aact_eaa01?format=JSON&unit=MIO_EUR&indic_agr=PRD_BP&sinceTimePeriod=2019 with items AM180000, AM200000, AM202000, AM202100, AM202700, AM202800, AM203000, AM206000 and geo IT, EU27_2020, NL, DE, ES, FR. Dataset updated 2026-12-16. 2019-2025 carry no estimate flag; 2026 values are flagged \"e\" and were not used."
+  },
+  {
+    "id": "wur_2023_104",
+    "title": "Onderzoek naar de gevolgen van hoge energieprijzen in de glastuinbouw in de periode medio 2021 tot en met het eerste kwartaal van 2023 (Rapport 2023-104)",
+    "publisher": "Wageningen Economic Research",
+    "year": 2023,
+    "url": "https://doi.org/10.18174/637135",
+    "accessed": "2026-12-21",
+    "kind": "report",
+    "notes": "Van Galen, M., P. Ravensbergen, P. Smit, R. Grootscholten, G. Jukema and C. Bregman. Energy cost shares come from the Dutch farm accountancy network (Bedrijveninformatienet, about 200 glasshouse farms) via Agrimatie; 2022 values are a projection made in December 2022. Agrimatie itself did not respond from this machine."
+  },
+  {
+    "id": "wur_2023_006",
+    "title": "Competitiveness of the EU egg sector, base year 2021: international comparison of production costs of eggs and egg products (Report 2023-006)",
+    "publisher": "Wageningen Economic Research",
+    "year": 2023,
+    "url": "https://doi.org/10.18174/583668",
+    "accessed": "2026-12-21",
+    "kind": "model",
+    "notes": "Van Horne, P.L.M. and N. Bondt. Standard cost calculations per country for a typical farm, commissioned by EEPTA and EEPA. Tables 3.2 (enriched cages) and 3.4 (barn), eurocents per kg eggs, 2021."
+  },
+  {
+    "id": "wur_2018_116",
+    "title": "Competitiveness of the EU poultry meat sector, base year 2017: international comparison of production costs (Report 2018-116)",
+    "publisher": "Wageningen Economic Research",
+    "year": 2018,
+    "url": "https://edepot.wur.nl/465696",
+    "accessed": "2026-12-21",
+    "kind": "model",
+    "notes": "Van Horne, P.L.M. Standard cost calculations for broilers, commissioned by AVEC. Table 3.2 (farm, eurocents per kg live weight) and Table 3.3 (farm plus slaughter, eurocents per kg carcass). No newer edition was found."
+  },
+  {
+    "id": "wur_2020_027",
+    "title": "Economics of broiler production systems in the Netherlands (Report 2020-027)",
+    "publisher": "Wageningen Economic Research",
+    "year": 2020,
+    "url": "https://edepot.wur.nl/518522",
+    "accessed": "2026-12-21",
+    "kind": "model",
+    "notes": "Van Horne, P.L.M. Table 2.2 gives heating and electricity per bird for four Dutch systems at 2017 prices; Table S.1 gives total farm cost per kg live weight."
+  },
+  {
+    "id": "fao_tp543",
+    "title": "Recent developments in the tuna industry: stocks, fisheries, management, processing, trade and markets (FAO Fisheries and Aquaculture Technical Paper 543)",
+    "publisher": "FAO",
+    "year": 2010,
+    "url": "https://www.fao.org/4/i1705e/i1705e.pdf",
+    "accessed": "2026-12-21",
+    "kind": "report",
+    "notes": "Miyake, M.P., P. Guillotreau, C.-H. Sun and G. Ishimura. Section 4.3 on operating costs; the purse seine figures are stated in the text without a table."
+  },
+  {
+    "id": "carriere_swallow_2022",
+    "title": "Shipping Costs and Inflation (CEPR Discussion Paper DP17259)",
+    "publisher": "Centre for Economic Policy Research",
+    "year": 2022,
+    "url": "https://repec.cepr.org/repec/cpr/ceprdp/DP17259.pdf",
+    "accessed": "2026-12-21",
+    "kind": "paper",
+    "notes": "Carriere-Swallow, Y., P. Deb, D. Furceri, D. Jimenez and J.D. Ostry. Same paper as IMF Working Paper WP/22/61 (the IMF PDF was refused from this machine); search listings give the journal version as Journal of International Money and Finance vol. 130 (2023), which was not read. Figures recorded are from the CEPR version."
+  },
+  {
+    "id": "bea_io_2017_make_use",
+    "title": "Input-Output Accounts, 2017 benchmark, detail level: make and use tables after redefinitions, producers' prices",
+    "publisher": "US Bureau of Economic Analysis",
+    "year": 2026,
+    "url": "https://apps.bea.gov/industry/release/zip/MAKE-USE-IMPORTS%20%28AFTER%20REDEFINITIONS%29.zip",
+    "accessed": "2026-12-21",
+    "kind": "statistical table",
+    "notes": "Files used: IOUse_After_Redefinitions_PRO_Detail.xlsx and IOMake_After_Redefinitions_PRO_Detail.xlsx, release of 30 September 2026 (the 2017 detail files are byte-identical to the September 2024 release). Sizes and SHA-256 hashes are in FILES in calibration/io/bea_io_shares.py. Source of every measured cost share on the Hormuz page."
+  },
+  {
+    "id": "bea_io_2017_total_requirements",
+    "title": "Input-Output Accounts, 2017 benchmark, detail level: commodity-by-commodity total requirements",
+    "publisher": "US Bureau of Economic Analysis",
+    "year": 2026,
+    "url": "https://apps.bea.gov/industry/release/zip/TOTAL%20AND%20DOMESTIC%20REQUIREMENTS.zip",
+    "accessed": "2026-12-21",
+    "kind": "statistical table",
+    "notes": "File used: CxC_TR_Detail.xlsx, only as a check: Tare's inverse reproduces it to 9.9e-5 in food columns (calibration/io/checks.txt)."
+  },
+  {
+    "id": "bea_pce_bridge_2017",
+    "title": "PCE Bridge, 2017 detail",
+    "publisher": "US Bureau of Economic Analysis",
+    "year": 2026,
+    "url": "https://apps.bea.gov/industry/release/xlsx/PCEBridge_Detail.xlsx",
+    "accessed": "2026-12-21",
+    "kind": "statistical table",
+    "notes": "Producers' value, transport costs and trade margins of consumer purchases; used for calibration/io/consumer_price_shares.csv."
+  },
+  {
+    "id": "bea_tr_derivation",
+    "title": "Mathematical Derivation of the Total Requirements Tables for Input-Output Analysis",
+    "publisher": "US Bureau of Economic Analysis",
+    "year": null,
+    "url": "https://apps.bea.gov/industry/pdf/TotalRequirementsDerivation.pdf",
+    "accessed": "2026-12-21",
+    "kind": "method note",
+    "notes": "The method followed by calibration/io/bea_io_shares.py (industry technology assumption, A = B D)."
+  },
+  {
+    "id": "eia_brent_daily",
+    "title": "Crude Oil Prices: Brent - Europe (DCOILBRENTEU), daily",
+    "publisher": "US Energy Information Administration, via FRED (Federal Reserve Bank of St. Louis)",
+    "year": 2026,
+    "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
+    "accessed": "2026-12-21",
+    "kind": "price series",
+    "notes": "Tare's oil input (config/series.json, brent). Refreshed daily."
+  },
+  {
+    "id": "world_bank_pink_sheet",
+    "title": "Commodity Price Data (The Pink Sheet), monthly prices: Natural gas, Europe; Urea; Crude oil, Brent",
+    "publisher": "World Bank",
+    "year": 2026,
+    "url": "https://www.worldbank.org/en/research/commodity-markets",
+    "accessed": "2026-12-21",
+    "kind": "price series",
+    "notes": "Tare's gas and fertilizer inputs, and the cross-check for Brent. Published on the second business day of each month."
+  },
+  {
+    "id": "bls_ppi_plastics",
+    "title": "PPI by Industry: Plastics Material and Resin Manufacturing (PCU325211325211)",
+    "publisher": "US Bureau of Labor Statistics",
+    "year": 2026,
+    "url": "https://fred.stlouisfed.org/series/PCU325211325211",
+    "accessed": "2026-12-21",
+    "kind": "price series",
+    "notes": "Tare's plastics input. Fetched from the BLS public API first, which marks the latest four months as preliminary, then from FRED."
+  },
+  {
+    "id": "bls_ppi_deep_sea_freight",
+    "title": "PPI by Industry: Deep Sea Freight Transportation (PCU483111483111)",
+    "publisher": "US Bureau of Labor Statistics",
+    "year": 2026,
+    "url": "https://fred.stlouisfed.org/series/PCU483111483111",
+    "accessed": "2026-12-21",
+    "kind": "price series",
+    "notes": "Tare's freight input on the Red Sea page. A US producer price index for ocean freight on all routes, not an Asia to Europe container rate."
+  }
+]
