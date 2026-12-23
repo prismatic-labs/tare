@@ -2,362 +2,142 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How it's calculated — Tare</title>
-  <meta name="description" content="The full methodology behind Tare's crisis exposure scores: data sources, formulas, uncertainty, and limitations.">
-  <meta name="theme-color" content="#2C3E2D">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tare: how it's calculated</title>
+  <meta name="description" content="What Tare measures, where each number comes from, what the evidence says, and what it leaves out.">
+  <meta name="theme-color" content="#2c3e2d">
+  <link rel="canonical" href="https://prismatic-labs.github.io/tare/methodology.html">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
-  <meta property="og:title" content="How Tare calculates crisis exposure">
-  <meta property="og:description" content="Open methodology: data sources, formulas, country multipliers, and known limitations.">
+  <meta property="og:title" content="How Tare is calculated">
+  <meta property="og:description" content="What Tare measures, where each number comes from, and what the evidence says.">
   <meta property="og:url" content="https://prismatic-labs.github.io/tare/methodology.html">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://prismatic-labs.github.io/tare/og-image-hormuz.png">
-  <meta name="twitter:image" content="https://prismatic-labs.github.io/tare/og-image-hormuz.png">
-
+  <meta property="og:image" content="https://prismatic-labs.github.io/tare/og-image-hormuz-v2.png">
+  <link rel="stylesheet" href="tare.css">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --dark-green: #2C3E2D;
-      --cream:      #F5F0E8;
-      --white:      #ffffff;
-      --text:       #1a1a1a;
-      --muted:      #555;
-      --border:     #ddd6c8;
-      --serif:      Georgia, 'Times New Roman', serif;
-      --sans:       -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      --code:       'Courier New', Courier, monospace;
-    }
-    html { font-size: 16px; }
-    body { font-family: var(--sans); background: var(--cream); color: var(--text); line-height: 1.6; }
-
-    nav {
-      background: var(--dark-green);
-      padding: 0.85rem 1.5rem;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .nav-wordmark { font-family: var(--serif); font-size: 0.9rem; color: rgba(245,240,232,0.7); text-decoration: none; letter-spacing: 0.04em; }
-    .nav-wordmark span { color: #F5F0E8; font-style: italic; }
-    .nav-back { font-size: 0.78rem; color: rgba(245,240,232,0.6); text-decoration: none; }
-    .nav-back:hover { color: #F5F0E8; }
-    .nav-crisis-links { display: flex; gap: 0.75rem; }
-    .nav-crisis-link { font-size: 0.78rem; color: rgba(245,240,232,0.6); text-decoration: none; }
-    .nav-crisis-link:hover { color: #F5F0E8; }
-
-    .page-hero {
-      background: var(--dark-green);
-      color: #F5F0E8;
-      padding: 2.5rem 1.5rem 2rem;
-    }
-    .page-hero h1 { font-family: var(--serif); font-size: clamp(1.4rem, 3.5vw, 2rem); font-weight: 400; margin-bottom: 0.5rem; }
-    .page-hero p { color: rgba(245,240,232,0.65); font-size: 0.88rem; max-width: 560px; }
-
-    .content { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-
-    h2 {
-      font-family: var(--serif);
-      font-size: 1.25rem;
-      font-weight: 400;
-      color: var(--dark-green);
-      margin: 2.5rem 0 0.75rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid var(--border);
-    }
-    h3 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin: 1.5rem 0 0.5rem; }
-    p { margin-bottom: 0.9rem; font-size: 0.9rem; color: #333; }
-    p:last-child { margin-bottom: 0; }
-    ul, ol { margin: 0.5rem 0 0.9rem 1.4rem; font-size: 0.9rem; color: #333; }
-    li { margin-bottom: 0.35rem; }
-    a { color: var(--dark-green); }
-
-    /* Formula box */
-    .formula-block {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--dark-green);
-      border-radius: 0 8px 8px 0;
-      padding: 1rem 1.25rem;
-      margin: 1rem 0;
-      font-family: var(--code);
-      font-size: 0.82rem;
-      line-height: 1.9;
-      color: #222;
-      white-space: pre;
-      overflow-x: auto;
-    }
-    .formula-block .comment { color: #888; }
-    .formula-block .result { font-weight: 700; color: var(--dark-green); }
-
-    /* Data table */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.83rem;
-      margin: 0.75rem 0 1.25rem;
-    }
-    th {
-      text-align: left;
-      padding: 0.45rem 0.75rem;
-      background: var(--dark-green);
-      color: #F5F0E8;
-      font-weight: 600;
-      font-size: 0.75rem;
-    }
-    td { padding: 0.45rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
-    tr:nth-child(even) td { background: rgba(255,255,255,0.5); }
-    td a { color: var(--dark-green); }
-
-    /* Country table */
-    .country-table th { background: #3d5c3f; }
-    .conf-high   { color: #2A7A3A; font-weight: 600; }
-    .conf-medium { color: #B08800; font-weight: 600; }
-    .conf-low    { color: #C0392B; font-weight: 600; }
-
-    /* Callout */
-    .callout {
-      background: #fff8e6;
-      border: 1px solid #f0d080;
-      border-left: 4px solid #B08800;
-      border-radius: 0 8px 8px 0;
-      padding: 0.85rem 1.1rem;
-      margin: 1rem 0;
-      font-size: 0.85rem;
-      color: #5a4000;
-    }
-
-    /* Step list */
-    .steps { counter-reset: step; list-style: none; margin: 0.5rem 0 1rem 0; padding: 0; }
-    .steps li {
-      counter-increment: step;
-      position: relative;
-      padding: 0.6rem 0 0.6rem 2.5rem;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
-    }
-    .steps li:last-child { border-bottom: none; }
-    .steps li::before {
-      content: counter(step);
-      position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-      width: 1.6rem; height: 1.6rem;
-      background: var(--dark-green);
-      color: #F5F0E8;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.72rem; font-weight: 700;
-    }
-
-    /* Trace example */
-    .trace-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.1rem 1.25rem;
-      margin: 1rem 0;
-    }
-    .trace-box h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 0.8rem; }
-    .trace-row {
-      display: flex;
-      gap: 0.5rem;
-      align-items: baseline;
-      font-size: 0.83rem;
-      margin-bottom: 0.4rem;
-    }
-    .trace-arrow { color: #aaa; }
-    .trace-label { color: var(--muted); min-width: 9rem; }
-    .trace-value { font-weight: 600; font-family: var(--code); }
-    .trace-note  { color: #888; font-size: 0.75rem; margin-left: 0.3rem; }
-    .trace-result { color: var(--dark-green); font-weight: 800; font-size: 0.95rem; }
-
-    footer {
-      background: var(--dark-green);
-      color: rgba(245,240,232,0.5);
-      padding: 1.25rem 1.5rem;
-      font-size: 0.75rem;
-      text-align: center;
-    }
-    footer a { color: rgba(245,240,232,0.6); }
+    .intro { padding-top: 20px; padding-bottom: 28px; }
+    .intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3.2vw, 2.7rem); line-height: 1.15; }
+    .prose { max-width: 72ch; }
+    .prose h2 { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+    .prose p + p, .prose p + ul, .prose ul + p, .prose .formula + p, .prose .table-scroll + p { margin-top: 12px; }
+    .prose ul { padding-left: 20px; }
+    .prose li + li { margin-top: 8px; }
+    .formula { margin-top: 12px; padding: 14px 16px; background: var(--cream-dark); overflow-x: auto; }
+    .formula code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9rem; white-space: pre-wrap; }
+    .plain { width: 100%; border-collapse: collapse; margin-top: 14px; font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+    .plain th { text-align: left; font-weight: 400; color: var(--muted); font-size: 0.85rem; border-bottom: 1px solid var(--ink); padding: 0 12px 6px 0; vertical-align: bottom; }
+    .plain td { border-bottom: 1px solid var(--rule); padding: 8px 12px 8px 0; vertical-align: top; }
+    .plain .num { text-align: right; }
+    @media (max-width: 640px) { .plain { font-size: 0.86rem; } .plain th { font-size: 0.75rem; } .plain th, .plain td { padding-right: 7px; } .plain th:last-child, .plain td:last-child { padding-right: 0; } }
   </style>
 </head>
 <body>
 
-<nav>
-  <a href="hormuz.html" class="nav-wordmark">Prismatic Labs / <span>tare</span></a>
-  <div class="nav-crisis-links">
-    <a href="hormuz.html" class="nav-crisis-link">🛢️ Hormuz</a>
-    <a href="red-sea.html" class="nav-crisis-link">🚢 Red Sea</a>
+<header class="site-header">
+  <div class="wrap topbar">
+    <a class="wordmark" href="https://prismaticlabs.ai">Prismatic Labs / <em>tare</em></a>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="hormuz.html">Hormuz</a>
+      <a href="red-sea.html">Red Sea</a>
+      <a href="quiz.html">Your basket</a>
+      <a href="data.html">Data</a>
+      <a href="methodology.html" aria-current="page">Method</a>
+    </nav>
   </div>
-</nav>
+  <div class="wrap intro"><h1>How it's calculated</h1></div>
+</header>
 
-<div class="page-hero">
-  <h1>How it's calculated</h1>
-  <p>Full methodology: data sources, exposure formula, country multipliers, update cadence, and known limitations.</p>
-</div>
+<main class="wrap"><div class="prose">
 
-<div class="content">
+  <p>Tare reports two figures for each food. The <strong>cost share</strong> is the part of what it costs to produce the food that is spent on a set of inputs whose prices a crisis can move. The <strong>input price change</strong> is how far the prices of those inputs have moved since the month the crisis began. Neither is a food price, and together they do not forecast one.</p>
+  <p>On the Hormuz page the cost shares are measured from official statistics. They count these inputs wherever they come from, not only the part that passed through the strait. On the Red Sea page the shares are still assumptions, because no published source measures how much of a food's cost depends on one shipping route.</p>
 
-  <h2>What we measure</h2>
+  <h2 id="estimates">Where the cost shares come from</h2>
+  <p><strong>Hormuz page: measured.</strong> The US Bureau of Economic Analysis publishes input-output tables that record what every industry buys from every other. From the 2017 detailed tables, Tare calculates how much of each food industry's producer price is spent on five inputs: oil products (refined petroleum, and crude oil and natural gas bought directly), gas from distribution networks, electricity, fertilizer and plastics resin. It counts every stage of the supply chain, for example the diesel on the farm, the fertilizer it spreads, the power in the dairy and the resin in the film around the finished product. The five inputs are treated as bought from outside the chain, so the gas burnt to make the fertilizer is not counted again: the fertilizer price stands for it. This is the standard total-requirements calculation:</p>
+  <div class="formula"><code>total cost share = A_XN × (I − A_NN)⁻¹</code></div>
+  <p>Here A is BEA's table of direct requirements, X the five inputs and N every other product. With nothing held outside the chain, Tare's matrix reproduces BEA's own published total requirements to within 0.0001 in the columns of the food industries. Each food is matched to one of 24 industries. The match is <em>good</em> for 10 foods, <em>partial</em> for 39 (the industry is broader than the food) and <em>poor</em> for 10 (for example lentils, which sit with grain farming, and tomatoes, which sit with field vegetables). The method, the grading rules, the sources and the checks are in <a href="https://github.com/prismatic-labs/tare/blob/main/CALIBRATION.md">CALIBRATION.md</a>.</p>
+  <p>The measured shares run from 4.7% to 16.9%, with a median of 6.9%. They describe US industries in 2017. Cost structures differ between countries, the shares grow when these inputs become dearer relative to everything else, and foods made by the same industry share one figure. Heated greenhouses are not represented: tomatoes, peppers and cucumbers are measured with field vegetables, so their gas share is likely too low for crops grown under glass in northern Europe. Pesticides, which are largely made from oil and gas, are not counted.</p>
+  <p><strong>Why the version 1 shares were replaced.</strong> Version 1 set the shares by hand, from 12% to 65%. For the 49 foods with a good or partial match they were between 1.1 and 13.9 times the measured figures, and 5.8 times as high in the middle of that range. They are consistent with counting the whole cost of feed or crops as exposed, where the measured share counts only the oil products, gas, electricity, fertilizer and plastics resin used to produce that feed. The hand-set values stay in the <a href="data.html">downloads</a> for comparison. No figure on the site uses them.</p>
+  <p><strong>Red Sea page: assumed.</strong> The shares on this page, the country multipliers and the Suez dependence behind them were set by hand, and Tare has found no source that measures them. Treat them as illustrations of how such an exposure would work.</p>
 
-  <p>Each food's <strong>crisis exposure score</strong> is the percentage of its retail price attributable to supply chain inputs that pass through — or are priced with reference to — the Strait of Hormuz. It is not an absolute price prediction. It measures the fraction of a food's cost structure that is sensitive to the current disruption.</p>
+  <h2 id="prices">Where the prices come from</h2>
+  <div class="table-scroll"><table class="plain">
+    <thead><tr><th>Input</th><th>Price used</th><th>Source</th><th>Published</th></tr></thead>
+    <tbody>
+      <tr><td>Oil products</td><td>Brent crude oil, monthly average of daily prices</td><td><a href="https://fred.stlouisfed.org/series/DCOILBRENTEU">US Energy Information Administration, via FRED</a></td><td>Daily, about a week late</td></tr>
+      <tr><td>Gas</td><td>Natural gas, Europe (TTF)</td><td><a href="https://www.worldbank.org/en/research/commodity-markets">World Bank commodity prices</a></td><td>Monthly, early the next month</td></tr>
+      <tr><td>Electricity</td><td>EU producer prices for electricity, gas and steam supply, domestic market</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/sts_inppd_m/default/table">Eurostat</a> (sts_inppd_m, D35, EU27)</td><td>Monthly, about six weeks late</td></tr>
+      <tr><td>Fertilizer</td><td>Urea, Middle East</td><td><a href="https://www.worldbank.org/en/research/commodity-markets">World Bank commodity prices</a></td><td>Monthly, early the next month</td></tr>
+      <tr><td>Plastics resin</td><td>US producer price index for plastics resins</td><td><a href="https://www.bls.gov/ppi/">US Bureau of Labor Statistics</a> (<a href="https://fred.stlouisfed.org/series/PCU325211325211">FRED copy</a>)</td><td>Monthly, mid next month, provisional for four months</td></tr>
+      <tr><td>Ocean freight</td><td>US producer price index for deep sea freight</td><td><a href="https://www.bls.gov/ppi/">US Bureau of Labor Statistics</a> (<a href="https://fred.stlouisfed.org/series/PCU483111483111">FRED copy</a>)</td><td>Monthly, mid next month, provisional for four months</td></tr>
+    </tbody>
+  </table></div>
+  <p>Each price stands for something broader. Crude oil stands for diesel and the other refined products, which rose further than crude in 2026. European gas stands for gas bought through networks everywhere, although US gas prices fell in 2026. The EU electricity index stands for electricity in the US cost structure too; US industrial power prices rose much less, about 2% from February to November 2026 (BLS index WPU0543). One urea price stands for all fertilizer. The freight index is what US carriers are paid on many routes, not an Asia to Europe container rate. Exchange rates are not applied. How much each choice matters is set out in the <a href="https://github.com/prismatic-labs/tare/blob/main/MODEL_EVALUATION.md">model evaluation</a>.</p>
 
-  <div class="callout">
-    <strong>Important:</strong> These are cost-of-production exposure estimates, not shelf-price forecasts. Retail prices are shaped by many factors beyond supply chain inputs — local taxes, retailer margins, inventory buffers, subsidy programmes. Actual observed price changes will differ.
-  </div>
+  <h2 id="updates">How the data is kept up to date</h2>
+  <p>A check runs every day at 06:00 UTC. It retrieves each series from its publisher, tries another route if the first fails, and validates every response: well-formed dates, none in the future, no month that has not ended, values in a plausible range, no previously stored observation missing, and no stored value revised by more than 15%. A response that fails is rejected and the stored values are kept. Unusually large jumps between months are published but flagged in the run's warnings. After the first load, every change to a stored value is logged as a revision with the date Tare detected it. Changes to a publisher's provisional flags are not logged.</p>
+  <p>If one source fails or is late, the pages are rebuilt with its stored values and say so. If the daily check cannot retrieve anything at all, it publishes nothing and the pages keep their last version. Each publisher has an expected delay, so a monthly figure is only called late once that delay has passed. <a href="data.html">The data page</a> shows the latest observation, the last retrieval and the status of every source.</p>
+  <p>The figures use the <strong>reference month</strong>: the latest month in which every input is complete. Electricity is published last, so the reference month is usually two months back. Oil prices are averaged over each month's trading days. A month counts as complete once a later day has been published or the publisher's usual delay has passed, and until then it is shown separately. Changes on the Hormuz page are measured against February 2026, the month the disruption began (on 28 February), and on the Red Sea page against November 2023, the month of the first attack on shipping (on 19 November). A month with no published price is left empty. Nothing is carried forward or filled in.</p>
 
-  <h2>Step-by-step calculation</h2>
+  <h2 id="formulas">The formulas</h2>
+  <p>The input price change for a food weights each input's price change by its cost share:</p>
+  <div class="formula"><code>input price change = sum(cost share × price change) ÷ sum(cost share)</code></div>
+  <p>Each input's contribution is its term in that sum, so the contributions add up to the total. They describe input prices, not how much of a food's price change each input caused.</p>
+  <p>Multiplying the cost share by the input price change gives what the inputs alone would add to the producer price if every cost were passed on in full and nothing else changed:</p>
+  <div class="formula"><code>full pass-through = total cost share × input price change</code></div>
+  <p id="worked">Chicken's measured share is 6.0% of its producer price, with the 2017 US cost structure: oil products 2.37, gas 0.45, electricity 2.07, fertilizer 0.59 and plastics resin 0.51 points. In October 2026 the prices of those inputs were 74.8%, 153.6%, 26.4%, −11.0% and 8.5% away from February, so the weighted change is +49.9% and full pass-through would add 6.0% × 49.9% ≈ 3.0% to the producer price. Tare shows this number only in the food details and the monthly report, labelled as arithmetic. It ignores contracts, stocks, margins and every other cost, and food producer prices have not followed it.</p>
 
-  <ol class="steps">
-    <li><strong>Identify cost drivers per food.</strong> Each food has 2–5 supply chain drivers (e.g. diesel for transport, urea for fertilizer, natural gas for processing) sourced from USDA and FAO cost-of-production breakdowns.</li>
-    <li><strong>Assign each driver a commodity category</strong> — one of: <em>fuel, gas, fertilizer, petrochemical, shipping</em> — and look up its current price change vs the pre-crisis baseline (28 Feb 2026).</li>
-    <li><strong>Compute the weighted input change.</strong> Unlike a simple average, we apply specific cost weights (e.g., 40% for fertilizer in grain) to each driver based on its intensity in that food's production cycle.</li>
-    <li><strong>Apply a sensitivity factor</strong> (calibrated per food) to convert the weighted commodity input change into a retail price exposure percentage.</li>
-    <li><strong>Run Monte Carlo simulations.</strong> We run 500 iterations with ±15% noise on driver weights to generate an 80% confidence interval (the uncertainty band shown in the UI).</li>
-    <li><strong>Multiply by the country's impact coefficient</strong> to reflect how dependent that country is on Hormuz-linked commodity flows.</li>
-  </ol>
-
-  <h2>The formula</h2>
-
-  <div class="formula-block"><span class="comment">── 1. Weighted Input Calculation ────────────────────────────────────────────────────</span>
-weighted_input_chg  = Σ (driver.weight × driver.price_change_pct) / Σ driver.weight
-
-<span class="comment">── 2. EU Baseline Exposure ─────────────────────────────────────────────────────────</span>
-eu_max_exposure     = 100 − local_cost_floor_pct     <span class="comment"># floor = local labour + land + margin</span>
-sensitivity         = baseline_exposure / baseline_weighted_input_chg
-eu_exposure_pct     = clamp(weighted_input_chg × sensitivity, 1, eu_max_exposure)
-
-<span class="comment">── 3. Uncertainty (Monte Carlo) ────────────────────────────────────────────────────</span>
-for i in 1..500:
-    w_noisy = driver.weight * (1 ± 0.15)
-    results.push(calc_exposure(w_noisy))
-<span class="result">exposure_band       = [10th_percentile, 90th_percentile]</span>
-
-<span class="comment">── 4. Country & Precision Adjustment ───────────────────────────────────────────────</span>
-adjusted_cap        = min(95, round(100 − local_cost_floor_pct / impact_multiplier))
-country_exposure    = clamp(round(eu_exposure_pct × impact_multiplier), 1, adjusted_cap)
-<span class="comment">if confidence == 'low': round to nearest 10% to avoid false precision</span></div>
-
-  <h3>The Local Cost Floor</h3>
-  <p>Every food has a <code>local_cost_floor_pct</code> — the share of its retail price made up of costs that are <strong>immune to the crisis</strong>: local labour, land rent, retail margin, packaging overheads, and domestic distribution. These do not change because of a distant chokepoint.</p>
-  <p>For the EU baseline, the floor defines the maximum possible exposure:</p>
-  <div class="formula-block">eu_max_exposure = 100 − local_cost_floor_pct</div>
-  <p>For countries with higher Hormuz dependency, the commodity-linked portion of the retail price is larger (they pay more for imports), so the local cost share shrinks proportionally. The effective cap scales with the country's impact multiplier:</p>
-  <div class="formula-block">adjusted_cap = min(95, round(100 − local_cost_floor_pct / impact_multiplier))</div>
-  <p>This ensures that high-dependency countries like Japan (2.3×) show meaningfully higher exposure than moderate-dependency countries like the Philippines (1.9×), rather than both hitting the same ceiling.</p>
-  <p>This is the most important guard in the model. Without it, a £1 loaf of bread with 10p of imported wheat could naively be shown at 90%+ exposure — which is absurd. In practice, EU floors range from <strong>40% (bulk commodities like cooking oil)</strong> to <strong>85%+ (processed staples like milk, eggs, and bread)</strong> for the Hormuz crisis, where input costs are the transmission mechanism. For the Red Sea crisis, floors are even higher (82–99%) because only the distribution cost fraction is affected.</p>
-  <p>The floor is set per-food based on FAO agri-food cost-of-production data and Eurostat retail price decomposition studies.</p>
-
-  <h3 id="tipping-points">Tipping Points (Non-Linearity)</h3>
-  <p>The model includes two <strong>non-linear risk triggers</strong> that are not captured by the smooth cost-pass-through formula above:</p>
+  <h2 id="validation">What the evidence says</h2>
+  <p>Tare's figures were compared with food producer prices in the EU (22 Eurostat series) and the US (29 BLS series) during the 2021 to 2023 energy shock and since February 2026, counting each price series once.</p>
   <ul>
-    <li><strong>Urea scarcity (&gt;$600/ton):</strong> Above this threshold, farmers in price-sensitive markets stop applying inputs entirely, risking a "yield cliff" in the next harvest cycle. Flagged for fertilizer-intensive categories (grains, meat, dairy).</li>
-    <li><strong>Brent bunker surcharge (&gt;$110/bbl):</strong> Above this level, shipping carriers historically activate non-linear bunker adjustment factor (BAF) surcharges — roughly $200 per container per additional $10/bbl — compounding the underlying fuel cost increase. Flagged for foods with oil or fuel drivers.</li>
+    <li>From February to October 2026, EU food producer prices rose by 0.2% on average and US prices fell by 0.1%. Full pass-through with the measured shares would have added 2.8 and 3.0 points. With the version 1 shares it would have added 27 and 26 points.</li>
+    <li>From 2021 to mid-2023, food producer prices rose by 34% in the EU and 26% in the US, far more than full pass-through of these inputs implies (about 3 points). Other costs, exchange rates, contracts and margins may help explain the difference. Tare does not estimate their individual contributions.</li>
+    <li>Neither episode provides convincing evidence that the shares reliably rank later food producer price changes. Counting each price series once, and leaving out lags whose input window lies mostly before the episode, none of 204 rank comparisons reached conventional significance. The tests have limited power, and the results depend on the specification.</li>
+    <li>In the EU and US producer price series, a forecast of no change at all was closer than full pass-through with either set of shares over the same months of 2026. For EU farm-gate prices, the measured shares came slightly closer than no change.</li>
+  </ul>
+  <p>So the cost shares describe how production costs are made up. The evidence does not show that they predict which foods will rise most, or by how much. The full analysis is in the <a href="https://github.com/prismatic-labs/tare/blob/main/MODEL_EVALUATION.md">model evaluation</a>.</p>
+
+  <h2 id="scenarios">The scenarios</h2>
+  <p>The two Hormuz scenarios replace the reference month's prices for oil, gas and urea with assumed ones. Electricity and plastics resin stay at their reference-month prices, so the scenarios understate how far electricity would move if gas rose that far. The cost shares do not change. If a real price is already higher than a scenario assumes, the real one is used. The assumed prices are judgements, not forecasts.</p>
+  <div id="scenario-table"></div>
+
+  <h2 id="countries">The countries</h2>
+  <p>On the Hormuz page every country sees the same figures: the shares are measured for the US, and oil, gas and fertilizer are priced on world markets, so how much of a country's supply passes through the strait says more about the risk of shortages than about the price paid. On the Red Sea page the assumed share is scaled by an assumed multiplier for each country.</p>
+  <div class="formula"><code>country share (%) = 100 × share × multiplier ÷ (share × multiplier + 100 − share)</code></div>
+  <p>The range there shows the result if the assumed share is 15% higher or lower. It is a sensitivity check, not a confidence interval. For countries with limited or rough local data the range is rounded outwards to 5 or 10 points, which can make it much wider than the 15% change itself: an assumed share of 1% becomes a range of 0 to 10%.</p>
+  <div class="table-scroll" id="country-table"></div>
+
+  <h2 id="swaps">Swaps and the basket</h2>
+  <p>A food's details list alternatives only from foods that do the same job in a meal, keep the same diet labels, have a share at least a fifth lower and at least two points lower, and are measured with a different industry at the same stage of production (a farm or a food manufacturer), with no poor match. Foods with the same share are listed by the better match first. A lower share is not a cheaper or healthier choice. Baby formula gets no suggestion.</p>
+  <p>The basket is the average of the US producer cost shares of the foods you pick, weighted by what you spend on each. Shop prices include transport and retail margins, which differ between foods, so it is not the share of your bill spent on these inputs.</p>
+
+  <h2 id="limits">What it leaves out</h2>
+  <ul>
+    <li>Contracts and stocks. Many producers buy energy and fertilizer months ahead.</li>
+    <li>Wages, rents, taxes, subsidies, price controls and margins.</li>
+    <li>Exchange rates. Commodity prices are in US dollars.</li>
+    <li>Cost structures outside the US, and farming systems unlike US industry averages.</li>
+    <li>Pesticides and other farm chemicals, and heated greenhouses.</li>
+    <li>Shortages. The model describes prices, not whether food is available.</li>
   </ul>
 
-  <h3>Worked example — Chicken in Japan</h3>
-  <div class="trace-box">
-    <h4>Tracing the calculation</h4>
-    <div class="trace-row"><span class="trace-label">Drivers (4):</span><span class="trace-value">Diesel +32%,  Urea +25%,  Gas +38%,  Plastics +20%</span></div>
-    <div class="trace-row"><span class="trace-arrow">→</span><span class="trace-label">Mean input change:</span><span class="trace-value">(32+25+38+20)/4 = 28.75%</span></div>
-    <div class="trace-row"><span class="trace-arrow">→</span><span class="trace-label">Sensitivity factor:</span><span class="trace-value">73 / 28.75 ≈ 2.54</span><span class="trace-note">(EU calibration: 73% exposure at 28.75% avg input change)</span></div>
-    <div class="trace-row"><span class="trace-arrow">→</span><span class="trace-label">EU exposure:</span><span class="trace-value">28.75 × 2.54 ≈ 73%</span></div>
-    <div class="trace-row"><span class="trace-arrow">→</span><span class="trace-label">Japan multiplier:</span><span class="trace-value">2.3×</span><span class="trace-note">(87% oil, 20% LNG, 28% fertilizer via Hormuz)</span></div>
-    <div class="trace-row"><span class="trace-arrow">→</span><span class="trace-label">Adjusted cap:</span><span class="trace-value">min(95, round(100 − 40/2.3)) = 83%</span><span class="trace-note">(local floor shrinks for high-dependency importers)</span></div>
-    <div class="trace-row"><span class="trace-arrow">→</span><span class="trace-result">Japan exposure: clamp(round(73 × 2.3), 1, 83) = 83%</span></div>
-  </div>
+  <h2 id="version">Version 2</h2>
+  <p>Version 2 measures the Hormuz cost shares, weights input prices by them, uses monthly averages instead of carrying daily prices forward, publishes monthly reports, and stores each observation with its retrieval dates and a log of later revisions. Figures from version 1 are not comparable. They remain available, unchanged, in the <a href="data.html#archive">version 1 archive</a>.</p>
+</div></main>
 
-  <h2>Commodity baselines</h2>
-  <p>All percentage changes are calculated against prices recorded on <strong>28 February 2026</strong> — the day the crisis began.</p>
-
-  <table>
-    <thead><tr><th>Commodity</th><th>Category</th><th>Pre-crisis baseline</th><th>Source</th></tr></thead>
-    <tbody>
-      <tr><td>Brent crude oil</td><td>oil / fuel / shipping</td><td>$72/bbl</td><td><a href="https://www.worldbank.org/en/research/commodity-markets" target="_blank" rel="noopener">World Bank</a></td></tr>
-      <tr><td>European natural gas</td><td>gas</td><td>€34/MWh</td><td><a href="https://www.iea.org/data-and-statistics/data-product/monthly-natural-gas-data" target="_blank" rel="noopener">IEA</a></td></tr>
-      <tr><td>Urea (E. Europe)</td><td>fertilizer</td><td>$320/t</td><td><a href="https://www.worldbank.org/en/research/commodity-markets" target="_blank" rel="noopener">World Bank</a></td></tr>
-      <tr><td>Methanol (US Gulf)</td><td>petrochemical</td><td>$400/t</td><td><a href="https://www.worldbank.org/en/research/commodity-markets" target="_blank" rel="noopener">World Bank</a></td></tr>
-      <tr><td>Retail diesel (EU)</td><td>fuel</td><td>€1.42/litre</td><td><a href="https://ec.europa.eu/eurostat" target="_blank" rel="noopener">Eurostat</a></td></tr>
-    </tbody>
-  </table>
-
-  <p>Commodity prices are updated weekly from the <a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/889392" target="_blank" rel="noopener">World Bank Indicators REST API</a>, with the Pink Sheet Excel as fallback. Exchange rates are updated weekly from <a href="https://www.frankfurter.app/" target="_blank" rel="noopener">Frankfurter (ECB)</a>.</p>
-
-  <h2>Country impact multipliers</h2>
-  <p>The EU (Italy) is used as the baseline reference (multiplier = 1.0). Each other country's multiplier is derived from three dependency dimensions weighted by their contribution to food supply chain costs: oil (highest weight, affects transport + heating + packaging), natural gas (processing + fertilizer feedstock), and fertilizer (direct crop input). Source: <a href="https://comtradeplus.un.org/" target="_blank" rel="noopener">UN Comtrade</a>, <a href="https://www.eia.gov/opendata/" target="_blank" rel="noopener">EIA</a>, <a href="https://www.ifastat.org/" target="_blank" rel="noopener">IFA</a>.</p>
-
-  <table class="country-table">
-    <thead><tr><th>Country</th><th>Oil via Hormuz</th><th>LNG via Hormuz</th><th>Fertilizer via Hormuz</th><th>Multiplier</th><th>Confidence</th></tr></thead>
-    <tbody>
-      <tr><td>Italy (EU ref)</td><td>14%</td><td>12%</td><td>30%</td><td>1.0×</td><td class="conf-high">High</td></tr>
-      <tr><td>Germany</td><td>10%</td><td>15%</td><td>28%</td><td>1.0×</td><td class="conf-high">High</td></tr>
-      <tr><td>United Kingdom</td><td>12%</td><td>14%</td><td>28%</td><td>0.90×</td><td class="conf-high">High</td></tr>
-      <tr><td>United States</td><td>5%</td><td>2%</td><td>15%</td><td>0.65×</td><td class="conf-high">High</td></tr>
-      <tr><td>Japan</td><td>87%</td><td>20%</td><td>28%</td><td>2.3×</td><td class="conf-high">High</td></tr>
-      <tr><td>India</td><td>52%</td><td>22%</td><td>40%</td><td>1.9×</td><td class="conf-medium">Medium</td></tr>
-      <tr><td>Australia</td><td>15%</td><td>5%</td><td>20%</td><td>0.7×</td><td class="conf-medium">Medium</td></tr>
-      <tr><td>Brazil</td><td>5%</td><td>3%</td><td>22%</td><td>0.85×</td><td class="conf-medium">Medium</td></tr>
-      <tr><td>Philippines</td><td>52%</td><td>8%</td><td>38%</td><td>1.9×</td><td class="conf-medium">Medium</td></tr>
-      <tr><td>Sri Lanka</td><td>25%</td><td>12%</td><td>38%</td><td>1.8×</td><td class="conf-low">Low</td></tr>
-      <tr><td>China</td><td>38%</td><td>16%</td><td>8%</td><td>1.5×</td><td class="conf-high">High</td></tr>
-      <tr><td>South Korea</td><td>72%</td><td>32%</td><td>28%</td><td>2.2×</td><td class="conf-high">High</td></tr>
-      <tr><td>France</td><td>9%</td><td>6%</td><td>18%</td><td>0.75×</td><td class="conf-high">High</td></tr>
-      <tr><td>Singapore</td><td>88%</td><td>38%</td><td>15%</td><td>2.3×</td><td class="conf-high">High</td></tr>
-      <tr><td>Taiwan</td><td>82%</td><td>22%</td><td>22%</td><td>2.2×</td><td class="conf-medium">Medium</td></tr>
-      <tr><td>Thailand</td><td>45%</td><td>15%</td><td>35%</td><td>1.8×</td><td class="conf-medium">Medium</td></tr>
-      <tr><td>Lebanon</td><td>55%</td><td>5%</td><td>40%</td><td>1.5×</td><td class="conf-low">Low</td></tr>
-    </tbody>
-  </table>
-
-  <p><strong>Data confidence</strong> reflects how well local market conditions are captured by the EU-derived cost-of-production model. High = calibrated from local sources; Medium = EU model with import-dependency adjustment; Low = extrapolated, treat as indicative only. Low-confidence countries are rounded to the nearest 10% to avoid false precision.</p>
-
-  <h2>What the model doesn't capture</h2>
-  <ul>
-    <li><strong>Inventory buffers.</strong> Many commodities are bought 3–9 months in advance. Spot price changes take time to flow through to retail. The model reflects current spot exposure, not current shelf prices.</li>
-    <li><strong>Labor costs.</strong> Wage inflation and transport strikes driven by the cost-of-living crisis are not included.</li>
-    <li><strong>Subsidies and price controls.</strong> Several countries have active food price interventions that suppress the retail transmission of commodity shocks.</li>
-    <li><strong>Local substitution.</strong> Farmers and processors adapt. If urea prices spike, some switch to alternative fertilizers; if diesel costs rise, some supply chains shorten. The model treats supply chains as static.</li>
-    <li><strong>Western-centric cost structure.</strong> USDA and FAO cost-of-production data skews toward mechanised, energy-intensive agriculture. Labor-intensive smallholder farming (dominant in South and Southeast Asia) has a different input structure. The country multiplier partially corrects for this but does not fully replace local data.</li>
-    <li><strong>Exchange rate risk.</strong> Commodity prices are tracked in USD and EUR. Countries whose currencies weaken during a crisis (e.g. LKR, PHP) face amplified import costs that are not reflected in the exposure score. Conversely, USD-denominated economies may see a partial buffer from petrodollar effects. Exchange rates are fetched for display purposes (converting shelf prices) but do not currently feed into the exposure calculation.</li>
-  </ul>
-
-  <h2>Update cadence</h2>
-  <p>Data refreshes <strong>daily at 06:00 UTC</strong> via a <a href="https://github.com/prismatic-labs/tare/blob/main/.github/workflows/update-data.yml" target="_blank" rel="noopener">GitHub Actions workflow</a>. If any data source is unavailable, the previous value is retained and the <code>stale_sources</code> field in <code>data/foods.json</code> is populated. The live badge on the main dashboard turns amber if data has not been refreshed in more than 10 days.</p>
-
-  <h2>Frequently asked questions</h2>
-
-  <h3>Why don't you use retail prices directly?</h3>
-  <p>Retail prices are "noisy." They include local taxes, temporary store promotions, and branding premiums. By modeling "Exposure" via supply chain inputs, we isolate the specific impact of the Hormuz crisis from general inflation or local market quirks. We show the <em>pressure</em> on the price, not just the sticker on the shelf.</p>
-
-  <h3>Why not use custom/import data for real-time tracking?</h3>
-  <p>While customs data (like UN Comtrade) is extremely accurate, it typically suffers from a 2–4 month reporting lag. During a fast-moving crisis, we need high-velocity data. We use commodity benchmarks (World Bank API) as "leading indicators" to estimate today’s impact, using customs data primarily for back-testing and calibrating our country-level dependency scores.</p>
-
-  <h3>Does 40% exposure mean the price has risen by 40%?</h3>
-  <p>No. It means 40% of that food’s cost structure is tied to inputs (like fuel and fertilizer) currently disrupted by the crisis. The actual price increase depends on the <strong>Pass-Through Rate</strong>—how much of that cost increase the retailer decides to pass on to you versus absorbing it into their own profit margins.</p>
-
-  <h3>What are "cost weights" and how are they determined?</h3>
-  <p>Each food reacts differently to commodity shocks. For bread, fertilizer is a massive indirect cost (growing the wheat), while for fresh produce, shipping and fuel are the primary drivers. We use <strong>USDA and FAO Cost of Production</strong> tables to determine these weights (e.g., assigning a 40% weight to fertilizer for grains). This ensures the model accurately reflects the "Economic DNA" of each food item.</p>
-
-  <h3>How do you account for countries that produce their own oil?</h3>
-  <p>Even energy-independent nations are affected. Oil is a global commodity; if the price spikes in London (Brent), it usually spikes everywhere. However, our <strong>Country Multiplier</strong> accounts for the <em>physical</em> risk of the Strait. A country that relies on physical tankers passing through Hormuz gets a higher risk score than a country that produces its own energy locally.</p>
-
-  <h3>Why is there a gap between a commodity spike and my grocery bill?</h3>
-  <p>This is the <strong>Inventory Lag.</strong> Most of the grain in your bread today was grown with fertilizer bought months ago. Our model tracks "Current Exposure," which reflects the pressure on the <em>next</em> harvest or the current processing cycle. We use a temporal decay function to estimate when these "upstream" shocks will actually hit the retail shelf.</p>
-
-  <h3>Can export bans or price controls affect your scores?</h3>
-  <p>Yes, and this is a known limitation. When governments impose export restrictions — as India did with rice and wheat in 2022–23, or Russia did with fertilizers — global supply tightens faster than commodity indices reflect. Our exposure scores do not adjust for active export bans in real time. Separately, domestic price controls (active in several Gulf, Southeast Asian, and South Asian countries) can suppress retail transmission even when wholesale costs are rising sharply. The scores should be read as <em>market-exposure estimates under free-trade conditions</em>, not post-intervention retail predictions. When known export restrictions are in place, actual consumer prices in importing countries may be higher than indicated.</p>
-
-  <h3>Do bilateral deals or alternate supply routes reduce exposure?</h3>
-  <p>Sometimes significantly. The UAE's Fujairah pipeline (capacity ~1.5 mb/d) allows Abu Dhabi crude to bypass the Strait of Hormuz entirely — one reason Gulf producers are partially insulated from their own chokepoint risk. India has sourced heavily discounted Russian crude since 2022, cutting its effective oil import cost well below Brent spot. Countries with long-term bilateral supply contracts, direct pipeline access to production regions, or active diversification programs face a lower real-world shock than our market-rate multipliers suggest. Our country impact multipliers reflect <em>physical Strait dependency at world-market prices</em>; they do not model bilateral discount arrangements or strategic pipeline bypass routes. These are material limitations specifically for India, China, Gulf states, and countries with active alternative sourcing strategies.</p>
-
-  <h2>Open source</h2>
-  <p>The full calculation pipeline — including all driver weights, baseline values, and country coefficients — is in the open-source repository at <a href="https://github.com/prismatic-labs/tare" target="_blank" rel="noopener">github.com/prismatic-labs/tare</a>. The data file at <a href="data/foods.json"><code>data/foods.json</code></a> is the single source of truth that drives the dashboard.</p>
-
-  <p>Corrections and data contributions welcome via GitHub Issues.</p>
-
-</div>
-
-<footer>
-  <a href="hormuz.html">← Full dashboard</a> · <a href="quiz.html">Score your basket →</a> · <a href="https://github.com/prismatic-labs/tare" target="_blank" rel="noopener">GitHub</a> · Built by <a href="https://prismaticlabs.ai" target="_blank" rel="noopener">Prismatic Labs</a>
+<footer class="site-footer">
+  <div class="wrap"><p>Built by <a href="https://prismaticlabs.ai">Prismatic Labs</a>. <a href="https://github.com/prismatic-labs/tare">Source code and data on GitHub</a>, Apache 2.0.</p></div>
 </footer>
 
-<!-- GoatCounter analytics — replace YOUR-SITE with your GoatCounter site code -->
-<script data-goatcounter="https://primarco.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+Promise.all([fetch('data/foods.json').then(r => r.json()), fetch('data/red-sea.json').then(r => r.json())]).then(([d, red]) => {
+  const unit = { brent: 'Oil, $ per barrel', gas: 'Gas, $ per million Btu', urea: 'Urea, $ per tonne', electricity: 'Electricity, index (2021 = 100)', plastics: 'Plastics resin, index' };
+  const now = Object.fromEntries(d.inputs.map(i => [i.key, i.latest]));
+  const sc = Object.values(d.scenarios);
+  document.getElementById('scenario-table').innerHTML = `<table class="plain"><thead><tr><th>Price</th><th class="num">Reference month</th>${sc.map(s => `<th class="num">${s.label}</th>`).join('')}</tr></thead><tbody>${Object.entries(unit).map(([k, label]) => `<tr><td>${label}</td><td class="num">${Math.round(now[k])}</td>${sc.map(s => `<td class="num">${Math.round(s.assumed[k])}</td>`).join('')}</tr>`).join('')}</tbody></table>${sc.map(s => `<p style="margin-top:12px">${s.label}: ${s.basis}</p>`).join('')}`;
+  const conf = { high: 'Better', medium: 'Limited', low: 'Rough' };
+  document.getElementById('country-table').innerHTML = `<table class="plain"><thead><tr><th>Country (Red Sea page)</th><th class="num">Assumed via Suez</th><th class="num">Assumed multiplier</th><th class="num">Local data</th></tr></thead><tbody>${[...red.countries].sort((a, b) => b.impact_multiplier - a.impact_multiplier).map(c => `<tr><td>${c.name}</td><td class="num">${c.suez_dependency_pct}%</td><td class="num">${c.impact_multiplier}</td><td class="num">${conf[c.data_confidence]}</td></tr>`).join('')}</tbody></table>`;
+}).catch(() => {});
+</script>
+<script data-goatcounter="https://primarco.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

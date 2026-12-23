@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tare: data, sources and downloads</title>
+  <meta name="description" content="Every price series Tare uses, when it was last published and retrieved, the datasets to download, and every revision Tare has recorded.">
+  <meta name="theme-color" content="#2c3e2d">
+  <link rel="canonical" href="https://prismatic-labs.github.io/tare/data.html">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+  <meta property="og:title" content="Tare: data, sources and downloads">
+  <meta property="og:description" content="Every price series Tare uses, when it was last published and retrieved, and the datasets to download.">
+  <meta property="og:url" content="https://prismatic-labs.github.io/tare/data.html">
+  <meta property="og:image" content="https://prismatic-labs.github.io/tare/og-image-hormuz-v2.png">
+  <link rel="stylesheet" href="tare.css">
+  <style>
+    .intro { padding-top: 20px; padding-bottom: 28px; }
+    .intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3.2vw, 2.7rem); line-height: 1.15; }
+    .prose { max-width: 80ch; }
+    .prose h2 { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+    .prose p + p, .prose .table-scroll + p { margin-top: 12px; }
+    .plain { width: 100%; border-collapse: collapse; margin-top: 14px; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+    .plain th { text-align: left; font-weight: 400; color: var(--muted); font-size: 0.82rem; border-bottom: 1px solid var(--ink); padding: 0 12px 6px 0; vertical-align: bottom; }
+    .plain td { border-bottom: 1px solid var(--rule); padding: 8px 12px 8px 0; vertical-align: top; }
+    .plain td small { display: block; color: var(--muted); }
+    .plain .num { text-align: right; }
+    .level-ok { color: #1f6b3a; }
+    .level-warning, .level-error { color: var(--exposure); font-weight: 600; }
+    code.hash { font-size: 0.78rem; word-break: break-all; }
+    @media (max-width: 640px) { .plain { font-size: 0.84rem; } .plain th, .plain td { padding-right: 7px; } }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap topbar">
+    <a class="wordmark" href="https://prismaticlabs.ai">Prismatic Labs / <em>tare</em></a>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="hormuz.html">Hormuz</a>
+      <a href="red-sea.html">Red Sea</a>
+      <a href="quiz.html">Your basket</a>
+      <a href="data.html" aria-current="page">Data</a>
+      <a href="methodology.html">Method</a>
+    </nav>
+  </div>
+  <div class="wrap intro"><h1>Data, sources and downloads</h1></div>
+</header>
+
+<main class="wrap"><div class="prose">
+  <p id="build">Loading the build details.</p>
+
+  <h2 id="sources">Sources</h2>
+  <p>Each series as Tare last stored it. <em>Latest observation</em> is the most recent period the publisher has released. <em>Expected by now</em> allows for the publisher's usual delay. A retrieval can succeed without bringing a new observation, because most of these prices are published monthly. If the daily check cannot retrieve any series at all, it publishes nothing and this page keeps its last version.</p>
+  <div class="table-scroll" id="sources-table"></div>
+  <p id="cross-checks"></p>
+
+  <h2 id="downloads">Downloads</h2>
+  <p>CSV files, rebuilt with every update. Empty cells are missing values: nothing is carried forward or filled in. The SHA-256 hash lets you check that a file is the one described here.</p>
+  <div class="table-scroll" id="downloads-table"></div>
+  <p>The page data itself is also open: <a href="data/foods.json">foods.json</a> (Hormuz), <a href="data/red-sea.json">red-sea.json</a>, the monthly histories <a href="data/monthly/hormuz.json">hormuz.json</a> and <a href="data/monthly/red-sea.json">red-sea.json</a>, every stored observation with its retrieval dates in <a href="data/observations.json">observations.json</a>, and the source status in <a href="data/health.json">health.json</a>.</p>
+
+  <h2 id="revisions">Revisions</h2>
+  <p id="revisions-text">Loading.</p>
+
+  <h2 id="versions">Model version</h2>
+  <p>Every page file and download states the model version that produced it. Version 2 reconstructs every month from the stored observations with the current parameters, so a past month can change when a publisher revises a price or when the parameters change. The parameters are in <a href="https://github.com/prismatic-labs/tare/tree/main/config">config/</a>, with their sources in <a href="https://github.com/prismatic-labs/tare/blob/main/CALIBRATION.md">CALIBRATION.md</a>, and changes are listed in <a href="https://github.com/prismatic-labs/tare/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>
+
+  <h2 id="archive">Version 1 archive</h2>
+  <p>Version 1 published a daily snapshot from March to December 2026 with a different calculation and hand-set shares. Those files are kept exactly as they were published and are not comparable with version 2. For a time version 1 also kept showing cached gas, fertilizer and freight prices while reporting a successful update, so its snapshots can repeat old values.</p>
+  <ul style="padding-left:20px;margin-top:12px">
+    <li><a href="data/history/index.json">Hormuz daily snapshots</a>, listed by date, and their <a href="data/history-summary.json">summary</a>. The index leaves out the snapshots of 10 to 13 April 2026, which are kept as files, for example <a href="data/history/2026-04-10.json">2026-04-10.json</a>.</li>
+    <li><a href="data/red-sea-history-summary.json">Red Sea summary</a></li>
+    <li id="archive-pages">The last version 1 page data, once version 2 replaces it</li>
+  </ul>
+</div></main>
+
+<footer class="site-footer">
+  <div class="wrap"><p>Observations remain subject to each publisher's terms. Tare's own parameters and calculations are Apache 2.0. Built by <a href="https://prismaticlabs.ai">Prismatic Labs</a>. <a href="https://github.com/prismatic-labs/tare">Source code on GitHub</a>.</p></div>
+</footer>
+
+<script>
+(async function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const when = p => { if (!p) return 'None'; const [y, m, d] = p.slice(0, 10).split('-').map(Number); return (d ? d + ' ' : '') + MONTHS[m - 1] + ' ' + y; };
+  const get = url => fetch(url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(url); return r.json(); });
+  const STATUS = { new: 'new observation', revised: 'revised by the publisher', unchanged: 'retrieved, nothing new', failed: 'retrieval failed, stored values kept', rejected: 'response rejected, stored values kept' };
+
+  let health, hz, rs, manifest;
+  try { [health, hz, rs, manifest] = await Promise.all([get('data/health.json'), get('data/foods.json'), get('data/red-sea.json'), get('data/downloads/manifest.json')]); }
+  catch (e) { $('build').textContent = 'The data did not load. Check your connection and refresh the page.'; return; }
+
+  const inputs = Object.fromEntries([...hz.inputs, ...rs.inputs].map(i => [i.key, i]));
+  $('build').innerHTML = `Model ${esc(health.model_version)}, built on ${when(health.built_at)}. Overall source status: <span class="level-${esc(health.overall)}">${esc(health.overall)}</span>. ` +
+    Object.entries(health.pages).map(([k, p]) => `The ${k === 'hormuz' ? 'Hormuz' : 'Red Sea'} page uses ${when(p.reference_month)} against ${when(p.baseline_month)}.`).join(' ');
+
+  $('sources-table').innerHTML = `<table class="plain"><thead><tr><th>Series</th><th>Latest observation</th><th>Expected by now</th><th>Last retrieval</th><th>Status</th></tr></thead><tbody>${Object.entries(health.series).map(([k, s]) => {
+    const i = inputs[k] || {};
+    return `<tr><td>${esc(i.label || k)}<small>${esc(i.detail || '')}</small><small><a href="${esc(i.url)}">${esc(i.source)}</a></small></td>
+      <td>${when(s.latest_period)}${s.provisional?.length ? `<small>provisional: ${s.provisional.map(when).join(', ')}</small>` : ''}</td>
+      <td>${when(s.expected_period)}</td><td>${when(s.retrieved_at)}<small>via ${esc(s.route)}</small></td>
+      <td><span class="level-${esc(s.level)}">${esc(STATUS[s.status] || s.status)}</span>${s.overdue ? '<small>later than the publisher usually is</small>' : ''}${s.messages.length ? `<small>${esc(s.messages.join('; '))}</small>` : ''}</td></tr>`;
+  }).join('')}</tbody></table>`;
+  $('cross-checks').innerHTML = (health.cross_checks || []).map(c => `Cross-check: Tare's monthly average of ${esc(inputs[c.series]?.label || c.series)} against ${esc(c.against)}, ${c.months_compared} months compared, largest gap ${c.largest_gap_pct}% in ${when(c.largest_gap_month)}: ${esc(c.status)}.`).join(' ');
+
+  $('downloads-table').innerHTML = `<table class="plain"><thead><tr><th>File</th><th>What it holds</th><th class="num">Rows</th></tr></thead><tbody>${manifest.files.map(f =>
+    `<tr><td><a href="data/downloads/${esc(f.file)}" download>${esc(f.file)}</a><small><code class="hash">${esc(f.sha256)}</code></small></td><td>${esc(f.about)}<small>Columns: ${f.columns.map(esc).join(', ')}</small></td><td class="num">${f.rows}</td></tr>`).join('')}</tbody></table>`;
+
+  const revs = manifest.files.find(f => f.file === 'revisions.csv');
+  const LIMITS = 'The log starts with Tare\'s first retrieval of each series, and it does not record changes to provisional flags, so it cannot rebuild every earlier vintage.';
+  $('revisions-text').innerHTML = revs && revs.rows
+    ? `Tare has recorded ${revs.rows} changes by publishers to values it had already stored. Each is in <a href="data/downloads/revisions.csv">revisions.csv</a> with the date it was detected and the old and new value, so a changed value can be traced back. ${LIMITS}`
+    : `Tare has not yet recorded a change by a publisher to a value it had already stored. When one happens it is logged in <a href="data/downloads/revisions.csv">revisions.csv</a> with the date it was detected and the old and new value, so a changed value can be traced back. ${LIMITS}`;
+
+  const archived = ['foods.json', 'red-sea.json'];
+  const found = [];
+  for (const name of archived) {
+    const url = 'data/archive-v1/' + name;
+    if ((await fetch(url, { method: 'HEAD' }).catch(() => null))?.ok) found.push(`<a href="${url}">${name}</a>`);
+  }
+  if (found.length) $('archive-pages').innerHTML = `The last version 1 page data: ${found.join(' and ')}`;
+})();
+</script>
+<script data-goatcounter="https://primarco.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
