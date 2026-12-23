@@ -1,0 +1,353 @@
+{
+  "model_version": "2.0.0",
+  "hormuz": {
+    "foods": 59,
+    "reference_month": "2026-10",
+    "baseline_month": "2026-02",
+    "measured_share_pct": {
+      "min": 4.69,
+      "median": 6.88,
+      "mean": 8.09,
+      "max": 16.86
+    },
+    "handset_v1_share_pct": {
+      "min": 12,
+      "median": 38,
+      "mean": 37.76,
+      "max": 65
+    },
+    "handset_to_measured_ratio_good_or_partial": {
+      "min": 1.08,
+      "median": 5.76,
+      "mean": 6.05,
+      "max": 13.87
+    },
+    "rank_correlation_handset_vs_measured": {
+      "all_foods": -0.439,
+      "good_or_partial_match": -0.391,
+      "foods_good_or_partial": 49
+    },
+    "match_quality": {
+      "good": 10,
+      "partial": 39,
+      "poor": 10
+    },
+    "industries": 24,
+    "foods_sharing_an_industry_figure": 50,
+    "input_change_pct_reference_month": {
+      "min": 24.2,
+      "median": 39.84,
+      "mean": 40.04,
+      "max": 59.58
+    },
+    "weight_sensitivity": {
+      "version_1_ranks": {
+        "mean_abs_difference_pp": 25.71,
+        "largest": {
+          "food": "beer",
+          "difference_pp": 81.66
+        },
+        "rank_correlation_with_measured": 0.141
+      },
+      "equal_weights": {
+        "mean_abs_difference_pp": 12.13,
+        "largest": {
+          "food": "coffee",
+          "difference_pp": 26.27
+        },
+        "rank_correlation_with_measured": null
+      }
+    },
+    "largest_contribution_counts": {
+      "fuel": 59
+    },
+    "largest_contribution_counts_by_month": {
+      "2026-03": {
+        "fertilizer": 18,
+        "fuel": 41
+      },
+      "2026-04": {
+        "fertilizer": 18,
+        "fuel": 41
+      },
+      "2026-05": {
+        "fertilizer": 18,
+        "fuel": 40,
+        "petrochemical": 1
+      },
+      "2026-06": {
+        "fuel": 56,
+        "petrochemical": 3
+      },
+      "2026-07": {
+        "fertilizer": 16,
+        "fuel": 38,
+        "gas": 2,
+        "petrochemical": 3
+      },
+      "2026-08": {
+        "fuel": 58,
+        "petrochemical": 1
+      },
+      "2026-09": {
+        "fuel": 59
+      },
+      "2026-10": {
+        "fuel": 59
+      }
+    },
+    "largest_share_counts": {
+      "electricity": 22,
+      "fertilizer": 16,
+      "fuel": 16,
+      "petrochemical": 5
+    },
+    "sensitivity": {
+      "electricity_priced_by_ttf": {
+        "input_change_pct": {
+          "min": 43.56,
+          "median": 83.18,
+          "mean": 78.63,
+          "max": 102.45
+        },
+        "full_pass_through_pct": {
+          "min": 3.87,
+          "median": 6.07,
+          "mean": 5.89,
+          "max": 7.68
+        },
+        "largest_contribution_counts": {
+          "electricity": 55,
+          "fuel": 4
+        },
+        "versus_measured": {
+          "mean_abs_difference_pp": 38.59,
+          "largest": {
+            "food": "beer",
+            "difference_pp": 57.67
+          },
+          "rank_correlation_with_measured": 0.895
+        }
+      },
+      "electricity_unchanged": {
+        "input_change_pct": {
+          "min": 18.7,
+          "median": 30.08,
+          "mean": 32.03,
+          "max": 50.67
+        },
+        "full_pass_through_pct": {
+          "min": 1.47,
+          "median": 2.32,
+          "mean": 2.45,
+          "max": 5.08
+        },
+        "largest_contribution_counts": {
+          "fuel": 59
+        },
+        "versus_measured": {
+          "mean_abs_difference_pp": 8.01,
+          "largest": {
+            "food": "beer",
+            "difference_pp": -11.98
+          },
+          "rank_correlation_with_measured": 0.945
+        }
+      },
+      "crude_extraction_priced_by_ttf": {
+        "input_change_pct": {
+          "min": 25.98,
+          "median": 41.86,
+          "mean": 42.59,
+          "max": 61.49
+        },
+        "full_pass_through_pct": {
+          "min": 2.05,
+          "median": 3.01,
+          "mean": 3.24,
+          "max": 5.8
+        },
+        "largest_contribution_counts": {
+          "fuel": 54,
+          "gas": 5
+        },
+        "versus_measured": {
+          "mean_abs_difference_pp": 2.54,
+          "largest": {
+            "food": "sugar",
+            "difference_pp": 7.06
+          },
+          "rank_correlation_with_measured": 0.993
+        }
+      },
+      "plastics_products_instead_of_resin": {
+        "input_change_pct": {
+          "min": 13.48,
+          "median": 35.5,
+          "mean": 35.84,
+          "max": 54.52
+        },
+        "full_pass_through_pct": {
+          "min": 1.91,
+          "median": 2.87,
+          "mean": 3.13,
+          "max": 5.51
+        },
+        "largest_contribution_counts": {
+          "fuel": 57,
+          "petrochemical": 2
+        },
+        "versus_measured": {
+          "mean_abs_difference_pp": 4.2,
+          "largest": {
+            "food": "mayonnaise",
+            "difference_pp": -11.07
+          },
+          "rank_correlation_with_measured": 0.936
+        },
+        "cost_share_pct": {
+          "min": 5.14,
+          "median": 8.2,
+          "mean": 9.44,
+          "max": 25.55
+        }
+      }
+    },
+    "against_the_2025_mean": {
+      "reference_month": "2026-10",
+      "inputs": {
+        "brent": {
+          "months_in_2025_mean": 12,
+          "mean_2025": 69.1046,
+          "reference_value": 123.9273,
+          "change_pct": 79.33
+        },
+        "gas": {
+          "months_in_2025_mean": 12,
+          "mean_2025": 11.9617,
+          "reference_value": 28.5,
+          "change_pct": 138.26
+        },
+        "electricity": {
+          "months_in_2025_mean": 12,
+          "mean_2025": 147.6583,
+          "reference_value": 183.8,
+          "change_pct": 24.48
+        },
+        "urea": {
+          "months_in_2025_mean": 12,
+          "mean_2025": 422.6583,
+          "reference_value": 420.0,
+          "change_pct": -0.63
+        },
+        "plastics": {
+          "months_in_2025_mean": 12,
+          "mean_2025": 314.9489,
+          "reference_value": 334.663,
+          "change_pct": 6.26
+        }
+      },
+      "input_change_pct": {
+        "min": 23.55,
+        "median": 41.2,
+        "mean": 41.9,
+        "max": 59.8
+      },
+      "full_pass_through_pct": {
+        "min": 2.08,
+        "median": 2.84,
+        "mean": 3.24,
+        "max": 6.42
+      }
+    },
+    "full_pass_through_pct_reference_month": {
+      "min": 1.89,
+      "median": 2.79,
+      "mean": 3.04,
+      "max": 5.47
+    },
+    "scenarios": {
+      "current": {
+        "input_change_pct": {
+          "min": 24.2,
+          "median": 39.84,
+          "mean": 40.04,
+          "max": 59.58
+        },
+        "full_pass_through_pct": {
+          "min": 1.89,
+          "median": 2.79,
+          "mean": 3.04,
+          "max": 5.47
+        }
+      },
+      "escalated": {
+        "input_change_pct": {
+          "min": 39.12,
+          "median": 79.42,
+          "mean": 77.63,
+          "max": 98.18
+        },
+        "full_pass_through_pct": {
+          "min": 3.48,
+          "median": 5.01,
+          "mean": 6.32,
+          "max": 16.11
+        }
+      },
+      "full_closure": {
+        "input_change_pct": {
+          "min": 53.9,
+          "median": 108.37,
+          "mean": 111.58,
+          "max": 146.62
+        },
+        "full_pass_through_pct": {
+          "min": 4.88,
+          "median": 7.02,
+          "mean": 9.01,
+          "max": 22.72
+        }
+      }
+    },
+    "scenarios_never_milder": true,
+    "months_reconstructed": 21,
+    "months_missing_an_input": 2,
+    "ranking_stability_vs_reference_month": {
+      "2026-03": -0.262,
+      "2026-04": -0.285,
+      "2026-05": -0.31,
+      "2026-06": 0.8,
+      "2026-07": 0.925,
+      "2026-08": 0.967,
+      "2026-09": 0.997
+    }
+  },
+  "red_sea": {
+    "foods": 59,
+    "countries": 10,
+    "cases": 590,
+    "assumed_share_pct": {
+      "min": 0.25,
+      "median": 1.85,
+      "mean": 3.26,
+      "max": 18.0
+    },
+    "range_width_pp": {
+      "min": 1.0,
+      "median": 5.0,
+      "mean": 5.78,
+      "max": 20.0
+    },
+    "multiplier_plus_20pct_effect_pp": {
+      "min": 0.05,
+      "median": 0.36,
+      "mean": 0.59,
+      "max": 2.85
+    },
+    "distinct_food_orderings_across_countries": 1,
+    "freight_change_pct_reference_month": 48.3185,
+    "reference_month": "2026-11",
+    "baseline_month": "2023-11"
+  }
+}

@@ -1,0 +1,60 @@
+food_id,eu_ppi,eu_ppi_quality,eu_farm,eu_farm_quality,us_ppi,us_ppi_quality,note
+chicken,C1012,good,AM115100,fair,PCU311615311615,good,farm series is live birds
+bread,C1071,good,,,PCU311812311812,good,
+tomatoes,C1039,weak,AM041200,good,WPU0113,weak,EU PPI class is processed fruit and vegetables; US series is all fresh and dry vegetables
+salmon,C102,fair,,,PCU311710311710,fair,fish processing class covers all fish and seafood
+rice,C1061,weak,AM016000,fair,PCU311212311212,good,EU rice is a small part of grain milling; EU farm series is paddy rice
+pasta,C1073,good,AM011200,weak,PCU311824311824,good,farm series is durum wheat (raw material)
+flour,C1061,good,AM011100,weak,PCU311211311211,good,farm series is common wheat (raw material)
+oats,C1061,fair,AM014000,weak,PCU311230311230,fair,
+cornflakes,C1061,fair,,,PCU311230311230,good,NACE 10.61 includes breakfast cereals
+couscous,C1073,good,,,PCU311824311824,fair,
+noodles,C1073,good,,,PCU311824311824,fair,
+crackers,C1072,good,,,PCU311821311821,good,
+beef,C1011,fair,AM111100,fair,PCU311611311611,fair,meat class mixes beef pork and lamb; farm series is live cattle
+pork,C1011,fair,AM112000,fair,PCU311611311611,fair,farm series is live pigs
+lamb,C1011,fair,AM114000,fair,PCU311611311611,weak,farm series is live sheep and goats
+turkey,C1012,good,AM115900,fair,PCU311615311615,good,farm series is live poultry other than chicken
+sausages,C1013,good,,,PCU311612311612,good,
+milk,C1051,fair,AM121100,fair,PCU311511311511,good,EU dairy class mixes milk cheese butter; farm series is raw cows' milk
+cheese,C1051,fair,,,PCU311513311513,good,
+butter,C1051,fair,,,PCU311512311512,good,
+yoghurt,C1051,fair,,,PCU311511311511,fair,US fluid milk class includes yoghurt
+eggs,,,AM122000,good,WPU017107,good,no EU industry class for shell eggs
+cream,C1051,fair,,,PCU311511311511,fair,
+potatoes,C1031,weak,AM051000,good,WPU0113,weak,EU PPI class is processed potatoes
+onions,C1039,weak,AM041960,good,WPU0113,weak,
+bananas,C1039,weak,AM063000,weak,WPU0111,weak,EU bananas are mostly imported; farm series is EU-grown subtropical fruit
+apples,C1039,weak,AM061100,good,WPU0111,weak,
+oranges,C1039,weak,AM062100,good,WPU0111,weak,
+lettuce,C1039,weak,AM041920,good,WPU0113,weak,
+peppers,C1039,weak,AM041900,weak,WPU0113,weak,farm series is other fresh vegetables
+carrots,C1039,weak,AM041950,good,WPU0113,weak,
+avocado,C1039,weak,AM063000,weak,WPU0111,weak,mostly imported
+garlic,C1039,weak,AM041999,weak,WPU0113,weak,
+cucumber,C1039,weak,AM041940,good,WPU0113,weak,
+shrimp,C102,weak,,,PCU311710311710,fair,mostly imported and farmed abroad
+canned_sardines,C102,fair,,,PCU311710311710,fair,
+cod,C102,fair,,,PCU311710311710,fair,
+canned_tuna,C102,fair,,,PCU311710311710,fair,
+cooking_oil,C1041,good,AM021000,weak,PCU311225311225,good,farm series is oilseeds
+frozen_pizza,C1085,fair,,,PCU311412311412,good,
+chocolate,C1082,good,,,PCU311351311351,good,
+crisps,C1031,good,,,PCU311919311919,good,NACE 10.31 includes potato crisps
+biscuits,C1072,good,,,PCU311821311821,good,
+soft_drinks,C1107,good,,,PCU312111312111,good,
+beer,C1105,good,AM013200,weak,PCU312120312120,good,farm series is malting barley
+coffee,C1083,good,,,PCU311920311920,good,
+sugar,C1081,good,AM024000,weak,PCU311313311313,good,farm series is sugar beet
+peanut_butter,C1039,fair,,,PCU311911311911,good,NACE 10.39 includes nut pastes
+orange_juice,C1032,good,,,PCU311411311411,fair,US class is frozen fruit juice and vegetables
+mayonnaise,C1084,good,,,PCU311941311941,good,
+tomato_sauce,C1084,fair,,,PCU311421311421,fair,
+baby_formula,C1086,good,,,PCU311514311514,fair,US class is dry and condensed dairy products
+lentils,C1039,weak,AM022000,weak,WPU0113,weak,farm series is protein crops (dry peas and field beans)
+chickpeas,C1039,weak,AM022000,weak,WPU0113,weak,
+tofu,C1089,weak,,,,,other food products n.e.c.; no US match
+beans,C1039,fair,AM022000,weak,PCU311421311421,fair,canned beans sit in fruit and vegetable processing
+quinoa,C1061,weak,,,,,mostly imported; no US match
+olive_oil,C1041,fair,AM080000,good,PCU311225311225,weak,
+frozen_peas,C1039,fair,AM041990,weak,PCU311411311411,good,farm series is fresh peas
