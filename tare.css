@@ -119,7 +119,7 @@ main.wrap { padding-top: 24px; padding-bottom: 56px; min-height: 100vh; }
 .scenario-note { margin-top: 12px; padding-left: 14px; border-left: 3px solid var(--green); max-width: 78ch; }
 .notice { margin-top: 12px; color: #7a3a12; max-width: 78ch; }
 .rows { list-style: none; margin-top: 8px; }
-.row, .row-head { display: grid; grid-template-columns: 190px minmax(220px, 1fr) 52px 250px 176px; gap: 0 20px; align-items: center; }
+.row, .row-head { display: grid; grid-template-columns: 190px minmax(220px, 1fr) 52px 250px 206px; gap: 0 20px; align-items: center; }
 .no-change .row, .no-change .row-head { grid-template-columns: 200px minmax(220px, 1fr) 52px 380px; }
 .row-head { margin-top: 24px; font-size: 0.82rem; color: var(--muted); align-items: end; padding-bottom: 6px; border-bottom: 1px solid var(--ink); }
 .row { position: relative; min-height: 48px; text-decoration: none; border-bottom: 1px solid var(--rule); }
@@ -130,6 +130,10 @@ a.row:hover { background: var(--cream-dark); }
 .row-inputs { font-size: 0.85rem; color: var(--muted); line-height: 1.3; }
 .row-change { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-variant-numeric: tabular-nums; font-size: 0.95rem; }
 .row-change svg { flex: none; }
+.spark polyline { fill: none; stroke-linejoin: round; }
+.spark-line { stroke: var(--ink); stroke-width: 1.6; }
+.spark-alt { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 2; }
+.spark-zero { stroke: #b9b09d; }
 .axis { position: relative; display: block; height: 16px; margin-top: 4px; }
 .axis span { position: absolute; transform: translateX(-50%); }
 .axis span:first-child { transform: none; }
@@ -198,7 +202,7 @@ dialog::backdrop { background: rgba(20, 28, 21, 0.6); }
 .site-footer a { color: var(--on-green); }
 
 @media (max-width: 1080px) {
-  .row, .row-head { grid-template-columns: 170px minmax(160px, 1fr) 48px 150px; }
+  .row, .row-head { grid-template-columns: 170px minmax(160px, 1fr) 48px 186px; }
   .no-change .row, .no-change .row-head { grid-template-columns: 170px minmax(160px, 1fr) 48px 220px; }
   .rows:not(.country-rows *) .row-inputs, .row-head .head-inputs { display: none; }
   .no-change .row .row-inputs, .no-change .row-head .head-inputs { display: block; }

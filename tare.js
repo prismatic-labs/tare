@@ -19,6 +19,7 @@
   const SERIES_COLOR = { brent: 'var(--brent)', gas: 'var(--gas)', electricity: 'var(--electricity)', fertilizer_index: 'var(--fertilizer)', urea: 'var(--fertilizer)', plastics: 'var(--plastics)', ocean_freight: 'var(--brent)' };
   const CATEGORY_LABEL = { fuel: 'Oil products', gas: 'Gas', electricity: 'Electricity', fertilizer: 'Fertilizer', petrochemical: 'Plastics resin' };
   const FERTILIZER_NAME = { index: 'World Bank fertilizer index', urea: 'Middle East urea' };
+  const FERTILIZER_PHRASE = { index: 'the World Bank fertilizer index', urea: 'Middle East urea' };
   const INPUT_LIST = 'oil products, gas, electricity, fertilizer and plastics resin';
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const COMPLETE = new Set(['observed', 'provisional']);
@@ -63,30 +64,51 @@
   const bar = e => `<span class="bar" aria-hidden="true"><span class="fill" style="width:${e.raw ?? e.pct}%"></span>${e.measured ? '' : `<span class="range" style="left:${e.low}%;width:${e.high - e.low}%"></span>`}</span>`;
 
   /* Monthly history: the modelled change for one food, only in months where every input it uses is complete. */
-  function foodMonths(food) {
+  function foodMonths(food, fertilizer = state.fertilizer) {
     const h = state.history;
     if (!h || !PAGE.hasInputs) return null;
-    const keys = Object.values(T.categorySeries(state.fertilizer));
+    const keys = Object.values(T.categorySeries(fertilizer));
     return h.months.map((m, i) => {
       if (!keys.every(k => h.inputs[k] && COMPLETE.has(h.inputs[k].status[i]))) return null;
       const row = Object.fromEntries(keys.map(k => [k, h.inputs[k].change_pct[i]]));
-      return T.monthlyInputChange(food, row, state.fertilizer);
+      return T.monthlyInputChange(food, row, fertilizer);
     });
   }
 
+  const fertilizerOptions = () => PAGE.hasInputs && state.data.changes_urea ? Object.keys(T.FERTILIZER_SERIES) : ['index'];
+  const otherFertilizer = () => fertilizerOptions().find(o => o !== state.fertilizer) || null;
+
+  /* Sparklines run from the baseline month to the reference month. */
+  function sparkMonths(food, fertilizer) {
+    const all = foodMonths(food, fertilizer);
+    if (!all) return null;
+    const m = state.history.months;
+    return all.slice(m.indexOf(state.data.baseline_month), m.indexOf(state.data.reference_month) + 1);
+  }
+
+  /* One vertical scale for every food and both fertilizer prices, so a taller line is a larger change. */
+  let sparkScale = null;
+  function sparkRange() {
+    if (sparkScale && sparkScale.history === state.history) return sparkScale;
+    const known = state.data.foods.flatMap(f => fertilizerOptions().flatMap(o => sparkMonths(f, o) || [])).filter(v => v != null);
+    sparkScale = { history: state.history, lo: Math.min(0, ...known), hi: Math.max(0, ...known) };
+    return sparkScale;
+  }
+
   function sparkline(food) {
-    const all = foodMonths(food);
-    if (!all || state.scenario !== 'current') return '';
-    const start = state.history.months.indexOf(state.data.baseline_month);
-    const values = all.slice(start);
-    const known = values.filter(v => v != null);
-    if (known.length < 2) return '';
-    const W = 84, H = 26, pad = 2;
-    const lo = Math.min(0, ...known), hi = Math.max(0, ...known), span = hi - lo || 1;
+    if (state.scenario !== 'current') return '';
+    const values = sparkMonths(food, state.fertilizer);
+    if (!values || values.filter(v => v != null).length < 2) return '';
+    const other = otherFertilizer();
+    const alt = other ? sparkMonths(food, other) : null;
+    const { lo, hi } = sparkRange(), span = hi - lo || 1;
+    const W = 126, H = 40, pad = 2;
     const x = i => pad + (i / (values.length - 1)) * (W - 2 * pad);
     const y = v => pad + (1 - (v - lo) / span) * (H - 2 * pad);
-    const points = values.map((v, i) => v == null ? null : x(i).toFixed(1) + ',' + y(v).toFixed(1)).filter(Boolean).join(' ');
-    return `<svg width="${W}" height="${H}" aria-hidden="true"><line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#b9b09d"/><polyline fill="none" stroke="#1d211d" stroke-width="1.5" stroke-linejoin="round" points="${points}"/></svg>`;
+    const points = vs => vs.map((v, i) => v == null ? null : x(i).toFixed(1) + ',' + y(v).toFixed(1)).filter(Boolean).join(' ');
+    return `<svg class="spark" width="${W}" height="${H}" aria-hidden="true"><line class="spark-zero" x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}"/>` +
+      (alt ? `<polyline class="spark-alt" points="${points(alt)}"/>` : '') +
+      `<polyline class="spark-line" points="${points(values)}"/></svg>`;
   }
 
   function mainInputs(food) {
@@ -110,7 +132,7 @@
   const rowHead = () => `<div class="row-head" aria-hidden="true">
       <span>Food</span><span>${esc(PAGE.shareHead)}${AXIS}</span><span></span>
       <span class="head-inputs">${PAGE.hasInputs ? 'Largest inputs' : 'What uses the route'}</span>
-      ${PAGE.hasInputs ? `<span>${state.scenario === 'current' ? `Price of those inputs, ${shortMonth(state.data.baseline_month)} to ${monthLabel(state.data.reference_month)}` : 'Price of those inputs in this scenario'}</span>` : ''}
+      ${PAGE.hasInputs ? `<span>${state.scenario === 'current' ? `Price of those inputs, ${shortMonth(state.data.baseline_month)} to ${monthLabel(state.data.reference_month)}${otherFertilizer() ? `. Dashed: with ${FERTILIZER_PHRASE[otherFertilizer()]}` : ''}` : 'Price of those inputs in this scenario'}</span>` : ''}
     </div>`;
 
   /* Tab: foods */
@@ -250,7 +272,7 @@
     const alt = state.data['changes_urea'] && changesFor(state.scenario, other);
     const value = alt ? T.inputChange(food, alt) : null;
     if (value == null || change == null) return '';
-    const name = o => o === 'index' ? 'the World Bank fertilizer index' : 'Middle East urea';
+    const name = o => FERTILIZER_PHRASE[o];
     return `<p class="fertilizer-note">With ${name(other)} in place of ${name(state.fertilizer)}, the input change would be <b>${T.signed(value)}</b>${T.signed(value) === T.signed(change) ? ', the same when rounded' : ''}. The fertilizer menu, with the filters above the list, switches every figure on the page.</p>`;
   }
 
