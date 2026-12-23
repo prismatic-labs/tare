@@ -9,15 +9,17 @@
       "label": "Escalated",
       "brent": 145,
       "gas": 49,
+      "fertilizer_index": 208.7,
       "urea": 857,
-      "basis": "Oil at $145 is our assumption. Gas at $49 is halfway between the autumn 2026 price and the August 2022 record. Urea at $857 is the April 2026 monthly average."
+      "basis": "Oil at $145 is our assumption. Gas at $49 is halfway between the autumn 2026 price and the August 2022 record. The fertilizer index at 208.7 and urea at $857 are their April 2026 levels, the highest of 2026."
     },
     "full_closure": {
       "label": "Full closure",
       "brent": 190,
       "gas": 70,
+      "fertilizer_index": 293.7,
       "urea": 925,
-      "basis": "Oil at $190 is our assumption. Gas at $70 and urea at $925 are the record monthly averages of August and April 2022."
+      "basis": "Oil at $190 is our assumption. Gas at $70 is the record monthly average of August 2022. The fertilizer index at 293.7 and urea at $925 are their records, both from April 2022."
     }
   },
   "countries": [

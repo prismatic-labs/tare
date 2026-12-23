@@ -1,5 +1,5 @@
 {
-  "model_version": "2.0.0",
+  "model_version": "2.1.0",
   "built_at": "2026-12-23T00:00:00Z",
   "last_updated": "2026-12-23",
   "crisis_start": "2026-02-28",
@@ -103,8 +103,42 @@
       "stale": false
     },
     {
-      "key": "urea",
+      "key": "fertilizer_index",
       "label": "Fertilizer",
+      "detail": "World Bank fertilizer price index (nitrogen, phosphate and potash)",
+      "unit": "index",
+      "unit_full": "index, 2010 = 100",
+      "frequency": "monthly",
+      "monthly_method": "monthly index published by the World Bank",
+      "source": "World Bank, via Commodity Price Data (Pink Sheet), monthly workbook",
+      "publisher": "World Bank",
+      "series_id": "Fertilizers",
+      "url": "https://www.worldbank.org/en/research/commodity-markets",
+      "geography": "world export prices, weighted by developing countries' export values in 2002 to 2004: nitrogen 41%, phosphate 22%, potash 20%, phosphate rock 17%",
+      "proxy_for": "fertilizer bought for crops and animal feed",
+      "baseline": 145.0,
+      "latest": 148.2,
+      "latest_period": "2026-10",
+      "change_pct": 2.2069,
+      "provisional": false,
+      "observed_through": "2026-11",
+      "valid_through": "2027-01-14",
+      "status": "new",
+      "retrieved_at": "2026-12-23T09:21:11Z",
+      "new_observation_at": "2026-12-23T09:21:11Z",
+      "overdue": false,
+      "stale": false,
+      "partial": {
+        "month": "2026-11",
+        "value": 139.9,
+        "days": null,
+        "status": "observed",
+        "change_pct": -3.5172
+      }
+    },
+    {
+      "key": "urea",
+      "label": "Urea",
       "detail": "Urea, Middle East",
       "unit": "$ per tonne",
       "unit_full": "US dollars per tonne",
@@ -115,7 +149,7 @@
       "series_id": "Urea",
       "url": "https://www.worldbank.org/en/research/commodity-markets",
       "geography": "prilled urea, spot, f.o.b. Middle East (the World Bank's definition since March 2022)",
-      "proxy_for": "nitrogen fertilizer for crops and animal feed",
+      "proxy_for": "nitrogen fertilizer; shown for comparison with the fertilizer index",
       "baseline": 472.0,
       "latest": 420.0,
       "latest_period": "2026-10",
@@ -176,6 +210,29 @@
       "fuel": 74.8237,
       "gas": 153.5587,
       "electricity": 26.4099,
+      "fertilizer": 2.2069,
+      "petrochemical": 8.5486
+    },
+    "escalated": {
+      "fuel": 104.5509,
+      "gas": 335.9431,
+      "electricity": 26.4099,
+      "fertilizer": 43.931,
+      "petrochemical": 8.5486
+    },
+    "full_closure": {
+      "fuel": 168.0322,
+      "gas": 522.7758,
+      "electricity": 26.4099,
+      "fertilizer": 102.5517,
+      "petrochemical": 8.5486
+    }
+  },
+  "changes_urea": {
+    "current": {
+      "fuel": 74.8237,
+      "gas": 153.5587,
+      "electricity": 26.4099,
       "fertilizer": -11.0169,
       "petrochemical": 8.5486
     },
@@ -197,22 +254,24 @@
   "scenarios": {
     "escalated": {
       "label": "Escalated",
-      "basis": "Oil at $145 is our assumption. Gas at $49 is halfway between the autumn 2026 price and the August 2022 record. Urea at $857 is the April 2026 monthly average.",
+      "basis": "Oil at $145 is our assumption. Gas at $49 is halfway between the autumn 2026 price and the August 2022 record. The fertilizer index at 208.7 and urea at $857 are their April 2026 levels, the highest of 2026.",
       "assumed": {
         "brent": 145,
         "gas": 49,
         "electricity": 183.8,
+        "fertilizer_index": 208.7,
         "urea": 857,
         "plastics": 334.66
       }
     },
     "full_closure": {
       "label": "Full closure",
-      "basis": "Oil at $190 is our assumption. Gas at $70 and urea at $925 are the record monthly averages of August and April 2022.",
+      "basis": "Oil at $190 is our assumption. Gas at $70 is the record monthly average of August 2022. The fertilizer index at 293.7 and urea at $925 are their records, both from April 2022.",
       "assumed": {
         "brent": 190,
         "gas": 70,
         "electricity": 183.8,
+        "fertilizer_index": 293.7,
         "urea": 925,
         "plastics": 334.66
       }

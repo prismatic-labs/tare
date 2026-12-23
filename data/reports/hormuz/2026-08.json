@@ -3,7 +3,7 @@
   "month": "2026-08",
   "previous_month": "2026-07",
   "baseline_month": "2026-02",
-  "model_version": "2.0.0",
+  "model_version": "2.1.0",
   "inputs": [
     {
       "key": "brent",
@@ -36,6 +36,16 @@
       "change_vs_baseline_pct": 11.7607
     },
     {
+      "key": "fertilizer_index",
+      "value": 146.4,
+      "previous": 149.3,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": -1.94,
+      "change_vs_baseline_pct": 0.9655
+    },
+    {
       "key": "urea",
       "value": 390.0,
       "previous": 400.0,
@@ -61,48 +71,48 @@
     "highest": [
       {
         "id": "canned_sardines",
-        "change_pct": 25.9
+        "change_pct": 26.2
       },
       {
         "id": "canned_tuna",
-        "change_pct": 25.9
+        "change_pct": 26.2
       },
       {
         "id": "cod",
-        "change_pct": 25.9
+        "change_pct": 26.2
       },
       {
         "id": "salmon",
-        "change_pct": 25.9
+        "change_pct": 26.2
       },
       {
         "id": "shrimp",
-        "change_pct": 25.9
+        "change_pct": 26.2
       }
     ],
     "lowest": [
       {
+        "id": "coffee",
+        "change_pct": 13.1
+      },
+      {
         "id": "tomatoes",
-        "change_pct": 5.5
+        "change_pct": 13.4
       },
       {
         "id": "potatoes",
-        "change_pct": 5.5
+        "change_pct": 13.4
       },
       {
         "id": "peppers",
-        "change_pct": 5.5
+        "change_pct": 13.4
       },
       {
         "id": "onions",
-        "change_pct": 5.5
-      },
-      {
-        "id": "lettuce",
-        "change_pct": 5.5
+        "change_pct": 13.4
       }
     ],
-    "median_change_pct": 16.3,
+    "median_change_pct": 18.8,
     "compared_with_previous_month": 59,
     "largest_rise_pp": [
       {
@@ -128,16 +138,28 @@
       "fertilizer": 0,
       "petrochemical": 1
     },
+    "with_urea": {
+      "highest": {
+        "id": "canned_sardines",
+        "change_pct": 25.9
+      },
+      "lowest": {
+        "id": "tomatoes",
+        "change_pct": 5.5
+      },
+      "median_change_pct": 16.3,
+      "full_pass_through_median_pct": 1.1
+    },
     "full_pass_through_pct": {
       "lowest": {
         "id": "apples",
-        "pct": 0.5
+        "pct": 0.9
       },
       "highest": {
-        "id": "eggs",
-        "pct": 1.8
+        "id": "quinoa",
+        "pct": 2.8
       },
-      "median": 1.1
+      "median": 1.3
     }
   },
   "revisions": [],
@@ -145,6 +167,7 @@
     "brent",
     "gas",
     "electricity",
+    "fertilizer_index",
     "urea",
     "plastics"
   ],
@@ -152,11 +175,13 @@
     "Brent crude oil averaged $91.08 a barrel in August 2026, 8.7% higher than in July 2026 and 28.5% above the February 2026 baseline. The average covers 20 trading days.",
     "European gas (TTF) averaged $21.11 per million Btu in August 2026, 16.9% higher than in July 2026 and 87.8% above the February 2026 baseline.",
     "The EU producer price index for electricity, gas and steam supply was 162.50 in August 2026, 5.3% higher than in July 2026 and 11.8% above the February 2026 baseline.",
-    "Urea averaged $390.00 a tonne in August 2026, 2.5% lower than in July 2026 and 17.4% below the February 2026 baseline.",
+    "The World Bank fertilizer price index was 146.40 in August 2026, 1.9% lower than in July 2026 and 1.0% above the February 2026 baseline.",
+    "Middle East urea averaged $390.00 a tonne in August 2026, 2.5% lower than in July 2026 and 17.4% below the February 2026 baseline.",
     "The US producer price index for plastics resins was 332.46 in August 2026, 0.6% lower than in July 2026 and 7.8% above the February 2026 baseline. The publisher marks this figure as provisional.",
-    "Across the 59 foods, the modelled input change against February 2026 ranged from +5.5% for carrots and 7 other foods to +25.9% for canned sardines and 4 other foods, with a median of +16.3%.",
+    "Across the 59 foods, the modelled input change against February 2026 ranged from +13.1% for coffee to +26.2% for canned sardines and 4 other foods, with a median of +18.8%. Fertilizer is priced with the World Bank fertilizer index.",
+    "With Middle East urea as the fertilizer price instead, the modelled change would range from +5.5% for carrots and 7 other foods to +25.9% for canned sardines and 4 other foods, with a median of +16.3%.",
     "Compared with July 2026, the modelled change rose for all 59 foods, by between 2.9 points (coffee) and 9.3 points (canned sardines and 4 other foods).",
-    "If every cost were passed on in full and nothing else changed, these input prices alone would change producer prices with US cost structures by between +0.5% (apples and 3 other foods) and +1.8% (eggs), with a median of +1.1%. Pass-through is in practice partial and delayed, so this is arithmetic, not an estimate of price changes.",
+    "If every cost were passed on in full and nothing else changed, these input prices alone would change producer prices with US cost structures by between +0.9% (apples and 3 other foods) and +2.8% (dried beans and 3 other foods), with a median of +1.3%. Pass-through is in practice partial and delayed, so this is arithmetic, not an estimate of price changes.",
     "The largest single contribution to a food's modelled change came from oil for 58 and plastics resin for 1.",
     "These are prices of inputs and a modelled index built from them. They are not food prices, and they do not show how much of any change was caused by the disruption."
   ]

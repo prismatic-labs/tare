@@ -9,11 +9,13 @@ nothing here says that a disruption caused a price change.
 
 from __future__ import annotations
 
+import re
 import statistics
 from pathlib import Path
 from typing import Any
 
-from tare_model import CATEGORY_SERIES, MODEL_VERSION, contributions, cost_push, fixed, signed_fixed, write_json
+from tare_model import (CATEGORY_SERIES, MODEL_VERSION, category_series, contributions, cost_push, fixed, signed_fixed,
+                        write_json)
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December"]
@@ -23,11 +25,17 @@ SERIES_PHRASE = {
     "brent": "Brent crude oil averaged {value} a barrel",
     "gas": "European gas (TTF) averaged {value} per million Btu",
     "electricity": "The EU producer price index for electricity, gas and steam supply was {value}",
-    "urea": "Urea averaged {value} a tonne",
+    "fertilizer_index": "The World Bank fertilizer price index was {value}",
+    "urea": "Middle East urea averaged {value} a tonne",
     "plastics": "The US producer price index for plastics resins was {value}",
     "ocean_freight": "The US producer price index for deep sea freight was {value}",
 }
 COMPLETE = ("observed", "provisional")
+
+
+def subject(key: str) -> str:
+    """The series as a sentence subject: the words of its phrase before the verb."""
+    return re.split(r" (?:averaged|was) ", SERIES_PHRASE[key])[0]
 
 
 def month_name(m: str) -> str:
@@ -80,6 +88,11 @@ def input_lines(c: dict, i: int) -> tuple[list[dict], list[str]]:
     for key in c["keys"]:
         s = c["series"][key]
         v = s["value"][i]
+        if s["status"][i] not in COMPLETE:
+            # Only a comparison series (urea) can be incomplete in a month the report covers.
+            rows.append({"key": key, "value": None, "status": s["status"][i]})
+            lines.append(f"{subject(key)} has no complete figure for {month_name(months[i])}.")
+            continue
         # A month before this one is compared only when it is complete itself.
         p = s["value"][i - 1] if s["status"][i - 1] in COMPLETE else None
         row = {"key": key, "value": v, "previous": p, "previous_status": s["status"][i - 1],
@@ -99,11 +112,10 @@ def input_lines(c: dict, i: int) -> tuple[list[dict], list[str]]:
     return rows, lines
 
 
-def complete_row(c: dict, i: int) -> dict[str, float | None]:
+def complete_row(c: dict, i: int, fertilizer: str = "index") -> dict[str, float | None]:
     """Changes per input category for month i, with None for an input that is not complete."""
-    keys = {v: k for k, v in CATEGORY_SERIES.items()}
-    return {keys[k]: c["series"][k]["change_pct"][i] if c["series"][k]["status"][i] in COMPLETE else None
-            for k in c["keys"]}
+    return {cat: c["series"][k]["change_pct"][i] if c["series"][k]["status"][i] in COMPLETE else None
+            for cat, k in category_series(fertilizer).items()}
 
 
 def food_section(c: dict, i: int) -> tuple[dict, list[str]]:
@@ -141,6 +153,20 @@ def food_section(c: dict, i: int) -> tuple[dict, list[str]]:
     }
     push = {f["id"]: cost_push(f, row) for f in foods}
     push = {k: v for k, v in push.items() if v is not None}
+    # The same month with Middle East urea as the fertilizer price, for comparison.
+    alt_row = complete_row(c, i, "urea")
+    alt = {}
+    for f in foods:
+        parts = contributions(f, alt_row)
+        if parts is not None:
+            alt[f["id"]] = sum(parts.values())
+    if alt:
+        alt_rank = sorted(alt, key=lambda k: (-alt[k], k))
+        alt_push = [cost_push(f, alt_row) for f in foods if f["id"] in alt]
+        section["with_urea"] = {"highest": {"id": alt_rank[0], "change_pct": printed(alt[alt_rank[0]])},
+                                "lowest": {"id": alt_rank[-1], "change_pct": printed(alt[alt_rank[-1]])},
+                                "median_change_pct": printed(statistics.median(alt.values())),
+                                "full_pass_through_median_pct": printed(statistics.median(alt_push))}
     if push:
         order = sorted(push, key=lambda k: (push[k], k))
         section["full_pass_through_pct"] = {"lowest": {"id": order[0], "pct": printed(push[order[0]])},
@@ -151,7 +177,13 @@ def food_section(c: dict, i: int) -> tuple[dict, list[str]]:
         hi, lo = ranked[0], ranked[-1]
         lines.append(f"Across the {len(now)} foods, the modelled input change against {month_name(c['baseline_month'])} "
                      f"ranged from {signed(now[lo])} for {who(tied(now, lo), names)} to {signed(now[hi])} for "
-                     f"{who(tied(now, hi), names)}, with a median of {signed(section['median_change_pct'])}.")
+                     f"{who(tied(now, hi), names)}, with a median of {signed(section['median_change_pct'])}. "
+                     "Fertilizer is priced with the World Bank fertilizer index.")
+    if alt:
+        hi, lo = alt_rank[0], alt_rank[-1]
+        lines.append(f"With Middle East urea as the fertilizer price instead, the modelled change would range from "
+                     f"{signed(alt[lo])} for {who(tied(alt, lo), names)} to {signed(alt[hi])} for "
+                     f"{who(tied(alt, hi), names)}, with a median of {signed(section['with_urea']['median_change_pct'])}.")
     prev_name = month_name(c["months"][i - 1])
     if deltas:
         pts = lambda k: f"{fixed(abs(deltas[k]))} points"  # noqa: E731
@@ -227,7 +259,7 @@ def write_reports(c: dict, page: dict, revisions: list[dict], specs: dict, folde
     entries = []
     wanted = set()
     for i in range(start, c["ref_i"] + 1):
-        if not all(c["series"][k]["status"][i] in ("observed", "provisional") for k in c["keys"]):
+        if not all(c["series"][k]["status"][i] in ("observed", "provisional") for k in c["model_keys"]):
             continue
         r = report_for(c, page, revisions, i)
         name = f"{r['month']}.json"

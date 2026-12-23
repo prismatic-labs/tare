@@ -20,8 +20,8 @@ from datetime import date
 
 import observations as obs
 from build import monthly as monthly_values
-from tare_model import (CATEGORY_SERIES, DATA_DIR, REPO_ROOT, contributions, cost_push, input_change, load_config,
-                        pct_change)
+from tare_model import (CATEGORY_SERIES, DATA_DIR, REPO_ROOT, category_series, contributions, cost_push, input_change,
+                        load_config, pct_change)
 
 OUT = REPO_ROOT / "validation" / "evaluation.json"
 IO_SHARES = REPO_ROOT / "calibration" / "io" / "industry_shares.csv"
@@ -96,11 +96,13 @@ def compare(foods: list[dict], base: dict[str, float], other: dict[str, float]) 
             "rank_correlation_with_measured": spearman([base[k] for k in base], [other[k] for k in base])}
 
 
-def sensitivities(foods: list[dict], now: dict) -> dict:
+def sensitivities(foods: list[dict], now: dict, urea_now: dict) -> dict:
     """The reference month under other choices of proxy and input definition."""
     io = io_shares()
     base = {f["id"]: input_change(f, now) for f in foods}
     cases: dict[str, tuple[list[dict], dict]] = {
+        # Version 2.0 priced fertilizer with Middle East urea; the page offers it as a comparison.
+        "fertilizer_priced_by_urea": (foods, urea_now),
         # The version 2.0 draft priced electricity with European gas.
         "electricity_priced_by_ttf": (foods, {**now, "electricity": now["gas"]}),
         "electricity_unchanged": (foods, {**now, "electricity": 0.0}),
@@ -138,7 +140,7 @@ def annual_baseline(page: dict, today: date) -> dict:
     store, specs = obs.load_store(), obs.load_specs()["series"]
     months = [f"2025-{m:02d}" for m in range(1, 13)]
     ref = page["reference_month"]
-    out, row = {}, {}
+    out, change = {}, {}
     for item in page["inputs"]:
         key = item["key"]
         year = monthly_values(store["series"][key], specs[key], months, today)
@@ -147,10 +149,13 @@ def annual_baseline(page: dict, today: date) -> dict:
         mean = statistics.fmean(complete)
         out[key] = {"months_in_2025_mean": len(complete), "mean_2025": round(mean, 4),
                     "reference_value": latest, "change_pct": round(pct_change(latest, mean), 2)}
-        row[{v: k for k, v in CATEGORY_SERIES.items()}[key]] = pct_change(latest, mean)
-    values = [input_change(f, row) for f in page["foods"]]
-    return {"reference_month": ref, "inputs": out, "input_change_pct": summary(values),
-            "full_pass_through_pct": summary([cost_push(f, row) for f in page["foods"]])}
+        change[key] = pct_change(latest, mean)
+    result = {"reference_month": ref, "inputs": out}
+    for option, label in (("index", ""), ("urea", "_with_urea")):
+        row = {cat: change[k] for cat, k in category_series(option).items()}
+        result[f"input_change_pct{label}"] = summary([input_change(f, row) for f in page["foods"]])
+        result[f"full_pass_through_pct{label}"] = summary([cost_push(f, row) for f in page["foods"]])
+    return result
 
 
 def hormuz(page: dict, monthly: dict, today: date) -> dict:
@@ -179,8 +184,8 @@ def hormuz(page: dict, monthly: dict, today: date) -> dict:
     dominant = largest_counts(foods, now)
     push = [cost_push(f, now) for f in foods]
 
-    # Reconstruction: which months have every input, and how stable the food ranking is.
-    keys = list(monthly["inputs"])
+    # Reconstruction: which months have every input of the default model, and how stable the food ranking is.
+    keys = list(CATEGORY_SERIES.values())
     complete = [i for i, _ in enumerate(monthly["months"])
                 if all(monthly["inputs"][k]["status"][i] in ("observed", "provisional") for k in keys)]
     by_month, counts_by_month = {}, {}
@@ -196,8 +201,11 @@ def hormuz(page: dict, monthly: dict, today: date) -> dict:
     scenarios = {}
     for name, changes in page["changes"].items():
         values = [input_change(f, changes) for f in foods]
+        alt = page["changes_urea"][name]
         scenarios[name] = {"input_change_pct": summary(values),
-                           "full_pass_through_pct": summary([cost_push(f, changes) for f in foods])}
+                           "full_pass_through_pct": summary([cost_push(f, changes) for f in foods]),
+                           "input_change_pct_with_urea": summary([input_change(f, alt) for f in foods]),
+                           "full_pass_through_pct_with_urea": summary([cost_push(f, alt) for f in foods])}
     monotone = all(input_change(f, page["changes"]["full_closure"]) >= input_change(f, page["changes"]["escalated"]) - 1e-9
                    and input_change(f, page["changes"]["escalated"]) >= input_change(f, now) - 1e-9 for f in foods)
     return {
@@ -219,7 +227,7 @@ def hormuz(page: dict, monthly: dict, today: date) -> dict:
         "largest_contribution_counts": dominant,
         "largest_contribution_counts_by_month": counts_by_month,
         "largest_share_counts": largest_counts(foods, {c: 1.0 for c in CATS}),
-        "sensitivity": sensitivities(foods, now),
+        "sensitivity": sensitivities(foods, now, page["changes_urea"]["current"]),
         "against_the_2025_mean": annual_baseline(page, today),
         "full_pass_through_pct_reference_month": summary(push),
         "scenarios": scenarios,

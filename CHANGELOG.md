@@ -1,6 +1,20 @@
 # Changelog
 
-## 2.0.0 (unreleased)
+## 2.1.0 (unreleased)
+
+### Model
+
+- Fertilizer is priced with the World Bank fertilizer price index, which combines nitrogen, phosphate, potash and phosphate rock prices, in place of Middle East urea. Urea rose much further than other fertilizers in spring 2026 (+82% against +44% for the index in April), so with urea fertilizer was the largest single contribution for 18 foods from March to May; with the index, oil is the largest for every food in March and April.
+- Urea stays on the Hormuz page as a comparison. A menu switches every figure between the two, the chart draws both fertilizer prices (the one not in use dashed), each food's panel gives its figure with the other price, the reports add one sentence with the urea range, and the downloads add urea columns.
+- The reference month depends only on the inputs of the default model, so a late comparison price cannot hold the page back.
+- October 2026, against February 2026: the median weighted input change is +42.2% (with urea +39.8%) and the median full pass-through 2.9% (2.8%). Chicken: +51.2% (+49.9%).
+- The scenarios set the fertilizer index to its April 2026 level (208.7, escalated) and its April 2022 record (293.7, full closure), the same months as their urea prices.
+
+### Validation
+
+- The measured shares are validated with the fertilizer index; the version 1 schemes keep urea, the price version 1 used, and a new robustness row gives the measured shares with urea. On 2026 US producer prices the measured-weight model's median cumulative error falls from 3.39 to 2.33 (random walk 3.75, Brent alone 2.22). No rank correlation becomes significant.
+
+## 2.0.0 (23 December 2026)
 
 ### Model
 

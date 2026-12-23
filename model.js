@@ -105,10 +105,19 @@
     return food.cost_share && change != null ? food.cost_share.total_pct * change / 100 : null;
   }
 
-  function monthlyInputChange(food, row) {
-    return inputChange(food, {
-      fuel: row.brent, gas: row.gas, electricity: row.electricity, fertilizer: row.urea, petrochemical: row.plastics,
-    });
+  // The price series behind each input category. Fertilizer is priced with the World Bank fertilizer
+  // index by default; Middle East urea is the comparison a reader can switch to. As in scripts/tare_model.py.
+  const FERTILIZER_SERIES = { index: 'fertilizer_index', urea: 'urea' };
+  function categorySeries(fertilizer = 'index') {
+    return { fuel: 'brent', gas: 'gas', electricity: 'electricity',
+      fertilizer: FERTILIZER_SERIES[fertilizer] || FERTILIZER_SERIES.index, petrochemical: 'plastics' };
+  }
+
+  // row: percentage change per price series for one month.
+  function monthlyInputChange(food, row, fertilizer = 'index') {
+    const changes = {};
+    for (const [category, key] of Object.entries(categorySeries(fertilizer))) changes[category] = row[key];
+    return inputChange(food, changes);
   }
 
   // Foods that do the same job on the plate. A food that is missing here has no fair
@@ -191,22 +200,28 @@
     const params = new URLSearchParams(search);
     const code = (params.get('country') || '').toUpperCase();
     const scenario = params.get('scenario');
+    const fertilizer = params.get('fertilizer');
     return {
       country: data.countries.find(c => c.code === code),
       scenario: scenario && Object.hasOwn(data.scenarios, scenario) ? scenario : 'current',
+      // A comparison is offered only when the page data carries its figures (changes_urea).
+      fertilizer: fertilizer && fertilizer !== 'index' && Object.hasOwn(FERTILIZER_SERIES, fertilizer) &&
+        data['changes_' + fertilizer] ? fertilizer : 'index',
     };
   }
 
   // country is null on a page whose figures are the same for every country.
-  function viewUrl(base, country, scenario = 'current', food = '') {
+  function viewUrl(base, country, scenario = 'current', food = '', fertilizer = 'index') {
     const url = new URL(base);
     if (country) url.searchParams.set('country', country.code);
     else url.searchParams.delete('country');
     if (scenario === 'current') url.searchParams.delete('scenario');
     else url.searchParams.set('scenario', scenario);
+    if (fertilizer === 'index') url.searchParams.delete('fertilizer');
+    else url.searchParams.set('fertilizer', fertilizer);
     url.hash = food;
     return url.href;
   }
 
-  return { exposure, categoryWeights, inputChange, contributions, costPush, monthlyInputChange, swaps, hasRole, basket, fixed, signedFixed, signed, signedInput, viewParams, viewUrl, ROLES };
+  return { exposure, categoryWeights, inputChange, contributions, costPush, monthlyInputChange, categorySeries, swaps, hasRole, basket, fixed, signedFixed, signed, signedInput, viewParams, viewUrl, ROLES, FERTILIZER_SERIES };
 });

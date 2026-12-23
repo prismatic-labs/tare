@@ -95,6 +95,32 @@ def test_eurostat_json_stat_is_read_with_flags():
         sources.parse_eurostat({"value": {}}, "2026-01-01")
 
 
+def test_the_world_bank_index_is_found_by_its_heading():
+    import pandas as pd
+    sheet = pd.DataFrame([
+        ["World Bank Commodity Price Data (The Pink Sheet)", None, None, None],
+        ["Updated on December 02, 2026", None, None, None],
+        [None, "Energy", "Agriculture", None],
+        [None, None, "Food", "Fertilizers **"],
+        ["2026M01", 90.1, 120.0, 136.1],
+        ["2026M02", 91.0, 121.0, 145],
+        ["2026M03", 99.0, 122.0, "…"],
+        ["2026M04", 98.0, 123.0, 208.7],
+    ])
+    got = sources.parse_world_bank_index(sheet, "Fertilizers", "2026-02-01")
+    assert got.rows == [["2026-02", 145.0], ["2026-04", 208.7]]  # the ellipsis marks a missing month
+    assert got.route == "world_bank_index" and got.note == "Updated on December 02, 2026"
+    with pytest.raises(sources.SourceError, match="0 index columns"):
+        sources.parse_world_bank_index(sheet, "Fertilizer", "2026-01-01")
+    twice = sheet.copy()
+    twice.iloc[2, 3] = "Fertilizers"
+    with pytest.raises(sources.SourceError, match="2 index columns"):
+        sources.parse_world_bank_index(pd.concat([twice, twice[[3]].rename(columns={3: 4})], axis=1), "Fertilizers",
+                                       "2026-01-01")
+    with pytest.raises(sources.SourceError, match="no monthly rows"):
+        sources.parse_world_bank_index(sheet.iloc[:4], "Fertilizers", "2026-01-01")
+
+
 def test_fred_table_refuses_two_values_for_one_day():
     html = '<td>X</td><th scope="row">2026-02-02</th><td>70.2</td><div>#2026-02-02| 71.0</div>'
     with pytest.raises(sources.SourceError, match="two values"):

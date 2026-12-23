@@ -87,8 +87,33 @@
       "max_step_pct": 40,
       "start": "2022-01-01"
     },
-    "urea": {
+    "fertilizer_index": {
       "label": "Fertilizer",
+      "detail": "World Bank fertilizer price index (nitrogen, phosphate and potash)",
+      "unit": "index, 2010 = 100",
+      "unit_short": "index",
+      "frequency": "monthly",
+      "monthly_method": "monthly index published by the World Bank",
+      "publisher": "World Bank",
+      "via": "Commodity Price Data (Pink Sheet), monthly workbook",
+      "series_id": "Fertilizers",
+      "url": "https://www.worldbank.org/en/research/commodity-markets",
+      "geography": "world export prices, weighted by developing countries' export values in 2002 to 2004: nitrogen 41%, phosphate 22%, potash 20%, phosphate rock 17%",
+      "proxy_for": "fertilizer bought for crops and animal feed",
+      "routes": [
+        "world_bank_index"
+      ],
+      "publication_lag_days": 5,
+      "grace_days": 10,
+      "plausible": [
+        20,
+        1000
+      ],
+      "max_step_pct": 60,
+      "start": "2022-01-01"
+    },
+    "urea": {
+      "label": "Urea",
       "detail": "Urea, Middle East",
       "unit": "US dollars per tonne",
       "unit_short": "$ per tonne",
@@ -99,7 +124,7 @@
       "series_id": "Urea",
       "url": "https://www.worldbank.org/en/research/commodity-markets",
       "geography": "prilled urea, spot, f.o.b. Middle East (the World Bank's definition since March 2022)",
-      "proxy_for": "nitrogen fertilizer for crops and animal feed",
+      "proxy_for": "nitrogen fertilizer; shown for comparison with the fertilizer index",
       "routes": [
         "world_bank"
       ],

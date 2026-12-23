@@ -14,6 +14,8 @@ import tare_model  # noqa: E402
 
 CONFIG = tare_model.load_config("hormuz")
 PAGE = json.loads((ROOT / "data" / "foods.json").read_text())
+# Every set of changes the page carries: the default (fertilizer index) and the urea comparison.
+ALL_CHANGES = {**PAGE["changes"], **{f"{k} with urea": v for k, v in PAGE["changes_urea"].items()}}
 
 
 def test_config_carries_the_measured_shares_from_the_calibration():
@@ -43,8 +45,20 @@ def test_measured_weights_and_full_pass_through():
     assert tare_model.input_change(food, {"fuel": 10.0}) is None
 
 
+def test_fertilizer_is_priced_by_the_index_unless_urea_is_chosen():
+    assert tare_model.CATEGORY_SERIES["fertilizer"] == "fertilizer_index"
+    assert tare_model.category_series("urea") == {**tare_model.CATEGORY_SERIES, "fertilizer": "urea"}
+    with pytest.raises(KeyError):
+        tare_model.category_series("dap")
+    assert set(PAGE["changes_urea"]) == set(PAGE["changes"])
+    for name in PAGE["changes"]:
+        index, urea = PAGE["changes"][name], PAGE["changes_urea"][name]
+        assert {k: v for k, v in index.items() if k != "fertilizer"} == {k: v for k, v in urea.items() if k != "fertilizer"}
+    assert PAGE["changes"]["current"]["fertilizer"] != PAGE["changes_urea"]["current"]["fertilizer"]
+
+
 def test_contributions_reconcile_for_every_food_and_scenario():
-    for name, changes in PAGE["changes"].items():
+    for name, changes in ALL_CHANGES.items():
         for food in PAGE["foods"]:
             parts = tare_model.contributions(food, changes)
             assert sum(parts.values()) == pytest.approx(tare_model.input_change(food, changes)), (name, food["id"])
@@ -66,7 +80,7 @@ def test_a_baseline_must_be_positive():
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
 def test_python_and_browser_print_the_same_figures():
     values = [food["cost_share"]["total_pct"] for food in CONFIG["foods"]]
-    for changes in PAGE["changes"].values():
+    for changes in ALL_CHANGES.values():
         values += [tare_model.input_change(f, changes) for f in CONFIG["foods"]]
         values += [tare_model.cost_push(f, changes) for f in CONFIG["foods"]]
         values += [v for v in changes.values()]
@@ -89,9 +103,10 @@ def test_python_and_browser_agree_on_every_food_and_scenario():
         "for (const [s, ch] of Object.entries(d.changes)) out[s] = d.foods.map(f => [T.inputChange(f, ch), T.costPush(f, ch), T.contributions(f, ch)]);"
         "console.log(JSON.stringify(out));"
     )
-    run = subprocess.run(["node", "-e", script], cwd=ROOT, input=json.dumps(PAGE), capture_output=True, text=True, check=True)
+    page = dict(PAGE, changes=ALL_CHANGES)
+    run = subprocess.run(["node", "-e", script], cwd=ROOT, input=json.dumps(page), capture_output=True, text=True, check=True)
     browser = json.loads(run.stdout)
-    for scenario, changes in PAGE["changes"].items():
+    for scenario, changes in ALL_CHANGES.items():
         for food, (change, push, parts) in zip(PAGE["foods"], browser[scenario]):
             assert change == pytest.approx(tare_model.input_change(food, changes), abs=1e-12)
             assert push == pytest.approx(tare_model.cost_push(food, changes), abs=1e-12)

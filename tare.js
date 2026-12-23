@@ -14,20 +14,24 @@
   const FIRST_ON_PHONE = 12;
 
   const CATEGORIES = { meat: 'Meat', seafood: 'Fish and seafood', dairy: 'Dairy and eggs', grains: 'Grains and bread', produce: 'Fruit and vegetables', packaged: 'Packaged food and drinks', staples: 'Pulses and staples' };
-  const SERIES_LABEL = { brent: 'Oil', gas: 'Gas', electricity: 'Electricity', urea: 'Fertilizer', plastics: 'Plastics resin', ocean_freight: 'Ocean freight' };
-  const SERIES_COLOR = { brent: 'var(--brent)', gas: 'var(--gas)', electricity: 'var(--electricity)', urea: 'var(--urea)', plastics: 'var(--plastics)', ocean_freight: 'var(--brent)' };
+  const SERIES_LABEL = { brent: 'Oil', gas: 'Gas', electricity: 'Electricity', fertilizer_index: 'Fertilizer', urea: 'Urea', plastics: 'Plastics resin', ocean_freight: 'Ocean freight' };
+  // Both fertilizer prices share a colour; the one not in use is drawn dashed.
+  const SERIES_COLOR = { brent: 'var(--brent)', gas: 'var(--gas)', electricity: 'var(--electricity)', fertilizer_index: 'var(--fertilizer)', urea: 'var(--fertilizer)', plastics: 'var(--plastics)', ocean_freight: 'var(--brent)' };
   const CATEGORY_LABEL = { fuel: 'Oil products', gas: 'Gas', electricity: 'Electricity', fertilizer: 'Fertilizer', petrochemical: 'Plastics resin' };
-  const CATEGORY_SERIES = { fuel: 'brent', gas: 'gas', electricity: 'electricity', fertilizer: 'urea', petrochemical: 'plastics' };
+  const FERTILIZER_NAME = { index: 'World Bank fertilizer index', urea: 'Middle East urea' };
   const INPUT_LIST = 'oil products, gas, electricity, fertilizer and plastics resin';
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const COMPLETE = new Set(['observed', 'provisional']);
 
-  const state = { data: null, history: null, reports: [], country: null, query: '', category: 'all', diet: 'all', scenario: 'current', tab: 'foods', showAll: false, open: null };
+  const state = { data: null, history: null, reports: [], country: null, query: '', category: 'all', diet: 'all', scenario: 'current', fertilizer: 'index', tab: 'foods', showAll: false, open: null };
   let MEASURED = false;
 
   const countryByCode = code => state.data.countries.find(c => c.code === code);
   const exposureOf = (food, country) => T.exposure(food, country || state.country, state.data.share_uncertainty_pct);
-  const changeOf = (food, scenario) => PAGE.hasInputs ? T.inputChange(food, state.data.changes[scenario || state.scenario]) : null;
+  // Changes per input category for a scenario, with fertilizer priced by the chosen option.
+  const changesFor = (scenario = state.scenario, fertilizer = state.fertilizer) =>
+    (fertilizer !== 'index' && state.data['changes_' + fertilizer] || state.data.changes)[scenario];
+  const changeOf = (food, scenario) => PAGE.hasInputs ? T.inputChange(food, changesFor(scenario || state.scenario)) : null;
 
   function formatPeriod(p) {
     const [y, m, d] = p.split('-').map(Number);
@@ -58,15 +62,15 @@
   const rangeText = e => e.measured ? '' : `, range ${e.low} to ${e.high}%`;
   const bar = e => `<span class="bar" aria-hidden="true"><span class="fill" style="width:${e.raw ?? e.pct}%"></span>${e.measured ? '' : `<span class="range" style="left:${e.low}%;width:${e.high - e.low}%"></span>`}</span>`;
 
-  /* Monthly history: the modelled change for one food, only in months where every input is complete. */
+  /* Monthly history: the modelled change for one food, only in months where every input it uses is complete. */
   function foodMonths(food) {
     const h = state.history;
     if (!h || !PAGE.hasInputs) return null;
+    const keys = Object.values(T.categorySeries(state.fertilizer));
     return h.months.map((m, i) => {
-      const keys = Object.keys(h.inputs);
-      if (!keys.every(k => COMPLETE.has(h.inputs[k].status[i]))) return null;
+      if (!keys.every(k => h.inputs[k] && COMPLETE.has(h.inputs[k].status[i]))) return null;
       const row = Object.fromEntries(keys.map(k => [k, h.inputs[k].change_pct[i]]));
-      return T.monthlyInputChange(food, row);
+      return T.monthlyInputChange(food, row, state.fertilizer);
     });
   }
 
@@ -216,7 +220,7 @@
     const total = Object.values(w).reduce((a, b) => a + b, 0);
     return `<div class="table-scroll" style="margin-top:14px"><table class="drivers">
       <thead><tr><th>Input</th><th>Share of producer price</th><th>${sc ? 'Assumed price change' : 'Price change'}</th><th>Adds to the input change</th></tr></thead>
-      <tbody>${Object.keys(w).map(k => `<tr><td>${CATEGORY_LABEL[k]}<small>${esc(state.data.inputs.find(i => i.key === CATEGORY_SERIES[k])?.label || '')} price</small></td>
+      <tbody>${Object.keys(w).map(k => `<tr><td>${CATEGORY_LABEL[k]}<small>${k === 'fertilizer' ? FERTILIZER_NAME[state.fertilizer] : esc(state.data.inputs.find(i => i.key === T.categorySeries()[k])?.label || '') + ' price'}</small></td>
         <td>${MEASURED ? one(w[k]) + '%' : Math.round(100 * w[k] / total) + '% of weight'}</td><td>${pct(changes[k])}</td><td>${parts ? T.signedFixed(parts[k]) + ' points' : 'None'}</td></tr>`).join('')}
       <tr class="total"><td>All inputs</td><td>${MEASURED ? one(total) + '%' : ''}</td><td></td><td>${parts ? T.signedInput(Object.values(parts).reduce((a, b) => a + b, 0)) : 'None'}</td></tr></tbody>
     </table></div>`;
@@ -240,6 +244,16 @@
       <li>The range shows the result if the assumption in step 1 is ${state.data.share_uncertainty_pct}% too high or too low${{ high: '', medium: ', rounded outwards to 5 points', low: ', rounded outwards to 10 points' }[c.data_confidence]}. It is a sensitivity check, not a confidence interval.</li>`;
   }
 
+  // The same figure with the other fertilizer price, so the two can be compared without switching.
+  function fertilizerNote(food, change) {
+    const other = state.fertilizer === 'index' ? 'urea' : 'index';
+    const alt = state.data['changes_urea'] && changesFor(state.scenario, other);
+    const value = alt ? T.inputChange(food, alt) : null;
+    if (value == null || change == null) return '';
+    const name = o => o === 'index' ? 'the World Bank fertilizer index' : 'Middle East urea';
+    return `<p class="fertilizer-note">With ${name(other)} in place of ${name(state.fertilizer)}, the input change would be <b>${T.signed(value)}</b>${T.signed(value) === T.signed(change) ? ', the same when rounded' : ''}. The fertilizer menu, with the filters above the list, switches every figure on the page.</p>`;
+  }
+
   function openFood(id) {
     const food = state.data.foods.find(f => f.id === id);
     if (!food) return;
@@ -248,7 +262,7 @@
     const c = state.country;
     const e = exposureOf(food);
     const change = changeOf(food);
-    const changes = d.changes[state.scenario];
+    const changes = PAGE.hasInputs ? changesFor() : d.changes[state.scenario];
     const sc = d.scenarios[state.scenario];
     const name = esc(food.name);
     const swaps = T.swaps(food, d.foods, c, d.share_uncertainty_pct);
@@ -270,7 +284,8 @@
         : '<strong>Assumed share · no measured source.</strong> The freight index is observed. Neither figure is a food price, and the two together do not forecast one.'} <a href="methodology.html">How Tare works and what it cannot tell you</a>.</p>
 
       ${PAGE.hasInputs ? `<h3>Where the figure comes from</h3>${contributionTable(food, changes, sc)}
-        <p class="small">Each input's contribution is its share of the total, times its price change. The contributions add up to the weighted change. They describe input prices, not how much of a food's price change each input caused.</p>`
+        <p class="small">Each input's contribution is its share of the total, times its price change. The contributions add up to the weighted change. They describe input prices, not how much of a food's price change each input caused.</p>
+        ${fertilizerNote(food, change)}`
         : `<h3>What uses the route to Europe</h3><p>${esc(food.route)}</p>`}
 
       ${PAGE.hasInputs && !sc && state.history ? `<details class="maths monthly"><summary>Month by month for ${name}</summary>${monthlyTable(food)}</details>` : ''}
@@ -285,7 +300,7 @@
         ${MEASURED ? measuredSteps(food, changes, change) : assumedSteps(food, e, c)}
       </ol><p style="padding-bottom:16px"><a href="methodology.html">Read the full method and its limits</a></p></details>`;
 
-    const url = T.viewUrl(`https://prismatic-labs.github.io/tare/${PAGE.file}`, MEASURED ? null : c, state.scenario, id);
+    const url = T.viewUrl(`https://prismatic-labs.github.io/tare/${PAGE.file}`, MEASURED ? null : c, state.scenario, id, state.fertilizer);
     const text = MEASURED
       ? `${shareLabel(e)} of the US producer price of ${food.name.toLowerCase()} goes on ${INPUT_LIST}, and those input prices are ${T.signed(change)} ${sc ? `in Tare's ${sc.label.toLowerCase()} scenario` : `since ${formatPeriod(d.baseline_month)}`}. Not a price forecast.`
       : `Tare assumes ${shareLabel(e)} of the cost of ${food.name.toLowerCase()} in ${c.name} depends on Red Sea shipping. Ocean freight prices are ${T.signed(changes.freight)} since ${formatPeriod(d.baseline_month)}.`;
@@ -343,10 +358,12 @@
     });
     const ev = h.months.indexOf(PAGE.chartEvent.month);
     if (ev >= 0) svg += `<line class="event" x1="${x(ev)}" x2="${x(ev)}" y1="${m.t}" y2="${H - m.b}"/><text x="${x(ev) + 6}" y="${m.t + 10}">${esc(PAGE.chartEvent.label)}</text>`;
+    // The fertilizer price not in use is drawn dashed in the same colour as the one in use.
+    const unused = PAGE.hasInputs && state.data.changes_urea ? T.FERTILIZER_SERIES[state.fertilizer === 'index' ? 'urea' : 'index'] : null;
     for (const k of keys) {
       const s = h.inputs[k];
       let seg = [];
-      const flush = () => { if (seg.length > 1) svg += `<polyline class="line" style="stroke:${SERIES_COLOR[k]}" points="${seg.join(' ')}"/>`; seg = []; };
+      const flush = () => { if (seg.length > 1) svg += `<polyline class="line${k === unused ? ' alt' : ''}" style="stroke:${SERIES_COLOR[k]}" points="${seg.join(' ')}"/>`; seg = []; };
       s.change_pct.forEach((v, i) => { if (v == null) flush(); else seg.push(x(i).toFixed(1) + ',' + y(v).toFixed(1)); });
       flush();
       s.change_pct.forEach((v, i) => {
@@ -370,7 +387,7 @@
       cross.setAttribute('x1', x(at)); cross.setAttribute('x2', x(at)); cross.setAttribute('visibility', 'visible');
       const rows = keys.map(k => [k, h.inputs[k].change_pct[at], h.inputs[k].status[at], h.inputs[k].days[at]]).sort((a, b) => (b[1] ?? -1e9) - (a[1] ?? -1e9));
       tip.hidden = false;
-      tip.innerHTML = `<div class="tip-date">${formatPeriod(h.months[at])}</div>` + rows.map(([k, v, s, days]) => `<div class="tip-row"><i style="background:${SERIES_COLOR[k]}"></i><b>${v == null ? 'None' : T.signed(v)}</b><span>${SERIES_LABEL[k]}${STATUS[s] || ''}${s === 'partial' && days ? `, ${days} days` : ''}</span></div>`).join('');
+      tip.innerHTML = `<div class="tip-date">${formatPeriod(h.months[at])}</div>` + rows.map(([k, v, s, days]) => `<div class="tip-row"><i style="background:${k === unused ? `repeating-linear-gradient(90deg, ${SERIES_COLOR[k]} 0 5px, transparent 5px 8px)` : SERIES_COLOR[k]}"></i><b>${v == null ? 'None' : T.signed(v)}</b><span>${SERIES_LABEL[k]}${STATUS[s] || ''}${s === 'partial' && days ? `, ${days} days` : ''}</span></div>`).join('');
       const px = x(at) / W * box.clientWidth;
       tip.style.left = (px > box.clientWidth / 2 ? px - tip.offsetWidth - 12 : px + 12) + 'px';
     };
@@ -398,8 +415,8 @@
     const d = state.data;
     const flags = i => [i.provisional ? 'provisional' : '', i.stale ? 'not updated at the last retrieval' : '', i.overdue ? 'later than usual' : ''].filter(Boolean);
     $('prices').innerHTML = `<table class="prices"><thead><tr><th>Input</th><th>${formatPeriod(d.baseline_month)}</th><th>${formatPeriod(d.reference_month)}</th><th>Change</th><th>Source</th></tr></thead><tbody>${d.inputs.map(i =>
-      `<tr><td>${esc(i.label)} <small>(${esc(i.detail)})</small></td><td>${money(i.baseline, i.unit)}</td><td>${money(i.latest, i.unit)} ${esc(i.unit.replace('$ ', ''))}${flags(i).length ? `<br><small>${flags(i).join(', ')}</small>` : ''}</td><td>${T.signedInput(i.change_pct)}</td><td><a href="${i.url}" target="_blank" rel="noopener">${esc(i.source)}</a><br><small>${esc(i.frequency)}, latest ${formatPeriod(i.observed_through)}, retrieved ${formatPeriod(i.retrieved_at.slice(0, 10))}</small></td></tr>`).join('')}</tbody></table>
-      <p class="small">${d.inputs.filter(i => i.partial).map(later).join('')}Tare uses ${formatPeriod(d.reference_month)}, the latest month in which every input is complete. <a href="data.html">All data, sources and downloads</a>.</p>`;
+      `<tr><td>${esc(i.label)} <small>(${esc(i.detail)})</small></td><td>${money(i.baseline, i.unit)}</td><td>${i.latest == null ? 'None' : `${money(i.latest, i.unit)} ${esc(i.unit.replace('$ ', ''))}`}${flags(i).length ? `<br><small>${flags(i).join(', ')}</small>` : ''}</td><td>${pct(i.change_pct)}</td><td><a href="${i.url}" target="_blank" rel="noopener">${esc(i.source)}</a><br><small>${esc(i.frequency)}, latest ${formatPeriod(i.observed_through)}, retrieved ${formatPeriod(i.retrieved_at.slice(0, 10))}</small></td></tr>`).join('')}</tbody></table>
+      <p class="small">${d.inputs.filter(i => i.partial).map(later).join('')}Tare uses ${formatPeriod(d.reference_month)}, the latest month in which every input is complete.${d.changes_urea ? ' Fertilizer is priced with the World Bank index unless the fertilizer menu is set to Middle East urea.' : ''} <a href="data.html">All data, sources and downloads</a>.</p>`;
   }
 
   /* Monthly reports, written by scripts/report.py from the data alone. */
@@ -421,7 +438,7 @@
 
   async function sharePulse() {
     const d = state.data;
-    const text = `${PAGE.pulseShare} ${d.inputs.map(i => `${i.label.toLowerCase()} ${T.signedInput(i.change_pct)}`).join(', ')} (${formatPeriod(d.reference_month)} against ${formatPeriod(d.baseline_month)}).`;
+    const text = `${PAGE.pulseShare} ${d.inputs.filter(i => i.change_pct != null).map(i => `${i.label.toLowerCase()} ${T.signedInput(i.change_pct)}`).join(', ')} (${formatPeriod(d.reference_month)} against ${formatPeriod(d.baseline_month)}).`;
     const url = T.viewUrl(`https://prismatic-labs.github.io/tare/${PAGE.file}`, MEASURED ? null : state.country);
     try {
       if (navigator.share) { await navigator.share({ text, url }); return; }
@@ -432,11 +449,11 @@
   }
 
   function updateViewUrl() {
-    history.replaceState(null, '', T.viewUrl(location.href, MEASURED ? null : state.country, state.scenario, state.open || ''));
+    history.replaceState(null, '', T.viewUrl(location.href, MEASURED ? null : state.country, state.scenario, state.open || '', state.fertilizer));
   }
 
   function updateFilterCount() {
-    const count = ['category', 'diet'].filter(k => state[k] !== 'all').length + (state.scenario !== 'current' ? 1 : 0);
+    const count = ['category', 'diet'].filter(k => state[k] !== 'all').length + (state.scenario !== 'current' ? 1 : 0) + (state.fertilizer !== 'index' ? 1 : 0);
     $('filter-toggle').textContent = count ? `Filters (${count})` : 'Filters';
   }
 
@@ -464,13 +481,20 @@
     $('scenario').innerHTML = `<option value="current">${formatPeriod(state.data.reference_month)} prices</option>` + scenarios.map(([k, s]) => `<option value="${k}">Scenario: ${esc(s.label.toLowerCase())}</option>`).join('');
     $('scenario').hidden = !scenarios.length;
     $('scenario').value = state.scenario;
+    const fertilizer = $('fertilizer');
+    if (fertilizer) {
+      fertilizer.innerHTML = [['index', 'Fertilizer: World Bank index'], ['urea', 'Fertilizer: Middle East urea']].map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+      fertilizer.hidden = !state.data.changes_urea;
+      fertilizer.value = state.fertilizer;
+    }
     updateFilterCount();
-    for (const key of ['category', 'diet', 'scenario']) $(key).addEventListener('change', e => {
+    for (const key of ['category', 'diet', 'scenario', 'fertilizer']) $(key)?.addEventListener('change', e => {
       state[key] = e.target.value; state.showAll = false;
-      if (key === 'scenario') {
+      if (key === 'scenario' || key === 'fertilizer') {
         updateViewUrl();
-        track(`scenario/${state.scenario}`);
+        track(`${key}/${state[key]}`);
       }
+      if (key === 'fertilizer') drawChart();
       updateFilterCount();
       render();
     });
@@ -531,6 +555,7 @@
     const shared = T.viewParams(state.data, location.search);
     state.country = shared.country || detectCountry();
     state.scenario = shared.scenario;
+    state.fertilizer = shared.fertilizer;
     $('updated').textContent = `Sources last retrieved on ${formatPeriod(state.data.last_updated)}. Model ${state.data.model_version}.`;
     wire();
     render();

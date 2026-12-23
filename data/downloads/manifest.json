@@ -1,5 +1,5 @@
 {
-  "model_version": "2.0.0",
+  "model_version": "2.1.0",
   "built_at": "2026-12-23T00:00:00Z",
   "licence": "Apache-2.0 for Tare's own parameters and calculations; observations remain subject to each publisher's terms.",
   "files": [
@@ -14,8 +14,8 @@
         "provisional",
         "first_retrieved"
       ],
-      "rows": 1547,
-      "sha256": "4bf879ba8fa78cec57deb23b312e733a8f20dd91a4ebd4273ba88cc4d4b3a802"
+      "rows": 1606,
+      "sha256": "73f9007d2e664de24f1cfca730e35abba9f7dcf04a271de582a154b42efcda44"
     },
     {
       "file": "hormuz-inputs-monthly.csv",
@@ -29,8 +29,8 @@
         "status",
         "change_vs_baseline_pct"
       ],
-      "rows": 115,
-      "sha256": "cf4a978b18394216ecc2daa3695c7d3958674188f7f94b4336168d3f23bfecc1"
+      "rows": 138,
+      "sha256": "6ec2e0908b526104ed9f1721240a6fedc148f60eb2913aa0f529a476764f40ec"
     },
     {
       "file": "red-sea-inputs-monthly.csv",
@@ -49,7 +49,7 @@
     },
     {
       "file": "hormuz-foods-monthly.csv",
-      "about": "Weighted input change for each food and month, reconstructed with the current model (version 2.0.0), against 2026-02, and the contribution of each input category in percentage points; before rounding, the contributions add up to the total. Months in which any input is partial or missing are left empty (status incomplete). full_pass_through_pct is the measured cost share (2017 US cost structure) times that change: what the inputs alone would add to the producer price if every cost were passed on in full and nothing else changed. Neither column is a food price or a forecast, and every month is a reconstruction with the current model.",
+      "about": "Weighted input change for each food and month, reconstructed with the current model (version 2.1.0), against 2026-02, and the contribution of each input category in percentage points; before rounding, the contributions add up to the total. Fertilizer is priced with the World Bank fertilizer index. The three columns that end in _urea repeat the total, the full pass-through and the fertilizer contribution with Middle East urea as the fertilizer price instead. Months in which any input is partial or missing are left empty; status refers to the index columns. full_pass_through_pct is the measured cost share (2017 US cost structure) times that change: what the inputs alone would add to the producer price if every cost were passed on in full and nothing else changed. No column is a food price or a forecast, and every month is a reconstruction with the current model.",
       "columns": [
         "month",
         "food_id",
@@ -61,11 +61,14 @@
         "contribution_electricity_pp",
         "contribution_fertilizer_pp",
         "contribution_petrochemical_pp",
+        "weighted_input_change_urea_pct",
+        "full_pass_through_urea_pct",
+        "contribution_fertilizer_urea_pp",
         "status",
         "model_version"
       ],
       "rows": 1357,
-      "sha256": "77893ae73889cae032c7b0ecb3be503a181a5e52c4fa5fc259a04fc77384880b"
+      "sha256": "0b36a2434fc7e3565d64c163919cd732ae09b400fdfed3d1a99d95c0df30f3d4"
     },
     {
       "file": "foods.csv",

@@ -3,7 +3,7 @@
   "month": "2024-06",
   "previous_month": "2024-05",
   "baseline_month": "2023-11",
-  "model_version": "2.0.0",
+  "model_version": "2.1.0",
   "inputs": [
     {
       "key": "ocean_freight",

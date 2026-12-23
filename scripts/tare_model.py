@@ -35,15 +35,25 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = REPO_ROOT / "config"
 DATA_DIR = REPO_ROOT / "data"
 
+# Fertilizer can be priced two ways. The default is the World Bank fertilizer price index, which
+# covers nitrogen, phosphate and potash. Middle East urea, the nitrogen fertilizer shipped through
+# the strait, is the comparison readers can switch to; it is what version 2.0 used.
+FERTILIZER_SERIES = {"index": "fertilizer_index", "urea": "urea"}
+DEFAULT_FERTILIZER = "index"
 # Input category in config/hormuz.json -> the price series that stands for it.
-# Crude oil stands for oil products, European wholesale gas for gas supply, EU
-# producer prices for electricity, urea for fertilizer and the US resin PPI for plastics.
+# Crude oil stands for oil products, European wholesale gas for gas supply, EU producer
+# prices for electricity, the fertilizer index for fertilizer and the US resin PPI for plastics.
 CATEGORY_SERIES = {"fuel": "brent", "gas": "gas", "electricity": "electricity",
-                   "fertilizer": "urea", "petrochemical": "plastics"}
+                   "fertilizer": FERTILIZER_SERIES[DEFAULT_FERTILIZER], "petrochemical": "plastics"}
 CATEGORIES = tuple(CATEGORY_SERIES)
 # Changes are kept at this precision for every calculation; pages round for display only.
 CHANGE_DECIMALS = 4
-MODEL_VERSION = "2.0.0"
+MODEL_VERSION = "2.1.0"
+
+
+def category_series(fertilizer: str = DEFAULT_FERTILIZER) -> dict[str, str]:
+    """Input category -> price series, with fertilizer priced by the chosen option ("index" or "urea")."""
+    return {**CATEGORY_SERIES, "fertilizer": FERTILIZER_SERIES[fertilizer]}
 
 
 def fixed(value: float, digits: int = 1) -> str:
@@ -76,10 +86,10 @@ def pct_change(latest: float, baseline: float) -> float:
     return (latest / baseline - 1.0) * 100.0
 
 
-def category_changes(series_changes: dict[str, float]) -> dict[str, float]:
-    """Turn % changes per price series into % changes per driver category."""
+def category_changes(series_changes: dict[str, float], fertilizer: str = DEFAULT_FERTILIZER) -> dict[str, float]:
+    """Turn % changes per price series into % changes per input category."""
     return {cat: None if series_changes.get(key) is None else round(series_changes[key], CHANGE_DECIMALS)
-            for cat, key in CATEGORY_SERIES.items()}
+            for cat, key in category_series(fertilizer).items()}
 
 
 def driver_weight(driver: dict[str, Any]) -> float:

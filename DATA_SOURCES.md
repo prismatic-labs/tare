@@ -1,6 +1,6 @@
 # Data sources
 
-Tare reads six published price series. `config/series.json` defines each one (publisher, identifier, unit, routes, publication lag and validation limits), and `scripts/refresh.py` retrieves them every day at 06:00 UTC. This page describes what each series is, how it is fetched and checked, and what it does not measure. The cost shares are documented in [CALIBRATION.md](CALIBRATION.md).
+Tare reads seven published price series. `config/series.json` defines each one (publisher, identifier, unit, routes, publication lag and validation limits), and `scripts/refresh.py` retrieves them every day at 06:00 UTC. This page describes what each series is, how it is fetched and checked, and what it does not measure. The cost shares are documented in [CALIBRATION.md](CALIBRATION.md).
 
 ## The series
 
@@ -8,7 +8,8 @@ Tare reads six published price series. `config/series.json` defines each one (pu
 |---|---|---|---|---|---|---|
 | `brent` | Oil products (Hormuz) | Brent crude, spot, Europe (DCOILBRENTEU) | US Energy Information Administration, via FRED | US dollars per barrel | daily | 1 to 8 days (EIA publishes weekly, on Wednesdays) |
 | `gas` | Gas (Hormuz) | Natural gas, Europe (TTF) | World Bank, Commodity Price Data (Pink Sheet) | US dollars per million Btu | monthly | about 2 days (second business day of the month) |
-| `urea` | Fertilizer (Hormuz) | Urea, prilled, spot, f.o.b. Middle East | World Bank, Pink Sheet | US dollars per tonne | monthly | about 2 days |
+| `fertilizer_index` | Fertilizer (Hormuz) | Fertilizer price index: world export prices of nitrogen, phosphate, potash and phosphate rock fertilizers, weighted 41.3, 21.7, 20.1 and 16.9% by developing countries' export values in 2002 to 2004 | World Bank, Pink Sheet (Monthly Indices sheet) | index, 2010 = 100 | monthly | about 2 days |
+| `urea` | Fertilizer comparison (Hormuz) | Urea, prilled, spot, f.o.b. Middle East | World Bank, Pink Sheet | US dollars per tonne | monthly | about 2 days |
 | `electricity` | Electricity (Hormuz) | Producer prices in industry, domestic market: electricity, gas, steam and air conditioning supply (sts_inppd_m, NACE D35, EU27, not seasonally adjusted) | Eurostat | index, 2021 = 100 | monthly | about 38 days |
 | `plastics` | Plastics resin (Hormuz) | PPI by industry: plastics material and resin manufacturing (PCU325211325211) | US Bureau of Labor Statistics | index, December 1980 = 100 | monthly | about 15 days, then four months of revisions |
 | `ocean_freight` | Freight (Red Sea) | PPI by industry: deep sea freight transportation (PCU483111483111) | US Bureau of Labor Statistics | index, June 1988 = 100 | monthly | about 15 days, then four months of revisions |
@@ -26,7 +27,8 @@ Routes are tried in order until one passes validation. A response that fails val
 | Key | Routes, in order |
 |---|---|
 | `brent` | FRED API (only when `FRED_API_KEY` is set), FRED CSV download, FRED HTML data table |
-| `gas`, `urea` | World Bank monthly workbook (`CMO-Historical-Data-Monthly.xlsx`, found from the commodity markets page) |
+| `gas`, `urea` | World Bank monthly workbook (`CMO-Historical-Data-Monthly.xlsx`, found from the commodity markets page), Monthly Prices sheet, column found by its name and checked against its unit |
+| `fertilizer_index` | The same workbook, downloaded once per run, Monthly Indices sheet: the one column headed "Fertilizers" (the route fails if there is none or more than one) |
 | `electricity` | Eurostat dissemination API (JSON-stat, one series per request; keeps Eurostat's provisional and estimated flags) |
 | `plastics`, `ocean_freight` | BLS public API v2 (keeps the provisional flags), then the three FRED routes |
 
@@ -78,7 +80,7 @@ The monthly mean of the daily EIA Brent prices is compared with the World Bank's
 - **Brent is crude oil, and farms, lorries and boats burn diesel.** From February to November 2026, New York Harbor ultra-low-sulphur diesel rose 67% and EU diesel before tax (EC Weekly Oil Bulletin) 62%, against 35% for the Brent monthly mean. The oil contribution is understated.
 - **TTF is a European gas price.** Over the same months LNG Japan rose 47% and US Henry Hub fell 19%, against 152% for TTF.
 - **The electricity index is a European producer price.** It covers electricity, gas and steam supply on the domestic market, including network and other costs that do not follow fuel prices, and it is applied to a US cost structure. US industrial power prices rose about 2% from February to November 2026 (BLS WPU0543, 311.307 to 317.785, November provisional), against 26.4% for the EU index from February to October. Eurostat publishes about six weeks after the month, which is why the Hormuz reference month is usually two months back.
-- **Urea is one fertilizer.** From February to November 2026 DAP rose from 626.5 to 779.8 dollars a tonne and potassium chloride fell from 372.5 to 354.3, while urea fell 12%.
+- **The fertilizer index is a world export price with old weights.** Its weights reflect what developing countries exported in 2002 to 2004, not what US farms buy. From February to November 2026 it fell 3.5%, while urea fell 12%, DAP rose 24% (626.5 to 779.8 dollars a tonne) and potassium chloride fell 5% (372.5 to 354.3). The US producer price index for nitrogenous fertilizer (PCU325311325311) rose 7%. Urea, the nitrogen fertilizer most directly exposed to the strait, is kept on the page as a comparison.
 - **The plastics index is a US producer price.** Eurostat's EU indices for plastics in primary forms (C2016) and plastic packaging (C2222) are about 50 days later and partly imputed.
 - **The freight index is not an Asia to Europe container rate.** It covers what US deep sea freight carriers charge on all routes, and it moves less than spot indices. Drewry's World Container Index and Freightos FBX publish Asia to Europe rates, but neither licenses automated republication, and their history is not openly available. Since November 2023 the US index has risen 48.3%.
 
@@ -89,7 +91,7 @@ The monthly mean of the daily EIA Brent prices is compared with the World Bank's
 | EC Weekly Oil Bulletin, EU diesel without taxes | European diesel, official, weekly, one stable spreadsheet | Recommended for a future fuel series |
 | EIA ultra-low-sulphur diesel spot (New York Harbor, US Gulf Coast) | US diesel, keyless spreadsheets | Alternative |
 | World Bank LNG Japan | Asian gas importers | The latest two months are World Bank estimates |
-| World Bank DAP, potassium chloride, fertilizer index | Other fertilizers | Alternative |
+| World Bank DAP, potassium chloride | Single fertilizers | Alternative (the fertilizer index is used, and urea is shown for comparison) |
 | BLS PPI nitrogenous fertilizer, plastic packaging film, bottles | Closer to the inputs bought | Alternative |
 | BLS PPI industrial electric power (WPU0543) | US electricity prices | Alternative, for a US electricity series alongside the EU one |
 | Eurostat services producer prices, water transport (sts_sepp_q, H50) | A European freight measure | Quarterly, 3 to 6 months late, includes passengers |

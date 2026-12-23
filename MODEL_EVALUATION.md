@@ -1,6 +1,6 @@
 # Tare model evaluation
 
-Model 2.0.0 · data to October 2026 (reference month) · reviewed 23 December 2026
+Model 2.1.0 · data to October 2026 (reference month) · reviewed 23 December 2026
 Marco Zaccaria Di Fraia, research director, Prismatic Labs; Claude Code as research lead.
 
 ## Summary
@@ -25,7 +25,7 @@ python3 validation/validate.py               # producer price validation; needs 
 python3 -I calibration/io/bea_io_shares.py   # rebuild the measured shares from BEA's files
 ```
 
-`validation/evaluation.json`, `validation/results.json` and `calibration/io/*.csv` hold every number quoted here. Figures describe the build of the data retrieved on 21 December 2026 (23 December for electricity).
+`validation/evaluation.json`, `validation/results.json` and `calibration/io/*.csv` hold every number quoted here. Figures describe the build of the data retrieved on 21 December 2026 (23 December for electricity and the fertilizer index).
 
 ## 1. What the model computes
 
@@ -95,10 +95,11 @@ February 2026 is the month the disruption began, on 28 February, and so contains
 | Brent | +74.8% | +86.1% | +92.7% | +79.3% |
 | European gas | +153.6% | +142.3% | +170.1% | +138.3% |
 | EU electricity | +26.4% | +22.2% | +23.7% | +24.5% |
-| Urea | −11.0% | +1.1% | +3.5% | −0.6% |
+| Fertilizer index | +2.2% | +8.9% | +8.6% | +6.8% |
+| Urea (comparison) | −11.0% | +1.1% | +3.5% | −0.6% |
 | Plastics resin PPI | +8.5% | +10.3% | +9.9% | +6.3% |
 
-Against the 2025 mean, the median weighted input change is +41.2% instead of +39.8%, and median full pass-through 2.8% either way (`against_the_2025_mean` in `validation/evaluation.json`, computed from all 12 months of 2025 in the store). Urea was unusually high in February 2026, so the February baseline makes fertilizer look cheaper now than any other baseline would. The page states its baseline and shows a year of history before it, so readers can see this. The Red Sea baseline, November 2023, is the month of the first attack on shipping (19 November) and already contains some of the shock.
+Against the 2025 mean, the median weighted input change is +42.1% instead of +42.2%, and median full pass-through 2.9% either way (`against_the_2025_mean` in `validation/evaluation.json`, computed from all 12 months of 2025 in the store); with urea the two baselines give +41.2% and +39.8%. Urea was unusually high in February 2026, so the February baseline makes it look cheaper now than any other baseline would; the fertilizer index is less sensitive to that choice. The page states its baseline and shows a year of history before it, so readers can see this. The Red Sea baseline, November 2023, is the month of the first attack on shipping (19 November) and already contains some of the shock.
 
 ## 6. Proxy suitability
 
@@ -106,16 +107,17 @@ Sensitivities are for October 2026, from `validation/evaluation.json`:
 
 | Choice | Median weighted input change | Median full pass-through | Largest contribution |
 |---|---:|---:|---|
-| As published | +39.8% | 2.8% | oil for 59 foods |
-| Electricity priced by TTF gas, as in the first draft | +83.2% | 6.1% | electricity for 55, oil for 4 |
-| Electricity price unchanged | +30.1% | 2.3% | oil for 59 |
-| Crude oil and gas extraction (211000) priced by TTF instead of Brent | +41.9% | 3.0% | oil for 54, gas for 5 |
-| Plastics products instead of resin held outside the chain | +35.5% | 2.9% | oil for 57, plastics for 2 |
+| As published | +42.2% | 2.9% | oil for 59 foods |
+| Fertilizer priced by Middle East urea, as in version 2.0 (the page's comparison) | +39.8% | 2.8% | oil for 59 |
+| Electricity priced by TTF gas, as in the first draft | +84.4% | 6.3% | electricity for 55, oil for 4 |
+| Electricity price unchanged | +32.0% | 2.4% | oil for 59 |
+| Crude oil and gas extraction (211000) priced by TTF instead of Brent | +44.2% | 3.1% | oil for 54, gas for 5 |
+| Plastics products instead of resin held outside the chain | +37.7% | 3.0% | oil for 57, plastics for 2 |
 
 - **Brent for oil products.** FRED's daily Brent agrees with the World Bank's monthly Brent to within 2.6% over the last 12 months (cross-check in `data/health.json`). But diesel rose further than crude: EU diesel before tax (EC Weekly Oil Bulletin) and EIA ultra-low-sulphur diesel rose 62% to 68% from February to November, against 35% for Brent over the same months. The fuel contribution is therefore probably understated.
 - **European gas (TTF) for gas.** The gas category is now only gas bought through distribution networks (BEA 221200), a small share for every food (0.2 to 0.8 points). TTF is a European price: from February to November, LNG Japan rose 47% and US Henry Hub fell 19%, against 152% for TTF. Crude oil and natural gas bought directly (211000) sit with oil products and are priced by Brent; pricing them by TTF raises the median by 2.0 points and sugar by 7.1.
 - **EU electricity for electricity.** The first draft put electricity (BEA 221100) inside the gas category, where it made up 65% to 92% of that category's share, and priced it with TTF. That treated every food industry's whole power bill as moving with spot gas, and it made gas the largest contributor for every food. Electricity is now its own category, priced by Eurostat's index of EU producer prices for electricity, gas and steam supply (D35, domestic market), which rose 26.4% from February to October. Two of its limits are stated on the method page: it covers distribution and generation costs that do not follow fuel prices at all, and it is a European price applied to a US cost structure. US industrial power prices rose about 2% from February to November (BLS WPU0543, 311.307 to 317.785, November provisional). Eurostat publishes about six weeks after the month, so the reference month is October, not November, until the November figure appears.
-- **Urea for all fertilizer.** DAP, potash and the World Bank fertilizer index moved differently. Urea is the nitrogen benchmark.
+- **The World Bank fertilizer index for fertilizer.** It combines nitrogen (41.3%), phosphate (21.7%), potash (20.1%) and phosphate rock (16.9%) export prices, weighted by developing countries' exports in 2002 to 2004, so it is a world price with old weights rather than what US farms pay. Version 2.0 used Middle East urea, the nitrogen fertilizer shipped through the strait. In spring 2026 urea rose much further than other fertilizers (+82% in April against +16% for DAP and +44% for the index), and since June it has been below February while DAP stayed about 25% above it. Priced by urea, fertilizer was the largest single contribution for 18 foods from March to May, a result that rested on one fertilizer. The page keeps urea as a comparison: in October it moves the median input change by 2.3 points (the largest difference is 6.2 points, for quinoa), and the two orders of foods correlate at 0.99. The US producer price index for nitrogenous fertilizer rose 4% to 26% from March to May and 7% by November.
 - **US plastics resin PPI for plastics resin.** The input held outside the chain is now resin (325211), the product the index measures; plastics packaging is made inside the chain, so converters' labour and margins are no longer priced as resin. The index is provisional for four months. Eurostat C2016 and C2222 are EU alternatives.
 - **US deep sea freight PPI for Red Sea freight.** It covers what US carriers earn on many routes. It is not an Asia to Europe container rate. Drewry and Freightos publish those, but their terms do not allow automated republication.
 
@@ -125,8 +127,8 @@ Sensitivities are for October 2026, from `validation/evaluation.json`:
 
 | Comparison | Mean absolute difference in the input change | Largest | Rank correlation with measured weights |
 |---|---:|---|---:|
-| Version 1 ranks (3, 2, 1) instead of measured shares | 25.7 points | beer, 81.7 | 0.14 |
-| Equal weights across the five categories | 12.1 points | coffee, 26.3 | undefined: every food gets the same value |
+| Version 1 ranks (3, 2, 1) instead of measured shares | 26.8 points | beer, 82.0 | 0.18 |
+| Equal weights across the five categories | 11.7 points | coffee, 28.0 | undefined: every food gets the same value |
 
 The brief's figure for version 1 reproduces exactly: with Brent at its 15 December daily price and equal weights over each food's listed drivers, the Hormuz input change moves by 12.59 points on average and by 39.92 for tomatoes. The weighting is not a detail: it moves a food's figure by more than most of the differences between foods.
 
@@ -142,9 +144,9 @@ The input-output calculation stops at the first purchase of an input held outsid
 
 ## 10. Ranking stability
 
-- **Over time.** The ranking of foods by input change in June to September 2026 correlates 0.80 to 1.00 with October. In March to May it correlates −0.26 to −0.31. In those months urea was 54% to 82% above February and Brent 46% to 66%, so foods with large fertilizer shares ranked highest (fertilizer made the largest contribution for 18 foods); by October urea was 11% below February and oil was the largest contribution for every food. A food's rank depends on which input happens to be moving.
-- **Largest contribution by month.** March and April: oil for 41 foods, fertilizer for 18. May: oil 40, fertilizer 18, plastics resin 1. June: oil 56, plastics resin 3. July: oil 38, fertilizer 16, plastics resin 3, gas 2. August: oil 58, plastics resin 1. September and October: oil for all 59.
-- **Across parameter sets.** Measured and version 1 shares rank foods at −0.44. Measured and version 1 weights rank input changes at 0.14.
+- **Over time.** The ranking of foods by input change in July to September 2026 correlates 0.97 to 1.00 with October, and June 0.70. In March to May it correlates between −0.14 and +0.23. In those months the fertilizer index was 26% to 44% above February and Brent 46% to 66%, so foods with large fertilizer shares ranked higher than they do now; by October the index was 2% above February and oil was the largest contribution for every food. With urea, which was 54% to 82% above February in those months, the same correlations were −0.26 to −0.31. A food's rank depends on which input happens to be moving.
+- **Largest contribution by month.** March and April: oil for all 59 foods. May: oil 50, fertilizer 8, plastics resin 1. June: oil 56, plastics resin 3. July: oil 54, plastics resin 3, gas 2. August: oil 58, plastics resin 1. September and October: oil for all 59. With urea, fertilizer led for 18 foods in March, April and May and, as a fall, for 16 in July.
+- **Across parameter sets.** Measured and version 1 shares rank foods at −0.44. Measured and version 1 weights rank input changes at 0.18.
 - **Ties.** 50 of the 59 foods share an industry figure with at least one other food (24 industries in all), so the share cannot separate, for example, beef from lamb or cod from shrimp. The monthly reports name tied foods together ("canned sardines and 4 other foods").
 
 ## 11. Missing data and historical comparability
@@ -162,7 +164,7 @@ Tare shows no confidence intervals and implies none.
 
 ## 13. Scenarios
 
-The escalated and full-closure scenarios replace the reference month's oil, gas and urea prices with assumed ones; where an assumed price is below the reference month's, the reference price is kept. Electricity and plastics resin stay at their reference-month prices, so the scenarios understate how far electricity would move if gas rose that far. Medians across foods: input change +79.4% and +108.4%, full pass-through arithmetic 5.0% and 7.0%. These are assumptions about prices, not forecasts, and the shares do not change between scenarios.
+The escalated and full-closure scenarios replace the reference month's oil, gas and fertilizer prices with assumed ones; where an assumed price is below the reference month's, the reference price is kept. The fertilizer index takes its April 2026 level (208.7) and its April 2022 record (293.7), the same months as the urea prices ($857 and $925). Electricity and plastics resin stay at their reference-month prices, so the scenarios understate how far electricity would move if gas rose that far. Medians across foods: input change +68.6% and +111.2%, full pass-through arithmetic 4.6% and 7.1% (with urea +79.4% and +108.4%, 5.0% and 7.0%). Against February 2026, urea's April 2026 price is +82% and the index's +44%, while their April 2022 records are +96% and +103%, so urea gives the higher escalated figure and the index the higher full-closure one. These are assumptions about prices, not forecasts, and the shares do not change between scenarios.
 
 ## 14. Basket and swaps
 
@@ -176,18 +178,20 @@ Full method and tables: `validation/README.md`. Series-level results, one vote p
 
 | Episode | Outcomes | Realised mean | Full pass-through, measured shares | Full pass-through, version 1 | Error, measured | Error, no change |
 |---|---|---:|---:|---:|---:|---:|
-| 2021-01 to 2023-06 | EU PPI, 22 series | +34.2% | 3.3 points | 11.1 points | 30.9 | 34.2 |
-| 2021-01 to 2023-06 | US PPI, 29 series | +26.4% | 3.4 points | 10.9 points | 23.1 | 26.4 |
-| 2026-02 to 2026-10 | EU PPI, 22 series | +0.2% | 2.8 points | 27.2 points | 2.7 | 1.2 |
-| 2026-02 to 2026-10 | US PPI, 29 series | −0.1% | 3.0 points | 26.2 points | 6.3 | 6.1 |
+| 2021-01 to 2023-06 | EU PPI, 22 series | +34.2% | 3.8 points | 11.1 points | 30.4 | 34.2 |
+| 2021-01 to 2023-06 | US PPI, 29 series | +26.4% | 4.0 points | 10.9 points | 22.5 | 26.4 |
+| 2026-02 to 2026-10 | EU PPI, 22 series | +0.2% | 3.0 points | 27.2 points | 2.9 | 1.2 |
+| 2026-02 to 2026-10 | US PPI, 29 series | −0.1% | 3.2 points | 26.2 points | 6.3 | 6.1 |
 
-**Rank comparisons.** Across all 576 event-window rank correlations (three outcome sets, two episodes, four lags, food and series level, all and good-match foods, every non-constant scheme), 19 reached nominal p < 0.05 with a negative sign and 6 with a positive sign; the smallest p is 0.002 and none survives a Bonferroni correction (threshold 0.00009). These comparisons are heavily dependent: foods share outcome series, lags overlap, and in 2026 the input windows for lags of 6 and 12 months lie mostly before the crisis began. Counting each price series once and leaving those lags out, none of the 204 remaining comparisons reached p < 0.05 (smallest 0.07). With 22 or 29 independent series, a correlation needs to exceed about 0.42 or 0.37 to reach significance, so weaker associations would go undetected. Numerical ties are restored before ranking, and benchmarks that give every food the same prediction (no change, the cross-food mean) are excluded.
+The measured shares are priced as on the site, with the fertilizer index; the version 1 shares with urea, as version 1 priced them. With urea, the measured shares give 3.3, 3.4, 2.8 and 3.0 points and errors of 30.9, 23.1, 2.7 and 6.3.
 
-**Measured weights over time.** A distributed-lag regression of each series on its food's input index, fitted on 2010 to 2020, was scored on 2021 to 2024 and 2026. This explains history conditionally: it uses the same month's input change and revised prices, so it is not a forecast made with the information available at the time. Every model is scored on the same months, January to October 2026 (the last month with EU electricity). With measured weights, the median monthly error over series in 2026 was 0.381 in the EU against 0.325 for no change, and 0.900 in the US against 0.927 (better for 13 of 29 series). The cumulative error over 2026 was 1.317 against 1.311 (EU) and 3.391 against 3.750 (US, better for 14 of 29 series), and Brent alone did better than either in both (1.079 and 2.224). In 2021 to 2024 the measured-weight model had the lowest median monthly error of all the US models (0.998, against 1.162 for no change and 1.021 for an autoregression); in the EU the autoregression did best (0.661, against 0.731). The event-window test averages each series' predictions before computing the error; the time-series test averages the errors of each food's model, so the two answer slightly different questions.
+**Rank comparisons.** Across all 672 event-window rank correlations (three outcome sets, two episodes, four lags, food and series level, all and good-match foods, every non-constant scheme and robustness row), 19 reached nominal p < 0.05 with a negative sign and 9 with a positive sign; the smallest p is 0.001 and none survives a Bonferroni correction (threshold 0.00007). These comparisons are heavily dependent: foods share outcome series, lags overlap, and in 2026 the input windows for lags of 6 and 12 months lie mostly before the crisis began. Counting each price series once and leaving those lags out, none of the 238 remaining comparisons reached p < 0.05 (smallest 0.07). With 22 or 29 independent series, a correlation needs to exceed about 0.42 or 0.37 to reach significance, so weaker associations would go undetected. Numerical ties are restored before ranking, and benchmarks that give every food the same prediction (no change, the cross-food mean) are excluded.
 
-**Measured weights in the cross-section.** Long-run sensitivities estimated with the measured weights have medians of 0.047 (EU) and 0.111 (US), against median measured shares of 0.069 and 0.073. At series level they rank like the measured shares at Spearman +0.17 (p = 0.45, 22 series, EU) and +0.28 (p = 0.14, 29 series, US). At food level the US figure is +0.46 (p < 0.001, 57 foods), but foods that share an outcome series are not independent, so this overstates the evidence. Part of any such correlation can come from the weights changing the variance of the regressor rather than from pass-through. Sensitivities estimated with the version 1 weights rank like the version 1 shares at +0.06 (EU, p = 0.78) and +0.15 (US, p = 0.43), with medians of 0.029 and 0.059, an order of magnitude below those shares.
+**Measured weights over time.** A distributed-lag regression of each series on its food's input index, fitted on 2010 to 2020, was scored on 2021 to 2024 and 2026. This explains history conditionally: it uses the same month's input change and revised prices, so it is not a forecast made with the information available at the time. Every model is scored on the same months, January to October 2026 (the last month with EU electricity). With measured weights, the median monthly error over series in 2026 was 0.388 in the EU against 0.325 for no change, and 0.899 in the US against 0.927 (better for 13 of 29 series). The cumulative error over 2026 was 1.354 against 1.311 (EU) and 2.325 against 3.750 (US, better for 15 of 29 series), and Brent alone did better than either in both (1.079 and 2.224). With urea as the fertilizer price, the 2026 cumulative errors were 1.317 (EU) and 3.391 (US): the index brings the US model much closer to Brent alone, and changes little in the EU. In 2021 to 2024 the measured-weight model had the lowest median monthly error of all the US models (0.999, against 1.162 for no change and 1.021 for an autoregression); in the EU the autoregression did best (0.661, against 0.730). The event-window test averages each series' predictions before computing the error; the time-series test averages the errors of each food's model, so the two answer slightly different questions.
 
-**Farm-gate prices.** For EU farm-gate prices, full pass-through with the measured shares came slightly closer than no change at every lag in 2026 (errors 9.7 to 9.9 against 10.1), with only three quarters of data.
+**Measured weights in the cross-section.** Long-run sensitivities estimated with the measured weights have medians of 0.055 (EU) and 0.119 (US), against median measured shares of 0.069 and 0.073. At series level they rank like the measured shares at Spearman +0.19 (p = 0.40, 22 series, EU) and +0.28 (p = 0.15, 29 series, US). At food level the US figure is +0.37 (p = 0.004, 57 foods), but foods that share an outcome series are not independent, so this overstates the evidence. Part of any such correlation can come from the weights changing the variance of the regressor rather than from pass-through. Sensitivities estimated with the version 1 weights rank like the version 1 shares at +0.06 (EU, p = 0.78) and +0.15 (US, p = 0.43), with medians of 0.029 and 0.059, an order of magnitude below those shares.
+
+**Farm-gate prices.** For EU farm-gate prices, full pass-through with the measured shares came slightly closer than no change at every lag in 2026 (errors 9.8 to 10.0 against 10.1), with only three quarters of data.
 
 These tests have limited power, the outcomes move with crops, wages, margins and currency as well as energy, lag 0 uses prices from the period being explained, and the 2021 to 2023 episode was known when both the version 1 shares and the measured method's proxies were chosen. Neither episode provides convincing evidence that the shares reliably rank later food producer price changes, and the results depend on the specification. The validation gives no robust basis for reading full pass-through arithmetic as a food price forecast.
 

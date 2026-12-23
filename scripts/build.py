@@ -37,14 +37,18 @@ from typing import Any
 
 import observations as obs
 import report
-from tare_model import (CATEGORY_SERIES, CHANGE_DECIMALS, DATA_DIR, MODEL_VERSION, contributions, cost_push,
-                        input_change, load_config, pct_change, write_json)
+from tare_model import (CATEGORY_SERIES, CHANGE_DECIMALS, DATA_DIR, FERTILIZER_SERIES, MODEL_VERSION,
+                        category_series, contributions, cost_push, input_change, load_config, pct_change, write_json)
 
+# series: every price the page shows. model: the prices its default figures use, which set the
+# reference month. Urea is shown on the Hormuz page as a comparison for the fertilizer index.
 CRISES = {
-    "hormuz": {"page": "foods.json", "series": ["brent", "gas", "electricity", "urea", "plastics"]},
-    "red-sea": {"page": "red-sea.json", "series": ["ocean_freight"]},
+    "hormuz": {"page": "foods.json", "series": ["brent", "gas", "electricity", "fertilizer_index", "urea", "plastics"],
+               "model": list(CATEGORY_SERIES.values())},
+    "red-sea": {"page": "red-sea.json", "series": ["ocean_freight"], "model": ["ocean_freight"]},
 }
-SERIES_CATEGORY = {v: k for k, v in CATEGORY_SERIES.items()}
+# The fertilizer options other than the default, each published as changes_<option> on the Hormuz page.
+COMPARISONS = [k for k in FERTILIZER_SERIES if FERTILIZER_SERIES[k] != CATEGORY_SERIES["fertilizer"]]
 # Paths that belong to the version 1 archive. The build must never write here.
 PAGE_NAMES = {"hormuz": "Hormuz", "red-sea": "Red Sea"}
 V1_PATHS = ("history/", "red-sea-history/", "history-summary.json", "red-sea-history-summary.json", "gaps.json")
@@ -120,20 +124,22 @@ def build_crisis(name: str, store: dict, specs: dict, today: date) -> dict[str, 
         series[k]["change_pct"] = [None if v is None else round(pct_change(v, base[k]), CHANGE_DECIMALS)
                                    for v in series[k]["value"]]
 
-    # The reference month is the latest month in which every input has a complete observation.
-    ref_i = max((i for i in range(len(months)) if all(complete(series[k]["status"][i]) for k in keys)), default=None)
+    # The reference month is the latest month in which every input of the default model is complete.
+    model = CRISES[name]["model"]
+    ref_i = max((i for i in range(len(months)) if all(complete(series[k]["status"][i]) for k in model)), default=None)
     if ref_i is None or ref_i <= i0:
         raise BuildError(f"{name}: no complete month after the baseline")
     reference = months[ref_i]
-    return {"name": name, "config": config, "keys": keys, "months": months, "series": series, "base": base,
-            "baseline_month": base_month, "reference_month": reference, "ref_i": ref_i}
+    return {"name": name, "config": config, "keys": keys, "model_keys": model, "months": months, "series": series,
+            "base": base, "baseline_month": base_month, "reference_month": reference, "ref_i": ref_i}
 
 
-def category_row(c: dict, i: int) -> dict[str, float | None]:
-    """Changes per input category for month index i. A month in which any input is not
-    complete gives None for that input, so no food figure is computed from partial data."""
-    return {SERIES_CATEGORY[k]: c["series"][k]["change_pct"][i] if complete(c["series"][k]["status"][i]) else None
-            for k in c["keys"] if k in SERIES_CATEGORY}
+def category_row(c: dict, i: int, fertilizer: str = "index") -> dict[str, float | None]:
+    """Changes per input category for month index i, with fertilizer priced by the chosen option.
+    A month in which any input is not complete gives None for that input, so no food figure is
+    computed from partial data."""
+    return {cat: c["series"][k]["change_pct"][i] if complete(c["series"][k]["status"][i]) else None
+            for cat, k in category_series(fertilizer).items()}
 
 
 def input_record(key: str, c: dict, specs: dict, store: dict, health: dict, today: date) -> dict[str, Any]:
@@ -145,8 +151,10 @@ def input_record(key: str, c: dict, specs: dict, store: dict, health: dict, toda
         "source": f"{spec['publisher']}, via {spec['via']}" if spec.get("via") else spec["publisher"],
         "publisher": spec["publisher"], "series_id": spec["series_id"], "url": spec["url"],
         "geography": spec["geography"], "proxy_for": spec["proxy_for"],
-        "baseline": round(c["base"][key], 2), "latest": round(s["value"][i], 2), "latest_period": c["months"][i],
-        "change_pct": s["change_pct"][i], "provisional": s["status"][i] == "provisional",
+        # A comparison series (urea) can lack the reference month; it then shows no latest value.
+        "baseline": round(c["base"][key], 2), "latest": None if s["value"][i] is None else round(s["value"][i], 2),
+        "latest_period": c["months"][i], "change_pct": s["change_pct"][i] if complete(s["status"][i]) else None,
+        "provisional": s["status"][i] == "provisional",
         "observed_through": obs.latest(entry)[0],
         "valid_through": obs.valid_through(spec, obs.latest(entry)[0]),
         "status": entry.get("status"), "retrieved_at": entry.get("retrieved_at"),
@@ -166,17 +174,26 @@ def input_record(key: str, c: dict, specs: dict, store: dict, health: dict, toda
 def page_data(c: dict, specs: dict, store: dict, health: dict, today: date, built_at: str) -> dict[str, Any]:
     config = c["config"]
     inputs = [input_record(k, c, specs, store, health, today) for k in c["keys"]]
-    reference = {i["key"]: c["series"][i["key"]]["value"][c["ref_i"]] for i in inputs}
-    changes, scenarios = {}, {}
+    ref_i = c["ref_i"]
+    reference = {k: c["series"][k]["value"][ref_i] if complete(c["series"][k]["status"][ref_i]) else None
+                 for k in c["keys"]}
+    changes, scenarios, comparisons = {}, {}, {}
     if c["name"] == "hormuz":
-        changes["current"] = category_row(c, c["ref_i"])
+        # A scenario meant to be worse than now never uses a price below the reference month.
+        assumed = {key: {k: None if reference[k] is None else max(reference[k], sc[k]) if k in sc else reference[k]
+                         for k in c["keys"]} for key, sc in config.get("scenarios", {}).items()}
+        for option in ["index"] + COMPARISONS:
+            out = {"current": category_row(c, ref_i, option)}
+            for key, prices in assumed.items():
+                out[key] = {cat: None if prices[k] is None else round(pct_change(prices[k], c["base"][k]), CHANGE_DECIMALS)
+                            for cat, k in category_series(option).items()}
+            if option == "index":
+                changes = out
+            else:
+                comparisons[f"changes_{option}"] = out
         for key, sc in config.get("scenarios", {}).items():
-            # A scenario meant to be worse than now never uses a price below the reference month.
-            assumed = {k: max(reference[k], sc[k]) if k in sc else reference[k] for k in c["keys"]}
-            changes[key] = {SERIES_CATEGORY[k]: round(pct_change(v, c["base"][k]), CHANGE_DECIMALS)
-                            for k, v in assumed.items()}
             scenarios[key] = {"label": sc["label"], "basis": sc["basis"],
-                              "assumed": {k: round(v, 2) for k, v in assumed.items()}}
+                              "assumed": {k: None if v is None else round(v, 2) for k, v in assumed[key].items()}}
     else:
         changes["current"] = {"freight": c["series"]["ocean_freight"]["change_pct"][c["ref_i"]]}
     retrieved = [store["series"][k].get("retrieved_at") for k in c["keys"] if store["series"][k].get("retrieved_at")]
@@ -190,6 +207,7 @@ def page_data(c: dict, specs: dict, store: dict, health: dict, today: date, buil
         "share_uncertainty_pct": config["share_uncertainty_pct"],
         "inputs": inputs,
         "changes": changes,
+        **comparisons,
         "scenarios": scenarios,
         "stale_sources": [i["key"] for i in inputs if i["stale"]],
         "overdue_sources": [i["key"] for i in inputs if i["overdue"]],
@@ -246,25 +264,31 @@ def downloads(built: dict[str, dict], store: dict, specs: dict, revisions: list[
     c = built["hormuz"]
     rows = []
     cats = list(CATEGORY_SERIES)
+    r4 = lambda v: None if v is None else round(v, 4)  # noqa: E731
     for i, m in enumerate(c["months"]):
-        row = category_row(c, i)
+        row, alt = category_row(c, i), category_row(c, i, "urea")
         for food in c["config"]["foods"]:
-            parts = contributions(food, row)
+            parts, alt_parts = contributions(food, row), contributions(food, alt)
             total = None if parts is None else round(sum(parts.values()), 4)
-            push = cost_push(food, row)
-            rows.append([m, food["id"], food["name"], total, None if push is None else round(push, 4)] +
-                        [None if parts is None or cat not in parts else round(parts[cat], 4) for cat in cats] +
+            alt_total = None if alt_parts is None else round(sum(alt_parts.values()), 4)
+            rows.append([m, food["id"], food["name"], total, r4(cost_push(food, row))] +
+                        [None if parts is None else round(parts[cat], 4) for cat in cats] +
+                        [alt_total, r4(cost_push(food, alt)), None if alt_parts is None else round(alt_parts["fertilizer"], 4)] +
                         ["complete" if parts is not None else "incomplete", MODEL_VERSION])
     files["hormuz-foods-monthly.csv"] = (
         "Weighted input change for each food and month, reconstructed with the current model "
         f"(version {MODEL_VERSION}), against {c['baseline_month']}, and the contribution of each input category in "
-        "percentage points; before rounding, the contributions add up to the total. Months in which any input is "
-        "partial or missing are left empty (status incomplete). full_pass_through_pct is the measured cost share "
-        "(2017 US cost structure) times that change: what the inputs alone would add to the producer price if "
-        "every cost were passed on in full and nothing else changed. Neither column is a food price or a "
-        "forecast, and every month is a reconstruction with the current model.",
+        "percentage points; before rounding, the contributions add up to the total. Fertilizer is priced with the "
+        "World Bank fertilizer index. The three columns that end in _urea repeat the total, the full pass-through and "
+        "the fertilizer contribution with Middle East urea as the fertilizer price instead. Months in which any input "
+        "is partial or missing are left empty; status refers to the index columns. full_pass_through_pct is the "
+        "measured cost share (2017 US cost structure) times that change: what the inputs alone would add to the "
+        "producer price if every cost were passed on in full and nothing else changed. No column is a food price or "
+        "a forecast, and every month is a reconstruction with the current model.",
         csv_text(["month", "food_id", "food", "weighted_input_change_pct", "full_pass_through_pct"] +
-                 [f"contribution_{cat}_pp" for cat in cats] + ["status", "model_version"], rows))
+                 [f"contribution_{cat}_pp" for cat in cats] +
+                 ["weighted_input_change_urea_pct", "full_pass_through_urea_pct", "contribution_fertilizer_urea_pp"] +
+                 ["status", "model_version"], rows))
     hz, rs = built["hormuz"]["config"], built["red-sea"]["config"]
     red = {f["id"]: f for f in rs["foods"]}
     rows = []
@@ -379,8 +403,13 @@ def check_outputs(built: dict, pages: dict) -> None:
                 raise BuildError(f"{name}: {item['key']} is not zero in the baseline month")
         if name == "hormuz":
             for food in page["foods"]:
-                if input_change(food, page["changes"]["current"]) is None:
-                    raise BuildError(f"hormuz: {food['id']} has no input change for the reference month")
+                for scenario, changes in page["changes"].items():
+                    if input_change(food, changes) is None:
+                        raise BuildError(f"hormuz: {food['id']} has no input change for {scenario}")
+            # A comparison may lack the reference month (the page then shows none), but never a scenario key.
+            for option in COMPARISONS:
+                if set(page[f"changes_{option}"]) != set(page["changes"]):
+                    raise BuildError(f"hormuz: changes_{option} does not cover the same scenarios as changes")
 
 
 def summary_markdown(health: dict) -> str:

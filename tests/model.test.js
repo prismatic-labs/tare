@@ -115,7 +115,8 @@ test('a multiplier of 1 leaves an assumed share unchanged and higher ones raise 
 
 test('contributions add up to the input change, and full pass-through is share times change', () => {
   const d = DATA.hormuz;
-  for (const [name, changes] of Object.entries(d.changes)) for (const f of d.foods) {
+  const all = [...Object.entries(d.changes), ...Object.entries(d.changes_urea).map(([k, v]) => [`${k} with urea`, v])];
+  for (const [name, changes] of all) for (const f of d.foods) {
     const parts = T.contributions(f, changes);
     const total = T.inputChange(f, changes);
     assert.ok(close(Object.values(parts).reduce((a, b) => a + b, 0), total), `${name} ${f.id}`);
@@ -127,34 +128,58 @@ test('a missing input price gives no figure rather than a partial one', () => {
   const food = CONFIG.hormuz.foods[0];
   assert.strictEqual(T.inputChange(food, { fuel: 10, gas: 10, fertilizer: 10 }), null);
   assert.strictEqual(T.costPush(food, { fuel: 10, gas: 10, fertilizer: 10 }), null);
-  assert.strictEqual(T.monthlyInputChange(food, { brent: 20, gas: 0, electricity: 5, urea: null, plastics: 1 }), null);
-  assert.strictEqual(T.monthlyInputChange(food, { brent: 20, gas: 0, urea: 3, plastics: 1 }), null);  // no electricity
-  assert.ok(T.monthlyInputChange(food, { brent: 20, gas: 0, electricity: 5, urea: 3, plastics: 1 }) > 0);
+  assert.strictEqual(T.monthlyInputChange(food, { brent: 20, gas: 0, electricity: 5, fertilizer_index: null, plastics: 1 }), null);
+  assert.strictEqual(T.monthlyInputChange(food, { brent: 20, gas: 0, fertilizer_index: 3, plastics: 1 }), null);  // no electricity
+  assert.ok(T.monthlyInputChange(food, { brent: 20, gas: 0, electricity: 5, fertilizer_index: 3, plastics: 1 }) > 0);
+  // Urea is used only when it is chosen: a month with urea but no index has no default figure.
+  const row = { brent: 20, gas: 0, electricity: 5, urea: 3, plastics: 1 };
+  assert.strictEqual(T.monthlyInputChange(food, row), null);
+  assert.ok(T.monthlyInputChange(food, row, 'urea') > 0);
   const ranked = { drivers: [{ category: 'fuel', importance: 3 }, { category: 'gas', importance: 1 }] };
   assert.strictEqual(T.monthlyInputChange(ranked, { brent: 20, gas: 0 }), 15);
 });
 
-test('scenarios are never milder than the reference month for any food', () => {
+test('scenarios are never milder than the reference month for any food, with either fertilizer price', () => {
   const d = DATA.hormuz;
-  for (const f of d.foods) {
-    const now = T.inputChange(f, d.changes.current);
-    assert.ok(T.inputChange(f, d.changes.escalated) >= now - 1e-9, f.id);
-    assert.ok(T.inputChange(f, d.changes.full_closure) >= T.inputChange(f, d.changes.escalated) - 1e-9, f.id);
+  for (const changes of [d.changes, d.changes_urea]) for (const f of d.foods) {
+    const now = T.inputChange(f, changes.current);
+    assert.ok(T.inputChange(f, changes.escalated) >= now - 1e-9, f.id);
+    assert.ok(T.inputChange(f, changes.full_closure) >= T.inputChange(f, changes.escalated) - 1e-9, f.id);
   }
+});
+
+test('the two fertilizer prices differ only in the fertilizer category', () => {
+  const d = DATA.hormuz;
+  assert.deepStrictEqual(Object.keys(d.changes_urea), Object.keys(d.changes));
+  for (const s of Object.keys(d.changes)) for (const k of Object.keys(d.changes[s])) {
+    if (k !== 'fertilizer') assert.strictEqual(d.changes_urea[s][k], d.changes[s][k], `${s} ${k}`);
+  }
+  const h = require('../data/monthly/hormuz.json');
+  const i = h.months.indexOf(d.reference_month);
+  assert.strictEqual(d.changes.current.fertilizer, h.inputs.fertilizer_index.change_pct[i]);
+  assert.strictEqual(d.changes_urea.current.fertilizer, h.inputs.urea.change_pct[i]);
+  assert.deepStrictEqual(T.categorySeries('urea'), { ...T.categorySeries(), fertilizer: 'urea' });
+  assert.deepStrictEqual(T.categorySeries('anything else'), T.categorySeries());
 });
 
 test('shared country, scenario and food survive a round trip', () => {
   for (const d of Object.values(DATA)) {
-    for (const country of d.countries) for (const scenario of Object.keys(d.changes)) {
-      const url = new URL(T.viewUrl('https://example.org/tare/', country, scenario, 'chicken'));
-      assert.deepEqual(T.viewParams(d, url.search), { country, scenario });
+    const options = d.changes_urea ? ['index', 'urea'] : ['index'];
+    for (const country of d.countries) for (const scenario of Object.keys(d.changes)) for (const fertilizer of options) {
+      const url = new URL(T.viewUrl('https://example.org/tare/', country, scenario, 'chicken', fertilizer));
+      assert.deepEqual(T.viewParams(d, url.search), { country, scenario, fertilizer });
       assert.equal(url.hash, '#chicken');
+      assert.equal(url.searchParams.has('fertilizer'), fertilizer !== 'index');
     }
-    assert.deepEqual(T.viewParams(d, '?country=ZZ&scenario=constructor'), { country: undefined, scenario: 'current' });
+    assert.deepEqual(T.viewParams(d, '?country=ZZ&scenario=constructor&fertilizer=constructor'),
+      { country: undefined, scenario: 'current', fertilizer: 'index' });
   }
+  // the Red Sea page has no fertilizer comparison, so a shared urea link falls back to the default
+  assert.equal(T.viewParams(DATA['red-sea'], '?fertilizer=urea').fertilizer, 'index');
   // the Hormuz page is the same everywhere, so its links carry no country
-  const url = new URL(T.viewUrl('https://example.org/tare/hormuz.html?country=IT', null, 'escalated', 'rice'));
+  const url = new URL(T.viewUrl('https://example.org/tare/hormuz.html?country=IT&fertilizer=urea', null, 'escalated', 'rice'));
   assert.equal(url.searchParams.has('country'), false);
+  assert.equal(url.searchParams.has('fertilizer'), false);
   assert.equal(url.searchParams.get('scenario'), 'escalated');
 });
 

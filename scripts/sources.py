@@ -12,7 +12,8 @@ Routes, tried in the order config/series.json gives:
   fred_api    FRED API, when FRED_API_KEY is set
   fred_csv    FRED's CSV download (it can hang for scripted clients)
   fred_table  FRED's HTML data table, the last resort for FRED series
-  world_bank  World Bank Pink Sheet monthly workbook
+  world_bank  World Bank Pink Sheet monthly workbook, Monthly Prices sheet
+  world_bank_index  the same workbook, Monthly Indices sheet (the fertilizer index)
   eurostat    Eurostat dissemination API (JSON-stat), one series per request
 
 `provisional` is None when a route cannot say which periods are provisional
@@ -216,15 +217,13 @@ def eurostat(spec: dict) -> Fetched:
 _WORKBOOK: dict[str, object] = {}
 
 
-def world_bank_sheet():
-    """Download the Pink Sheet workbook once per run.
+def world_bank_sheet(name: str = "Monthly Prices"):
+    """Download the Pink Sheet workbook once per run and read one of its sheets.
 
     The file moves to a new address every year, so the link is read from the
     World Bank page instead of being hard-coded.
     """
-    if "sheet" not in _WORKBOOK:
-        import pandas as pd
-
+    if "content" not in _WORKBOOK:
         try:
             page = _get(WB_PAGE, 60)
             match = WB_XLSX.search(page.text)
@@ -233,9 +232,13 @@ def world_bank_sheet():
             book = _get(match.group(0), 120)
         except requests.RequestException as exc:
             raise SourceError(f"World Bank download failed ({type(exc).__name__})") from None
-        _WORKBOOK["sheet"] = pd.read_excel(io.BytesIO(book.content), sheet_name="Monthly Prices", header=None)
+        _WORKBOOK["content"] = book.content
         _WORKBOOK["url"] = match.group(0)
-    return _WORKBOOK["sheet"]
+    if name not in _WORKBOOK:
+        import pandas as pd
+
+        _WORKBOOK[name] = pd.read_excel(io.BytesIO(_WORKBOOK["content"]), sheet_name=name, header=None)
+    return _WORKBOOK[name]
 
 
 def parse_world_bank(sheet, column: str, unit: str | None, start: str) -> Fetched:
@@ -268,6 +271,41 @@ def world_bank(column: str, unit: str | None, start: str) -> Fetched:
     return parse_world_bank(world_bank_sheet(), column, unit, start)
 
 
+def parse_world_bank_index(sheet, heading: str, start: str) -> Fetched:
+    """One column of the Monthly Indices sheet, found by its group heading.
+
+    The headings are spread over several rows (Energy, Agriculture, then Food, and
+    so on), with "**" marking indices that exclude some items, so the column is the
+    one whose heading, without the asterisks, is the given name in any row above the
+    first month. Exactly one column must match.
+    """
+    first = next((i for i in range(len(sheet)) if re.fullmatch(r"\d{4}M\d{2}", str(sheet.iloc[i, 0]).strip())), None)
+    if first is None:
+        raise SourceError("World Bank workbook: no monthly rows in the index sheet")
+    cols = {j for i in range(first) for j, c in enumerate(sheet.iloc[i])
+            if str(c).strip().rstrip("*").strip() == heading}
+    if len(cols) != 1:
+        raise SourceError(f"World Bank workbook: {len(cols)} index columns headed {heading!r}")
+    col = cols.pop()
+    updated = next((str(sheet.iloc[i, 0]) for i in range(first) if "Updated" in str(sheet.iloc[i, 0])), "")
+    rows = []
+    for value in sheet.iloc[first:, [0, col]].itertuples(index=False):
+        m = re.fullmatch(r"(\d{4})M(\d{2})", str(value[0]).strip())
+        if not m or f"{m[1]}-{m[2]}" < start[:7]:
+            continue
+        try:
+            number = float(value[1])
+        except (TypeError, ValueError):
+            continue
+        if number == number:
+            rows.append([f"{m[1]}-{m[2]}", number])
+    return Fetched(rows, "world_bank_index", note=updated.strip())
+
+
+def world_bank_index(heading: str, start: str) -> Fetched:
+    return parse_world_bank_index(world_bank_sheet("Monthly Indices"), heading, start)
+
+
 # Dispatch -----------------------------------------------------------------------
 
 def candidates(key: str, spec: dict, errors: list[str]) -> Iterator[Fetched]:
@@ -277,6 +315,8 @@ def candidates(key: str, spec: dict, errors: list[str]) -> Iterator[Fetched]:
         try:
             if route == "world_bank":
                 result = world_bank(spec["series_id"], spec.get("workbook_unit"), start)
+            elif route == "world_bank_index":
+                result = world_bank_index(spec["series_id"], start)
             elif route == "eurostat":
                 result = eurostat(spec)
             else:

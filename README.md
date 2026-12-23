@@ -30,7 +30,7 @@ Tare does not forecast food prices, and it does not estimate how much of any pri
 | Oil products | Brent crude oil, daily | [US EIA, via FRED](https://fred.stlouisfed.org/series/DCOILBRENTEU) |
 | Gas | Natural gas, Europe (TTF), monthly | [World Bank Pink Sheet](https://www.worldbank.org/en/research/commodity-markets) |
 | Electricity | EU producer price index, electricity, gas and steam supply (D35), monthly | [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/sts_inppd_m/default/table) |
-| Fertilizer | Urea, monthly | [World Bank Pink Sheet](https://www.worldbank.org/en/research/commodity-markets) |
+| Fertilizer | Fertilizer price index (nitrogen, phosphate and potash), monthly; Middle East urea as a comparison readers can switch to | [World Bank Pink Sheet](https://www.worldbank.org/en/research/commodity-markets) |
 | Plastics resin | US producer price index, plastics material and resins, monthly | [US BLS](https://fred.stlouisfed.org/series/PCU325211325211) |
 | Ocean freight | US producer price index, deep sea freight, monthly | [US BLS](https://fred.stlouisfed.org/series/PCU483111483111) |
 | Cost shares | 2017 benchmark input-output accounts, detail level | [US BEA](https://www.bea.gov/industry/input-output-accounts-data) |

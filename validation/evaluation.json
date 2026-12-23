@@ -1,5 +1,5 @@
 {
-  "model_version": "2.0.0",
+  "model_version": "2.1.0",
   "hormuz": {
     "foods": 59,
     "reference_month": "2026-10",
@@ -35,25 +35,25 @@
     "industries": 24,
     "foods_sharing_an_industry_figure": 50,
     "input_change_pct_reference_month": {
-      "min": 24.2,
-      "median": 39.84,
-      "mean": 40.04,
-      "max": 59.58
+      "min": 25.09,
+      "median": 42.19,
+      "mean": 42.61,
+      "max": 59.76
     },
     "weight_sensitivity": {
       "version_1_ranks": {
-        "mean_abs_difference_pp": 25.71,
+        "mean_abs_difference_pp": 26.83,
         "largest": {
           "food": "beer",
-          "difference_pp": 81.66
+          "difference_pp": 81.99
         },
-        "rank_correlation_with_measured": 0.141
+        "rank_correlation_with_measured": 0.176
       },
       "equal_weights": {
-        "mean_abs_difference_pp": 12.13,
+        "mean_abs_difference_pp": 11.73,
         "largest": {
           "food": "coffee",
-          "difference_pp": 26.27
+          "difference_pp": 28.02
         },
         "rank_correlation_with_measured": null
       }
@@ -63,16 +63,14 @@
     },
     "largest_contribution_counts_by_month": {
       "2026-03": {
-        "fertilizer": 18,
-        "fuel": 41
+        "fuel": 59
       },
       "2026-04": {
-        "fertilizer": 18,
-        "fuel": 41
+        "fuel": 59
       },
       "2026-05": {
-        "fertilizer": 18,
-        "fuel": 40,
+        "fertilizer": 8,
+        "fuel": 50,
         "petrochemical": 1
       },
       "2026-06": {
@@ -80,8 +78,7 @@
         "petrochemical": 3
       },
       "2026-07": {
-        "fertilizer": 16,
-        "fuel": 38,
+        "fuel": 54,
         "gas": 2,
         "petrochemical": 3
       },
@@ -103,18 +100,43 @@
       "petrochemical": 5
     },
     "sensitivity": {
-      "electricity_priced_by_ttf": {
+      "fertilizer_priced_by_urea": {
         "input_change_pct": {
-          "min": 43.56,
-          "median": 83.18,
-          "mean": 78.63,
-          "max": 102.45
+          "min": 24.2,
+          "median": 39.84,
+          "mean": 40.04,
+          "max": 59.58
         },
         "full_pass_through_pct": {
-          "min": 3.87,
-          "median": 6.07,
-          "mean": 5.89,
-          "max": 7.68
+          "min": 1.89,
+          "median": 2.79,
+          "mean": 3.04,
+          "max": 5.47
+        },
+        "largest_contribution_counts": {
+          "fuel": 59
+        },
+        "versus_measured": {
+          "mean_abs_difference_pp": 2.57,
+          "largest": {
+            "food": "quinoa",
+            "difference_pp": -6.21
+          },
+          "rank_correlation_with_measured": 0.988
+        }
+      },
+      "electricity_priced_by_ttf": {
+        "input_change_pct": {
+          "min": 49.77,
+          "median": 84.43,
+          "mean": 81.19,
+          "max": 102.63
+        },
+        "full_pass_through_pct": {
+          "min": 4.18,
+          "median": 6.26,
+          "mean": 6.14,
+          "max": 8.39
         },
         "largest_contribution_counts": {
           "electricity": 55,
@@ -126,21 +148,21 @@
             "food": "beer",
             "difference_pp": 57.67
           },
-          "rank_correlation_with_measured": 0.895
+          "rank_correlation_with_measured": 0.873
         }
       },
       "electricity_unchanged": {
         "input_change_pct": {
-          "min": 18.7,
-          "median": 30.08,
-          "mean": 32.03,
-          "max": 50.67
+          "min": 19.59,
+          "median": 32.03,
+          "mean": 34.59,
+          "max": 50.85
         },
         "full_pass_through_pct": {
-          "min": 1.47,
-          "median": 2.32,
-          "mean": 2.45,
-          "max": 5.08
+          "min": 1.54,
+          "median": 2.38,
+          "mean": 2.7,
+          "max": 6.13
         },
         "largest_contribution_counts": {
           "fuel": 59
@@ -151,21 +173,21 @@
             "food": "beer",
             "difference_pp": -11.98
           },
-          "rank_correlation_with_measured": 0.945
+          "rank_correlation_with_measured": 0.927
         }
       },
       "crude_extraction_priced_by_ttf": {
         "input_change_pct": {
-          "min": 25.98,
-          "median": 41.86,
-          "mean": 42.59,
-          "max": 61.49
+          "min": 26.88,
+          "median": 44.2,
+          "mean": 45.15,
+          "max": 61.67
         },
         "full_pass_through_pct": {
-          "min": 2.05,
-          "median": 3.01,
-          "mean": 3.24,
-          "max": 5.8
+          "min": 2.28,
+          "median": 3.12,
+          "mean": 3.5,
+          "max": 6.85
         },
         "largest_contribution_counts": {
           "fuel": 54,
@@ -177,33 +199,33 @@
             "food": "sugar",
             "difference_pp": 7.06
           },
-          "rank_correlation_with_measured": 0.993
+          "rank_correlation_with_measured": 0.99
         }
       },
       "plastics_products_instead_of_resin": {
         "input_change_pct": {
-          "min": 13.48,
-          "median": 35.5,
-          "mean": 35.84,
-          "max": 54.52
+          "min": 13.84,
+          "median": 37.7,
+          "mean": 38.21,
+          "max": 54.68
         },
         "full_pass_through_pct": {
-          "min": 1.91,
-          "median": 2.87,
-          "mean": 3.13,
-          "max": 5.51
+          "min": 2.17,
+          "median": 2.99,
+          "mean": 3.38,
+          "max": 6.56
         },
         "largest_contribution_counts": {
           "fuel": 57,
           "petrochemical": 2
         },
         "versus_measured": {
-          "mean_abs_difference_pp": 4.2,
+          "mean_abs_difference_pp": 4.4,
           "largest": {
             "food": "mayonnaise",
-            "difference_pp": -11.07
+            "difference_pp": -11.45
           },
-          "rank_correlation_with_measured": 0.936
+          "rank_correlation_with_measured": 0.916
         },
         "cost_share_pct": {
           "min": 5.14,
@@ -234,6 +256,12 @@
           "reference_value": 183.8,
           "change_pct": 24.48
         },
+        "fertilizer_index": {
+          "months_in_2025_mean": 12,
+          "mean_2025": 138.7417,
+          "reference_value": 148.2,
+          "change_pct": 6.82
+        },
         "urea": {
           "months_in_2025_mean": 12,
           "mean_2025": 422.6583,
@@ -248,12 +276,24 @@
         }
       },
       "input_change_pct": {
+        "min": 24.05,
+        "median": 42.14,
+        "mean": 43.35,
+        "max": 59.9
+      },
+      "full_pass_through_pct": {
+        "min": 2.12,
+        "median": 2.9,
+        "mean": 3.38,
+        "max": 7.01
+      },
+      "input_change_pct_with_urea": {
         "min": 23.55,
         "median": 41.2,
         "mean": 41.9,
         "max": 59.8
       },
-      "full_pass_through_pct": {
+      "full_pass_through_pct_with_urea": {
         "min": 2.08,
         "median": 2.84,
         "mean": 3.24,
@@ -261,20 +301,32 @@
       }
     },
     "full_pass_through_pct_reference_month": {
-      "min": 1.89,
-      "median": 2.79,
-      "mean": 3.04,
-      "max": 5.47
+      "min": 2.14,
+      "median": 2.9,
+      "mean": 3.29,
+      "max": 6.52
     },
     "scenarios": {
       "current": {
         "input_change_pct": {
+          "min": 25.09,
+          "median": 42.19,
+          "mean": 42.61,
+          "max": 59.76
+        },
+        "full_pass_through_pct": {
+          "min": 2.14,
+          "median": 2.9,
+          "mean": 3.29,
+          "max": 6.52
+        },
+        "input_change_pct_with_urea": {
           "min": 24.2,
           "median": 39.84,
           "mean": 40.04,
           "max": 59.58
         },
-        "full_pass_through_pct": {
+        "full_pass_through_pct_with_urea": {
           "min": 1.89,
           "median": 2.79,
           "mean": 3.04,
@@ -283,12 +335,24 @@
       },
       "escalated": {
         "input_change_pct": {
+          "min": 36.58,
+          "median": 68.6,
+          "mean": 70.33,
+          "max": 92.54
+        },
+        "full_pass_through_pct": {
+          "min": 3.3,
+          "median": 4.57,
+          "mean": 5.6,
+          "max": 13.13
+        },
+        "input_change_pct_with_urea": {
           "min": 39.12,
           "median": 79.42,
           "mean": 77.63,
           "max": 98.18
         },
-        "full_pass_through_pct": {
+        "full_pass_through_pct_with_urea": {
           "min": 3.48,
           "median": 5.01,
           "mean": 6.32,
@@ -297,12 +361,24 @@
       },
       "full_closure": {
         "input_change_pct": {
+          "min": 54.34,
+          "median": 111.23,
+          "mean": 112.85,
+          "max": 147.61
+        },
+        "full_pass_through_pct": {
+          "min": 4.89,
+          "median": 7.1,
+          "mean": 9.13,
+          "max": 23.24
+        },
+        "input_change_pct_with_urea": {
           "min": 53.9,
           "median": 108.37,
           "mean": 111.58,
           "max": 146.62
         },
-        "full_pass_through_pct": {
+        "full_pass_through_pct_with_urea": {
           "min": 4.88,
           "median": 7.02,
           "mean": 9.01,
@@ -314,13 +390,13 @@
     "months_reconstructed": 21,
     "months_missing_an_input": 2,
     "ranking_stability_vs_reference_month": {
-      "2026-03": -0.262,
-      "2026-04": -0.285,
-      "2026-05": -0.31,
-      "2026-06": 0.8,
-      "2026-07": 0.925,
-      "2026-08": 0.967,
-      "2026-09": 0.997
+      "2026-03": 0.233,
+      "2026-04": -0.109,
+      "2026-05": -0.14,
+      "2026-06": 0.696,
+      "2026-07": 0.974,
+      "2026-08": 0.985,
+      "2026-09": 1.0
     }
   },
   "red_sea": {

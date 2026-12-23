@@ -42,9 +42,13 @@ IO_FILE = REPO / "calibration" / "io" / "food_shares.csv"
 
 CATS = ["fuel", "gas", "electricity", "fertilizer", "petrochemical"]
 # The proxies the site uses. Electricity is the EU producer price index for electricity, gas and
-# steam supply in every variant, as on the site; "usd" names the other four.
-MODEL_PROXIES = {"fuel": "brent", "gas": "wb_gas_europe", "electricity": "eu_ppi_D35", "fertilizer": "wb_urea",
-                 "petrochemical": "plastics_ppi"}
+# steam supply in every variant, as on the site; "usd" names the other four. Fertilizer is the World
+# Bank fertilizer index. Version 1 and version 2.0 priced fertilizer with Middle East urea, which the
+# site now shows as a comparison: the version 1 schemes keep it, so they still test that calculation.
+MODEL_PROXIES = {"fuel": "brent", "gas": "wb_gas_europe", "electricity": "eu_ppi_D35",
+                 "fertilizer": "wb_fertilizer_index", "petrochemical": "plastics_ppi"}
+UREA_PROXIES = {**MODEL_PROXIES, "fertilizer": "wb_urea"}
+VERSION_1 = ("a_", "b_", "c_", "f_")  # schemes built on the version 1 shares or weights
 EU_PROXIES = {"fuel": "eu_ppi_C192", "gas": "eu_ppi_D35", "electricity": "eu_ppi_D35", "fertilizer": "eu_ppi_C2015",
               "petrochemical": "eu_ppi_C2222"}
 # Benchmarks that give every food the same prediction: their rank correlation is undefined.
@@ -74,13 +78,15 @@ def read(name: str, freq: str) -> pd.DataFrame:
 
 
 def input_levels(inputs: pd.DataFrame, variant: str, freq: str) -> pd.DataFrame:
-    """Category price levels. 'usd' is what Tare uses; 'eur' restates the three dollar
-    commodity prices in euros (the plastics PPI stays a US index, as in evaluate_grouped.py);
-    'eu_proxies' uses Eurostat producer price indices for the four categories."""
+    """Category price levels. 'usd' is what Tare uses; 'usd_urea' prices fertilizer with urea,
+    as version 1 and version 2.0 did; 'eur' restates the three dollar commodity prices of
+    'usd_urea' in euros (the plastics PPI stays a US index, as in evaluate_grouped.py); 'eu_proxies'
+    uses Eurostat producer price indices for the four categories. 'eur' and 'eu_proxies' are
+    robustness checks for the version 1 weights only."""
     if variant == "eu_proxies":
         lv = pd.DataFrame({k: inputs[v] for k, v in EU_PROXIES.items()})
     else:
-        lv = pd.DataFrame({k: inputs[v] for k, v in MODEL_PROXIES.items()})
+        lv = pd.DataFrame({k: inputs[v] for k, v in (MODEL_PROXIES if variant == "usd" else UREA_PROXIES).items()})
         if variant == "eur":
             fx = inputs["usd_per_eur"].where(inputs["usd_per_eur"] > 0)
             for k in ("fuel", "gas", "fertilizer"):
@@ -219,7 +225,7 @@ def event_windows(foods, mapping, inputs, outcomes, io):
         out_df = outcomes[set_name]
         mapped = [f for f in foods if isinstance(mapping.loc[f["id"], col], str)]
         codes = sorted({mapping.loc[f["id"], col] for f in mapped})
-        variants = ["usd"] + (["eur"] if set_name.startswith("eu_") else []) + \
+        variants = ["usd", "usd_urea"] + (["eur"] if set_name.startswith("eu_") else []) + \
                    (["eu_proxies"] if set_name == "eu_ppi" else [])
         levels = {v: input_levels(inputs, v, freq) for v in variants}
         windows = WINDOWS_Q if freq == "Q" else WINDOWS
@@ -251,9 +257,12 @@ def event_windows(foods, mapping, inputs, outcomes, io):
                            "realised": (y1 / y0 - 1) * 100 if np.isfinite(y0) and np.isfinite(y1) else np.nan}
                     for sname, fn in schemes.items():
                         sw = fn(f)
-                        row[sname] = implied(sw, ch["usd"]) if sw else np.nan
-                    for v in variants[1:]:
+                        row[sname] = implied(sw, ch["usd_urea" if sname.startswith(VERSION_1) else "usd"]) if sw else np.nan
+                    for v in variants[2:]:
                         row[f"a_handset_ordinal_{v}"] = implied(schemes["a_handset_ordinal"](f), ch[v])
+                    if "e_io_measured" in schemes:  # the measured shares with urea, as version 2.0 priced fertilizer
+                        sw = schemes["e_io_measured"](f)
+                        row["e_io_measured_usd_urea"] = implied(sw, ch["usd_urea"]) if sw else np.nan
                     row["d_zero"] = 0.0
                     rows.append(row)
                 df = pd.DataFrame(rows)
@@ -339,7 +348,7 @@ def time_series(foods, mapping, inputs, outcomes, io):
     for set_name in ("eu_ppi", "us_ppi"):
         table, freq, col = SETS[set_name]
         out_df = outcomes[set_name]
-        variants = ["usd"] + (["eur", "eu_proxies"] if set_name == "eu_ppi" else [])
+        variants = ["usd", "usd_urea"] + (["eur", "eu_proxies"] if set_name == "eu_ppi" else [])
         dlog = {v: 100 * np.log(input_levels(inputs, v, "M")).diff() for v in variants}
         train_idx = pd.period_range(TRAIN[0], TRAIN[1], freq="M")
         mapped = [f for f in foods if isinstance(mapping.loc[f["id"], col], str)]
@@ -358,15 +367,19 @@ def time_series(foods, mapping, inputs, outcomes, io):
             y = sm["y"]
             last = y.last_valid_index()
             models = {}
-            for v in variants:
-                z = sum(f["w_ordinal"][k] * dlog[v][k] for k in CATS if f["w_ordinal"][k] > 0)
-                models[f"weighted_{v}"] = (fit_dl(y, z, train_idx), z)
-            z_eq = sum(f["w_equal"][k] * dlog["usd"][k] for k in CATS if f["w_equal"][k] > 0)
+            # Version 1 weights with version 1's prices (urea for fertilizer): in dollars, in euros,
+            # or with Eurostat input producer price indices.
+            for name, level in (("usd", "usd_urea"), ("eur", "eur"), ("eu_proxies", "eu_proxies")):
+                if level in dlog:
+                    z = sum(f["w_ordinal"][k] * dlog[level][k] for k in CATS if f["w_ordinal"][k] > 0)
+                    models[f"weighted_{name}"] = (fit_dl(y, z, train_idx), z)
+            z_eq = sum(f["w_equal"][k] * dlog["usd_urea"][k] for k in CATS if f["w_equal"][k] > 0)
             models["equal_usd"] = (fit_dl(y, z_eq, train_idx), z_eq)
             measured = io.get("measured", {}).get(f["id"])
             if measured:
-                z_m = sum(measured["w"][k] * dlog["usd"][k] for k in CATS if measured["w"][k] > 0)
-                models["measured_usd"] = (fit_dl(y, z_m, train_idx), z_m)
+                for v in ("usd", "usd_urea"):
+                    z_m = sum(measured["w"][k] * dlog[v][k] for k in CATS if measured["w"][k] > 0)
+                    models[f"measured_{v}"] = (fit_dl(y, z_m, train_idx), z_m)
             models["brent_only"] = (sm["brent"], dlog["usd"]["fuel"])
             row = {"set": set_name, "food_id": f["id"], "code": code,
                    "quality": mapping.loc[f["id"], col + "_quality"]}
@@ -419,7 +432,7 @@ def time_series(foods, mapping, inputs, outcomes, io):
         for code in codes:
             fs = [f for f in mapped if mapping.loc[f["id"], col] == code]
             w = {k: np.mean([f["w_ordinal"][k] for f in fs]) for k in CATS}
-            z = sum(w[k] * dlog["usd"][k] for k in CATS if w[k] > 0)
+            z = sum(w[k] * dlog["usd_urea"][k] for k in CATS if w[k] > 0)
             y = series_models[code]["y"]
             lr = fit_dl(y, z, train_idx, choose=False, fixed_L=12)
             ms = [table[f["id"]] for f in fs if f["id"] in table]
@@ -454,7 +467,7 @@ def time_series(foods, mapping, inputs, outcomes, io):
 def summarise_ts(food_df: pd.DataFrame) -> dict:
     out = {}
     models = ["random_walk", "drift", "ar1", "brent_only", "equal_usd", "weighted_usd", "weighted_eur",
-              "weighted_eu_proxies", "measured_usd"]
+              "weighted_eu_proxies", "measured_usd", "measured_usd_urea"]
     for set_name, d in food_df.groupby("set"):
         out[set_name] = {}
         for tname in TESTS:
@@ -469,7 +482,8 @@ def summarise_ts(food_df: pd.DataFrame) -> dict:
                     if c in by_code:
                         res[metric][m] = {"median_over_series": rnd(by_code[c].median()),
                                           "mean_over_series": rnd(by_code[c].mean())}
-                for label, model in (("weighted", "weighted_usd"), ("measured", "measured_usd")):
+                for label, model in (("weighted", "weighted_usd"), ("measured", "measured_usd"),
+                                     ("measured_with_urea", "measured_usd_urea")):
                     w = f"{tname}_{model}_{metric}"
                     for m in ("random_walk", "drift", "ar1", "brent_only", "equal_usd"):
                         c = f"{tname}_{m}_{metric}"

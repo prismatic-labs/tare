@@ -136,12 +136,15 @@ def test_downloads_match_their_manifest_and_the_page_data(built):
         # five parts and the total, each rounded to 4 decimals
         assert parts == pytest.approx(float(r["weighted_input_change_pct"]), abs=3e-4)
         assert r["status"] == "complete"
+        # With urea only the fertilizer part changes.
+        urea = parts - float(r["contribution_fertilizer_pp"]) + float(r["contribution_fertilizer_urea_pp"])
+        assert urea == pytest.approx(float(r["weighted_input_change_urea_pct"]), abs=3e-4)
 
 
 def test_food_figures_need_every_input_complete(built):
     """A month in which any input is partial or missing has no food figure, in the CSV as on the pages."""
     hist = load(built / "monthly" / "hormuz.json")
-    complete = {m: all(hist["inputs"][k]["status"][i] in ("observed", "provisional") for k in hist["inputs"])
+    complete = {m: all(hist["inputs"][k]["status"][i] in ("observed", "provisional") for k in build.CRISES["hormuz"]["model"])
                 for i, m in enumerate(hist["months"])}
     assert not all(complete.values())  # the latest months wait for electricity
     for r in csv.DictReader(open(built / "downloads" / "hormuz-foods-monthly.csv")):
@@ -173,6 +176,34 @@ def test_a_missing_baseline_stops_the_build(tmp_path):
     run = subprocess.run([sys.executable, "scripts/build.py", "--today", "2026-12-22"], cwd=work, capture_output=True, text=True)
     assert run.returncode == 1 and "baseline month 2026-02" in run.stdout
     assert not (work / "data" / "foods.json").exists()
+
+
+def test_a_late_comparison_price_never_holds_back_the_page(tmp_path):
+    """Urea is a comparison. If it stops a month early, the page keeps its reference month,
+    the default figures are unchanged, and the urea comparison is simply absent."""
+    work = tmp_path
+    for name in ("config", "scripts"):
+        shutil.copytree(ROOT / name, work / name, ignore=shutil.ignore_patterns("__pycache__"))
+    store = load(ROOT / "data" / "observations.json")
+    today = store["refreshed_at"][:10]
+    (work / "data").mkdir()
+    (work / "data" / "observations.json").write_text(json.dumps(store))
+    full = subprocess.run([sys.executable, "scripts/build.py", "--today", today], cwd=work, capture_output=True, text=True)
+    assert full.returncode == 0, full.stdout
+    before = load(work / "data" / "foods.json")
+    ref = before["reference_month"]
+    store["series"]["urea"]["observations"] = [r for r in store["series"]["urea"]["observations"] if r[0][:7] < ref]
+    (work / "data" / "observations.json").write_text(json.dumps(store))
+    run = subprocess.run([sys.executable, "scripts/build.py", "--today", today], cwd=work, capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout
+    page = load(work / "data" / "foods.json")
+    assert page["reference_month"] == ref and page["changes"] == before["changes"]
+    assert page["changes_urea"]["current"]["fertilizer"] is None
+    urea = next(i for i in page["inputs"] if i["key"] == "urea")
+    assert urea["latest"] is None and urea["change_pct"] is None
+    report = load(work / "data" / "reports" / "hormuz" / f"{ref}.json")
+    assert "with_urea" not in report["foods"]
+    assert any(line.startswith("Middle East urea has no complete figure") for line in report["lines"])
 
 
 def synthetic_crisis(now: float, before: float, before_status: str = "observed") -> dict:
