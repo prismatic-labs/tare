@@ -1,0 +1,60 @@
+food_id,food,category,dietary,hormuz_cost_share_pct,hormuz_cost_share_fuel_pct,hormuz_cost_share_gas_pct,hormuz_cost_share_electricity_pct,hormuz_cost_share_fertilizer_pct,hormuz_cost_share_petrochemical_pct,bea_code,bea_industry,match,hormuz_handset_share_v1_pct,red_sea_exposure_share_pct
+chicken,Chicken,meat,,5.9883,2.3714,0.4483,2.0728,0.5903,0.5055,311615,Poultry processing,good,60,2
+bread,Bread,grains,v vg,5.4163,1.6003,0.3397,2.2436,0.6143,0.6184,311810,Bread and bakery product manufacturing,good,32,1
+tomatoes,Tomatoes,produce,v vg,11.1363,3.3436,0.2152,2.4394,4.8515,0.2866,111200,Vegetable and melon farming,poor,45,1
+salmon,Salmon,seafood,,4.6864,2.3104,0.4072,1.58,0.0635,0.3253,311700,Seafood product preparation and packaging,partial,65,2
+rice,Rice,grains,v vg,10.2145,3.6145,0.4654,2.59,3.0825,0.4621,311210,Flour milling and malt manufacturing,partial,28,13
+pasta,Pasta,grains,v vg,6.8824,1.9905,0.3902,2.7174,0.8734,0.9109,3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",partial,35,4
+flour,Flour,grains,v vg,10.2145,3.6145,0.4654,2.59,3.0825,0.4621,311210,Flour milling and malt manufacturing,good,30,1
+oats,Oats,grains,v vg,6.4587,2.1619,0.6604,2.3203,0.6835,0.6326,311230,Breakfast cereal manufacturing,partial,16,2
+cornflakes,Cornflakes,grains,v vg,6.4587,2.1619,0.6604,2.3203,0.6835,0.6326,311230,Breakfast cereal manufacturing,good,28,5
+couscous,Couscous,grains,v vg,6.8824,1.9905,0.3902,2.7174,0.8734,0.9109,3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",partial,33,2
+noodles,Instant Noodles,grains,v vg,6.8824,1.9905,0.3902,2.7174,0.8734,0.9109,3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",partial,45,15
+crackers,Crackers,grains,v vg,6.8824,1.9905,0.3902,2.7174,0.8734,0.9109,3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",partial,24,5
+beef,Beef,meat,,4.9885,2.1714,0.3225,1.616,0.4594,0.4192,31161A,"Animal (except poultry) slaughtering, rendering, and processing",partial,55,2
+pork,Pork,meat,,4.9885,2.1714,0.3225,1.616,0.4594,0.4192,31161A,"Animal (except poultry) slaughtering, rendering, and processing",partial,48,2
+lamb,Lamb,meat,,4.9885,2.1714,0.3225,1.616,0.4594,0.4192,31161A,"Animal (except poultry) slaughtering, rendering, and processing",partial,52,7
+turkey,Turkey,meat,,5.9883,2.3714,0.4483,2.0728,0.5903,0.5055,311615,Poultry processing,partial,45,2
+sausages,Sausages,meat,,4.9885,2.1714,0.3225,1.616,0.4594,0.4192,31161A,"Animal (except poultry) slaughtering, rendering, and processing",partial,58,7
+milk,Milk,dairy,v,9.2272,2.8362,0.3665,3.2037,0.8696,1.9512,31151A,Fluid milk and butter manufacturing,good,35,1
+cheese,Cheese,dairy,v,8.2057,2.9473,0.3616,3.1988,0.9421,0.7559,311513,Cheese manufacturing,good,42,2
+butter,Butter,dairy,v,9.2272,2.8362,0.3665,3.2037,0.8696,1.9512,31151A,Fluid milk and butter manufacturing,partial,48,7
+yoghurt,Yoghurt,dairy,v,9.2272,2.8362,0.3665,3.2037,0.8696,1.9512,31151A,Fluid milk and butter manufacturing,partial,38,1
+eggs,Eggs,dairy,v,8.1872,3.7743,0.7459,2.1145,1.226,0.3265,112300,Poultry and egg production,partial,55,1
+cream,Cream,dairy,v,9.2272,2.8362,0.3665,3.2037,0.8696,1.9512,31151A,Fluid milk and butter manufacturing,partial,40,1
+potatoes,Potatoes,produce,v vg,11.1363,3.3436,0.2152,2.4394,4.8515,0.2866,111200,Vegetable and melon farming,partial,28,1
+onions,Onions,produce,v vg,11.1363,3.3436,0.2152,2.4394,4.8515,0.2866,111200,Vegetable and melon farming,partial,22,1
+bananas,Bananas,produce,v vg,6.0497,1.7652,0.2589,1.5579,2.2965,0.1712,111300,Fruit and tree nut farming,poor,32,2
+apples,Apples,produce,v vg,6.0497,1.7652,0.2589,1.5579,2.2965,0.1712,111300,Fruit and tree nut farming,partial,18,1
+oranges,Oranges,produce,v vg,6.0497,1.7652,0.2589,1.5579,2.2965,0.1712,111300,Fruit and tree nut farming,partial,16,2
+lettuce,Lettuce,produce,v vg,11.1363,3.3436,0.2152,2.4394,4.8515,0.2866,111200,Vegetable and melon farming,partial,12,1
+peppers,Bell Peppers,produce,v vg,11.1363,3.3436,0.2152,2.4394,4.8515,0.2866,111200,Vegetable and melon farming,poor,42,1
+carrots,Carrots,produce,v vg,11.1363,3.3436,0.2152,2.4394,4.8515,0.2866,111200,Vegetable and melon farming,partial,14,1
+avocado,Avocado,produce,v vg,6.0497,1.7652,0.2589,1.5579,2.2965,0.1712,111300,Fruit and tree nut farming,partial,48,10
+garlic,Garlic,produce,v vg,11.1363,3.3436,0.2152,2.4394,4.8515,0.2866,111200,Vegetable and melon farming,partial,16,15
+cucumber,Cucumber,produce,v vg,11.1363,3.3436,0.2152,2.4394,4.8515,0.2866,111200,Vegetable and melon farming,poor,38,1
+shrimp,Shrimp,seafood,,4.6864,2.3104,0.4072,1.58,0.0635,0.3253,311700,Seafood product preparation and packaging,partial,65,18
+canned_sardines,Canned Sardines,seafood,,4.6864,2.3104,0.4072,1.58,0.0635,0.3253,311700,Seafood product preparation and packaging,partial,35,3
+cod,Cod,seafood,,4.6864,2.3104,0.4072,1.58,0.0635,0.3253,311700,Seafood product preparation and packaging,partial,38,5
+canned_tuna,Canned Tuna,seafood,,4.6864,2.3104,0.4072,1.58,0.0635,0.3253,311700,Seafood product preparation and packaging,partial,50,18
+cooking_oil,Cooking Oil,packaged,v vg,5.9372,2.3546,0.2871,1.7411,1.0326,0.5218,311225,Fats and oils refining and blending,good,50,17
+frozen_pizza,Frozen Pizza,packaged,v,6.8635,2.0689,0.384,2.5626,1.215,0.633,311410,Frozen food manufacturing,partial,55,10
+chocolate,Chocolate,packaged,v,7.4437,2.401,0.6204,2.853,0.5527,1.0166,311300,Sugar and confectionery product manufacturing,partial,50,10
+crisps,Crisps / Chips,packaged,v vg,7.2805,1.9426,0.323,2.012,0.8399,2.163,311910,Snack food manufacturing,good,50,12
+biscuits,Biscuits / Cookies,packaged,v,6.8824,1.9905,0.3902,2.7174,0.8734,0.9109,3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",partial,42,10
+soft_drinks,Soft Drinks,packaged,v vg,7.8156,1.4298,0.2552,2.7862,0.1412,3.2032,312110,Soft drink and ice manufacturing,good,45,6
+beer,Beer,packaged,v vg,4.9964,1.3662,0.2989,2.2663,0.5024,0.5626,312120,Breweries,good,40,5
+coffee,Coffee,packaged,v vg,10.6142,1.5815,0.2471,2.2092,0.7163,5.8601,311920,Coffee and tea manufacturing,partial,55,13
+sugar,Sugar,packaged,v vg,7.4437,2.401,0.6204,2.853,0.5527,1.0166,311300,Sugar and confectionery product manufacturing,partial,30,8
+peanut_butter,Peanut Butter,packaged,v vg,7.2805,1.9426,0.323,2.012,0.8399,2.163,311910,Snack food manufacturing,partial,50,12
+orange_juice,Orange Juice,packaged,v vg,6.0481,1.6199,0.4076,2.5156,0.4668,1.0382,311420,"Fruit and vegetable canning, pickling, and drying",partial,32,2
+mayonnaise,Mayonnaise,packaged,v,9.2468,1.7493,0.2703,2.255,0.5322,4.44,311940,Seasoning and dressing manufacturing,partial,48,7
+tomato_sauce,Tomato Sauce,packaged,v vg,6.0481,1.6199,0.4076,2.5156,0.4668,1.0382,311420,"Fruit and vegetable canning, pickling, and drying",partial,36,6
+baby_formula,Baby Formula,packaged,v,7.8236,2.4688,0.3909,2.8995,0.6871,1.3773,311514,"Dry, condensed, and evaporated dairy product manufacturing",partial,50,4
+lentils,Lentils,staples,v vg,16.8579,6.3033,0.7847,1.4735,7.9208,0.3756,1111B0,Grain farming,poor,18,4
+chickpeas,Chickpeas,staples,v vg,16.8579,6.3033,0.7847,1.4735,7.9208,0.3756,1111B0,Grain farming,poor,15,4
+tofu,Tofu,staples,v vg,6.9682,2.0129,0.3205,2.3079,1.1049,1.222,311990,All other food manufacturing,poor,25,8
+beans,Dried Beans,staples,v vg,16.8579,6.3033,0.7847,1.4735,7.9208,0.3756,1111B0,Grain farming,poor,12,3
+quinoa,Quinoa,staples,v vg,16.8579,6.3033,0.7847,1.4735,7.9208,0.3756,1111B0,Grain farming,poor,28,2
+olive_oil,Olive Oil,staples,v vg,5.9372,2.3546,0.2871,1.7411,1.0326,0.5218,311225,Fats and oils refining and blending,poor,38,1
+frozen_peas,Frozen Peas,produce,v vg,6.8635,2.0689,0.384,2.5626,1.215,0.633,311410,Frozen food manufacturing,partial,28,2

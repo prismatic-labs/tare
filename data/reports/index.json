@@ -1,0 +1,182 @@
+{
+  "hormuz": [
+    {
+      "month": "2026-10",
+      "file": "data/reports/hormuz/2026-10.json"
+    },
+    {
+      "month": "2026-09",
+      "file": "data/reports/hormuz/2026-09.json"
+    },
+    {
+      "month": "2026-08",
+      "file": "data/reports/hormuz/2026-08.json"
+    },
+    {
+      "month": "2026-07",
+      "file": "data/reports/hormuz/2026-07.json"
+    },
+    {
+      "month": "2026-06",
+      "file": "data/reports/hormuz/2026-06.json"
+    },
+    {
+      "month": "2026-05",
+      "file": "data/reports/hormuz/2026-05.json"
+    },
+    {
+      "month": "2026-04",
+      "file": "data/reports/hormuz/2026-04.json"
+    },
+    {
+      "month": "2026-03",
+      "file": "data/reports/hormuz/2026-03.json"
+    }
+  ],
+  "red-sea": [
+    {
+      "month": "2026-11",
+      "file": "data/reports/red-sea/2026-11.json"
+    },
+    {
+      "month": "2026-10",
+      "file": "data/reports/red-sea/2026-10.json"
+    },
+    {
+      "month": "2026-09",
+      "file": "data/reports/red-sea/2026-09.json"
+    },
+    {
+      "month": "2026-08",
+      "file": "data/reports/red-sea/2026-08.json"
+    },
+    {
+      "month": "2026-07",
+      "file": "data/reports/red-sea/2026-07.json"
+    },
+    {
+      "month": "2026-06",
+      "file": "data/reports/red-sea/2026-06.json"
+    },
+    {
+      "month": "2026-05",
+      "file": "data/reports/red-sea/2026-05.json"
+    },
+    {
+      "month": "2026-04",
+      "file": "data/reports/red-sea/2026-04.json"
+    },
+    {
+      "month": "2026-03",
+      "file": "data/reports/red-sea/2026-03.json"
+    },
+    {
+      "month": "2026-02",
+      "file": "data/reports/red-sea/2026-02.json"
+    },
+    {
+      "month": "2026-01",
+      "file": "data/reports/red-sea/2026-01.json"
+    },
+    {
+      "month": "2025-12",
+      "file": "data/reports/red-sea/2025-12.json"
+    },
+    {
+      "month": "2025-11",
+      "file": "data/reports/red-sea/2025-11.json"
+    },
+    {
+      "month": "2025-10",
+      "file": "data/reports/red-sea/2025-10.json"
+    },
+    {
+      "month": "2025-09",
+      "file": "data/reports/red-sea/2025-09.json"
+    },
+    {
+      "month": "2025-08",
+      "file": "data/reports/red-sea/2025-08.json"
+    },
+    {
+      "month": "2025-07",
+      "file": "data/reports/red-sea/2025-07.json"
+    },
+    {
+      "month": "2025-06",
+      "file": "data/reports/red-sea/2025-06.json"
+    },
+    {
+      "month": "2025-05",
+      "file": "data/reports/red-sea/2025-05.json"
+    },
+    {
+      "month": "2025-04",
+      "file": "data/reports/red-sea/2025-04.json"
+    },
+    {
+      "month": "2025-03",
+      "file": "data/reports/red-sea/2025-03.json"
+    },
+    {
+      "month": "2025-02",
+      "file": "data/reports/red-sea/2025-02.json"
+    },
+    {
+      "month": "2025-01",
+      "file": "data/reports/red-sea/2025-01.json"
+    },
+    {
+      "month": "2024-12",
+      "file": "data/reports/red-sea/2024-12.json"
+    },
+    {
+      "month": "2024-11",
+      "file": "data/reports/red-sea/2024-11.json"
+    },
+    {
+      "month": "2024-10",
+      "file": "data/reports/red-sea/2024-10.json"
+    },
+    {
+      "month": "2024-09",
+      "file": "data/reports/red-sea/2024-09.json"
+    },
+    {
+      "month": "2024-08",
+      "file": "data/reports/red-sea/2024-08.json"
+    },
+    {
+      "month": "2024-07",
+      "file": "data/reports/red-sea/2024-07.json"
+    },
+    {
+      "month": "2024-06",
+      "file": "data/reports/red-sea/2024-06.json"
+    },
+    {
+      "month": "2024-05",
+      "file": "data/reports/red-sea/2024-05.json"
+    },
+    {
+      "month": "2024-04",
+      "file": "data/reports/red-sea/2024-04.json"
+    },
+    {
+      "month": "2024-03",
+      "file": "data/reports/red-sea/2024-03.json"
+    },
+    {
+      "month": "2024-02",
+      "file": "data/reports/red-sea/2024-02.json"
+    },
+    {
+      "month": "2024-01",
+      "file": "data/reports/red-sea/2024-01.json"
+    },
+    {
+      "month": "2023-12",
+      "file": "data/reports/red-sea/2023-12.json"
+    }
+  ]
+}

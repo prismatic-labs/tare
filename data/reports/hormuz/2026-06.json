@@ -1,0 +1,188 @@
+{
+  "crisis": "hormuz",
+  "month": "2026-06",
+  "previous_month": "2026-05",
+  "baseline_month": "2026-02",
+  "model_version": "2.1.0",
+  "inputs": [
+    {
+      "key": "brent",
+      "value": 85.3991,
+      "previous": 107.1395,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": 22,
+      "change_vs_previous_pct": -20.29,
+      "change_vs_baseline_pct": 20.4722
+    },
+    {
+      "key": "gas",
+      "value": 15.17,
+      "previous": 16.17,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": -6.18,
+      "change_vs_baseline_pct": 34.9644
+    },
+    {
+      "key": "electricity",
+      "value": 148.5,
+      "previous": 145.4,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": 2.13,
+      "change_vs_baseline_pct": 2.132
+    },
+    {
+      "key": "fertilizer_index",
+      "value": 156.1,
+      "previous": 199.7,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": -21.83,
+      "change_vs_baseline_pct": 7.6552
+    },
+    {
+      "key": "urea",
+      "value": 453.1,
+      "previous": 770.5,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": -41.19,
+      "change_vs_baseline_pct": -4.0042
+    },
+    {
+      "key": "plastics",
+      "value": 354.422,
+      "previous": 364.982,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": -2.89,
+      "change_vs_baseline_pct": 14.9575
+    }
+  ],
+  "foods": {
+    "foods_with_complete_inputs": 59,
+    "highest": [
+      {
+        "id": "canned_sardines",
+        "change_pct": 15.0
+      },
+      {
+        "id": "canned_tuna",
+        "change_pct": 15.0
+      },
+      {
+        "id": "cod",
+        "change_pct": 15.0
+      },
+      {
+        "id": "salmon",
+        "change_pct": 15.0
+      },
+      {
+        "id": "shrimp",
+        "change_pct": 15.0
+      }
+    ],
+    "lowest": [
+      {
+        "id": "tomatoes",
+        "change_pct": 11.0
+      },
+      {
+        "id": "potatoes",
+        "change_pct": 11.0
+      },
+      {
+        "id": "peppers",
+        "change_pct": 11.0
+      },
+      {
+        "id": "onions",
+        "change_pct": 11.0
+      },
+      {
+        "id": "lettuce",
+        "change_pct": 11.0
+      }
+    ],
+    "median_change_pct": 12.3,
+    "compared_with_previous_month": 59,
+    "largest_rise_pp": [],
+    "largest_fall_pp": [
+      {
+        "id": "quinoa",
+        "change_pp": -25.9
+      },
+      {
+        "id": "lentils",
+        "change_pp": -25.9
+      },
+      {
+        "id": "chickpeas",
+        "change_pp": -25.9
+      }
+    ],
+    "rose": 0,
+    "fell": 59,
+    "largest_contribution_counts": {
+      "fuel": 56,
+      "gas": 0,
+      "electricity": 0,
+      "fertilizer": 0,
+      "petrochemical": 3
+    },
+    "with_urea": {
+      "highest": {
+        "id": "canned_sardines",
+        "change_pct": 14.8
+      },
+      "lowest": {
+        "id": "tomatoes",
+        "change_pct": 5.9
+      },
+      "median_change_pct": 11.0,
+      "full_pass_through_median_pct": 0.7
+    },
+    "full_pass_through_pct": {
+      "lowest": {
+        "id": "beer",
+        "pct": 0.6
+      },
+      "highest": {
+        "id": "quinoa",
+        "pct": 2.3
+      },
+      "median": 0.9
+    }
+  },
+  "revisions": [],
+  "newer_data_for": [
+    "brent",
+    "gas",
+    "electricity",
+    "fertilizer_index",
+    "urea",
+    "plastics"
+  ],
+  "lines": [
+    "Brent crude oil averaged $85.40 a barrel in June 2026, 20.3% lower than in May 2026 and 20.5% above the February 2026 baseline. The average covers 22 trading days.",
+    "European gas (TTF) averaged $15.17 per million Btu in June 2026, 6.2% lower than in May 2026 and 35.0% above the February 2026 baseline.",
+    "The EU producer price index for electricity, gas and steam supply was 148.50 in June 2026, 2.1% higher than in May 2026 and 2.1% above the February 2026 baseline.",
+    "The World Bank fertilizer price index was 156.10 in June 2026, 21.8% lower than in May 2026 and 7.7% above the February 2026 baseline.",
+    "Middle East urea averaged $453.10 a tonne in June 2026, 41.2% lower than in May 2026 and 4.0% below the February 2026 baseline.",
+    "The US producer price index for plastics resins was 354.42 in June 2026, 2.9% lower than in May 2026 and 15.0% above the February 2026 baseline.",
+    "Across the 59 foods, the modelled input change against February 2026 ranged from +11.0% for carrots and 7 other foods to +15.0% for canned sardines and 4 other foods, with a median of +12.3%. Fertilizer is priced with the World Bank fertilizer index.",
+    "With Middle East urea as the fertilizer price instead, the modelled change would range from +5.9% for carrots and 7 other foods to +14.8% for canned sardines and 4 other foods, with a median of +11.0%.",
+    "Compared with May 2026, the modelled change fell for all 59 foods, by between 7.1 points (soft drinks) and 25.9 points (dried beans and 3 other foods).",
+    "If every cost were passed on in full and nothing else changed, these input prices alone would change producer prices with US cost structures by between +0.6% (beer and 1 other food) and +2.3% (dried beans and 3 other foods), with a median of +0.9%. Pass-through is in practice partial and delayed, so this is arithmetic, not an estimate of price changes.",
+    "The largest single contribution to a food's modelled change came from oil for 56 and plastics resin for 3.",
+    "These are prices of inputs and a modelled index built from them. They are not food prices, and they do not show how much of any change was caused by the disruption."
+  ]
+}

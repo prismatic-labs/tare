@@ -1,0 +1,28 @@
+{
+  "crisis": "red-sea",
+  "month": "2025-10",
+  "previous_month": "2025-09",
+  "baseline_month": "2023-11",
+  "model_version": "2.1.0",
+  "inputs": [
+    {
+      "key": "ocean_freight",
+      "value": 420.696,
+      "previous": 390.95,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": 7.61,
+      "change_vs_baseline_pct": 6.1766
+    }
+  ],
+  "revisions": [],
+  "newer_data_for": [
+    "ocean_freight"
+  ],
+  "lines": [
+    "The US producer price index for deep sea freight was 420.70 in October 2025, 7.6% higher than in September 2025 and 6.2% above the November 2023 baseline.",
+    "The same freight change applies to every food on the Red Sea page. The index covers all routes and every reason for a change in freight rates.",
+    "These are prices of inputs and a modelled index built from them. They are not food prices, and they do not show how much of any change was caused by the disruption."
+  ]
+}

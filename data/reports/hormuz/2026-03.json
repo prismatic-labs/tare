@@ -1,0 +1,188 @@
+{
+  "crisis": "hormuz",
+  "month": "2026-03",
+  "previous_month": "2026-02",
+  "baseline_month": "2026-02",
+  "model_version": "2.1.0",
+  "inputs": [
+    {
+      "key": "brent",
+      "value": 103.1345,
+      "previous": 70.887,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": 22,
+      "change_vs_previous_pct": 45.49,
+      "change_vs_baseline_pct": 45.4914
+    },
+    {
+      "key": "gas",
+      "value": 17.91,
+      "previous": 11.24,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": 59.34,
+      "change_vs_baseline_pct": 59.3416
+    },
+    {
+      "key": "electricity",
+      "value": 150.0,
+      "previous": 145.4,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": 3.16,
+      "change_vs_baseline_pct": 3.1637
+    },
+    {
+      "key": "fertilizer_index",
+      "value": 183.0,
+      "previous": 145.0,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": 26.21,
+      "change_vs_baseline_pct": 26.2069
+    },
+    {
+      "key": "urea",
+      "value": 725.6,
+      "previous": 472.0,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": 53.73,
+      "change_vs_baseline_pct": 53.7288
+    },
+    {
+      "key": "plastics",
+      "value": 312.707,
+      "previous": 308.307,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": 1.43,
+      "change_vs_baseline_pct": 1.4271
+    }
+  ],
+  "foods": {
+    "foods_with_complete_inputs": 59,
+    "highest": [
+      {
+        "id": "beans",
+        "change_pct": 32.4
+      },
+      {
+        "id": "chickpeas",
+        "change_pct": 32.4
+      },
+      {
+        "id": "lentils",
+        "change_pct": 32.4
+      },
+      {
+        "id": "quinoa",
+        "change_pct": 32.4
+      },
+      {
+        "id": "eggs",
+        "change_pct": 31.2
+      }
+    ],
+    "lowest": [
+      {
+        "id": "coffee",
+        "change_pct": 11.4
+      },
+      {
+        "id": "soft_drinks",
+        "change_pct": 12.4
+      },
+      {
+        "id": "mayonnaise",
+        "change_pct": 13.3
+      },
+      {
+        "id": "peanut_butter",
+        "change_pct": 19.1
+      },
+      {
+        "id": "crisps",
+        "change_pct": 19.1
+      }
+    ],
+    "median_change_pct": 26.5,
+    "compared_with_previous_month": 59,
+    "largest_rise_pp": [
+      {
+        "id": "beans",
+        "change_pp": 32.4
+      },
+      {
+        "id": "chickpeas",
+        "change_pp": 32.4
+      },
+      {
+        "id": "lentils",
+        "change_pp": 32.4
+      }
+    ],
+    "largest_fall_pp": [],
+    "rose": 59,
+    "fell": 0,
+    "largest_contribution_counts": {
+      "fuel": 59,
+      "gas": 0,
+      "electricity": 0,
+      "fertilizer": 0,
+      "petrochemical": 0
+    },
+    "with_urea": {
+      "highest": {
+        "id": "beans",
+        "change_pct": 45.3
+      },
+      "lowest": {
+        "id": "soft_drinks",
+        "change_pct": 12.9
+      },
+      "median_change_pct": 29.5,
+      "full_pass_through_median_pct": 1.9
+    },
+    "full_pass_through_pct": {
+      "lowest": {
+        "id": "soft_drinks",
+        "pct": 1.0
+      },
+      "highest": {
+        "id": "quinoa",
+        "pct": 5.5
+      },
+      "median": 1.6
+    }
+  },
+  "revisions": [],
+  "newer_data_for": [
+    "brent",
+    "gas",
+    "electricity",
+    "fertilizer_index",
+    "urea",
+    "plastics"
+  ],
+  "lines": [
+    "Brent crude oil averaged $103.13 a barrel in March 2026, 45.5% higher than in February 2026 and 45.5% above the February 2026 baseline. The average covers 22 trading days.",
+    "European gas (TTF) averaged $17.91 per million Btu in March 2026, 59.3% higher than in February 2026 and 59.3% above the February 2026 baseline.",
+    "The EU producer price index for electricity, gas and steam supply was 150.00 in March 2026, 3.2% higher than in February 2026 and 3.2% above the February 2026 baseline.",
+    "The World Bank fertilizer price index was 183.00 in March 2026, 26.2% higher than in February 2026 and 26.2% above the February 2026 baseline.",
+    "Middle East urea averaged $725.60 a tonne in March 2026, 53.7% higher than in February 2026 and 53.7% above the February 2026 baseline.",
+    "The US producer price index for plastics resins was 312.71 in March 2026, 1.4% higher than in February 2026 and 1.4% above the February 2026 baseline.",
+    "Across the 59 foods, the modelled input change against February 2026 ranged from +11.4% for coffee to +32.4% for dried beans and 3 other foods, with a median of +26.5%. Fertilizer is priced with the World Bank fertilizer index.",
+    "With Middle East urea as the fertilizer price instead, the modelled change would range from +12.9% for soft drinks to +45.3% for dried beans and 3 other foods, with a median of +29.5%.",
+    "Compared with February 2026, the modelled change rose for all 59 foods, by between 11.4 points (coffee) and 32.4 points (dried beans and 3 other foods).",
+    "If every cost were passed on in full and nothing else changed, these input prices alone would change producer prices with US cost structures by between +1.0% (beer and 1 other food) and +5.5% (dried beans and 3 other foods), with a median of +1.6%. Pass-through is in practice partial and delayed, so this is arithmetic, not an estimate of price changes.",
+    "Oil made the largest single contribution to the modelled change for all 59 foods.",
+    "These are prices of inputs and a modelled index built from them. They are not food prices, and they do not show how much of any change was caused by the disruption."
+  ]
+}

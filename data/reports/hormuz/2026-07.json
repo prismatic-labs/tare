@@ -1,0 +1,201 @@
+{
+  "crisis": "hormuz",
+  "month": "2026-07",
+  "previous_month": "2026-06",
+  "baseline_month": "2026-02",
+  "model_version": "2.1.0",
+  "inputs": [
+    {
+      "key": "brent",
+      "value": 83.7587,
+      "previous": 85.3991,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": 23,
+      "change_vs_previous_pct": -1.92,
+      "change_vs_baseline_pct": 18.1581
+    },
+    {
+      "key": "gas",
+      "value": 18.06,
+      "previous": 15.17,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": 19.05,
+      "change_vs_baseline_pct": 60.6762
+    },
+    {
+      "key": "electricity",
+      "value": 154.3,
+      "previous": 148.5,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": 3.91,
+      "change_vs_baseline_pct": 6.121
+    },
+    {
+      "key": "fertilizer_index",
+      "value": 149.3,
+      "previous": 156.1,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": -4.36,
+      "change_vs_baseline_pct": 2.9655
+    },
+    {
+      "key": "urea",
+      "value": 400.0,
+      "previous": 453.1,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": -11.72,
+      "change_vs_baseline_pct": -15.2542
+    },
+    {
+      "key": "plastics",
+      "value": 334.415,
+      "previous": 354.422,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": -5.64,
+      "change_vs_baseline_pct": 8.4682
+    }
+  ],
+  "foods": {
+    "foods_with_complete_inputs": 59,
+    "highest": [
+      {
+        "id": "canned_sardines",
+        "change_pct": 16.9
+      },
+      {
+        "id": "canned_tuna",
+        "change_pct": 16.9
+      },
+      {
+        "id": "cod",
+        "change_pct": 16.9
+      },
+      {
+        "id": "salmon",
+        "change_pct": 16.9
+      },
+      {
+        "id": "shrimp",
+        "change_pct": 16.9
+      }
+    ],
+    "lowest": [
+      {
+        "id": "tomatoes",
+        "change_pct": 9.5
+      },
+      {
+        "id": "potatoes",
+        "change_pct": 9.5
+      },
+      {
+        "id": "peppers",
+        "change_pct": 9.5
+      },
+      {
+        "id": "onions",
+        "change_pct": 9.5
+      },
+      {
+        "id": "lettuce",
+        "change_pct": 9.5
+      }
+    ],
+    "median_change_pct": 12.5,
+    "compared_with_previous_month": 59,
+    "largest_rise_pp": [
+      {
+        "id": "cornflakes",
+        "change_pp": 2.2
+      },
+      {
+        "id": "oats",
+        "change_pp": 2.2
+      },
+      {
+        "id": "canned_sardines",
+        "change_pp": 1.9
+      }
+    ],
+    "largest_fall_pp": [
+      {
+        "id": "coffee",
+        "change_pp": -2.8
+      },
+      {
+        "id": "mayonnaise",
+        "change_pp": -2.1
+      },
+      {
+        "id": "quinoa",
+        "change_pp": -1.7
+      }
+    ],
+    "rose": 31,
+    "fell": 27,
+    "largest_contribution_counts": {
+      "fuel": 54,
+      "gas": 2,
+      "electricity": 0,
+      "fertilizer": 0,
+      "petrochemical": 3
+    },
+    "with_urea": {
+      "highest": {
+        "id": "canned_sardines",
+        "change_pct": 16.7
+      },
+      "lowest": {
+        "id": "tomatoes",
+        "change_pct": 1.5
+      },
+      "median_change_pct": 10.3,
+      "full_pass_through_median_pct": 0.7
+    },
+    "full_pass_through_pct": {
+      "lowest": {
+        "id": "beer",
+        "pct": 0.6
+      },
+      "highest": {
+        "id": "quinoa",
+        "pct": 2.0
+      },
+      "median": 0.9
+    }
+  },
+  "revisions": [],
+  "newer_data_for": [
+    "brent",
+    "gas",
+    "electricity",
+    "fertilizer_index",
+    "urea",
+    "plastics"
+  ],
+  "lines": [
+    "Brent crude oil averaged $83.76 a barrel in July 2026, 1.9% lower than in June 2026 and 18.2% above the February 2026 baseline. The average covers 23 trading days.",
+    "European gas (TTF) averaged $18.06 per million Btu in July 2026, 19.1% higher than in June 2026 and 60.7% above the February 2026 baseline.",
+    "The EU producer price index for electricity, gas and steam supply was 154.30 in July 2026, 3.9% higher than in June 2026 and 6.1% above the February 2026 baseline.",
+    "The World Bank fertilizer price index was 149.30 in July 2026, 4.4% lower than in June 2026 and 3.0% above the February 2026 baseline.",
+    "Middle East urea averaged $400.00 a tonne in July 2026, 11.7% lower than in June 2026 and 15.3% below the February 2026 baseline.",
+    "The US producer price index for plastics resins was 334.42 in July 2026, 5.6% lower than in June 2026 and 8.5% above the February 2026 baseline.",
+    "Across the 59 foods, the modelled input change against February 2026 ranged from +9.5% for carrots and 7 other foods to +16.9% for canned sardines and 4 other foods, with a median of +12.5%. Fertilizer is priced with the World Bank fertilizer index.",
+    "With Middle East urea as the fertilizer price instead, the modelled change would range from +1.5% for carrots and 7 other foods to +16.7% for canned sardines and 4 other foods, with a median of +10.3%.",
+    "Compared with June 2026, the modelled change rose for 31 foods and fell for 27, and was unchanged for 1. The largest rise was 2.2 points, for cornflakes and 1 other food. The largest fall was 2.8 points, for coffee.",
+    "If every cost were passed on in full and nothing else changed, these input prices alone would change producer prices with US cost structures by between +0.6% (beer) and +2.0% (dried beans and 3 other foods), with a median of +0.9%. Pass-through is in practice partial and delayed, so this is arithmetic, not an estimate of price changes.",
+    "The largest single contribution to a food's modelled change came from oil for 54, plastics resin for 3 and gas for 2.",
+    "These are prices of inputs and a modelled index built from them. They are not food prices, and they do not show how much of any change was caused by the disruption."
+  ]
+}
