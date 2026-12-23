@@ -1,0 +1,185 @@
+{
+  "_about": "The published price series Tare reads. scripts/refresh.py fetches them, checks them against these limits and stores them in data/observations.json. Publication lags are typical values from each publisher's release pattern; a series is reported as overdue when its latest observation is older than the lag allows.",
+  "series": {
+    "brent": {
+      "label": "Oil",
+      "detail": "Brent crude, spot",
+      "unit": "US dollars per barrel",
+      "unit_short": "$ per barrel",
+      "frequency": "daily",
+      "monthly_method": "mean of the trading days published for the month",
+      "publisher": "US Energy Information Administration",
+      "via": "FRED, Federal Reserve Bank of St. Louis",
+      "series_id": "DCOILBRENTEU",
+      "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
+      "geography": "North Sea crude, a world price benchmark",
+      "proxy_for": "diesel and other fuels used in farming, fishing and transport",
+      "routes": [
+        "fred_api",
+        "fred_csv",
+        "fred_table"
+      ],
+      "publication_lag_days": 7,
+      "grace_days": 7,
+      "plausible": [
+        10,
+        500
+      ],
+      "max_step_pct": 35,
+      "min_days_per_month": 15,
+      "start": "2022-01-01"
+    },
+    "gas": {
+      "label": "Natural gas",
+      "detail": "Europe (TTF)",
+      "unit": "US dollars per million British thermal units",
+      "unit_short": "$ per million Btu",
+      "frequency": "monthly",
+      "monthly_method": "monthly average published by the World Bank",
+      "publisher": "World Bank",
+      "via": "Commodity Price Data (Pink Sheet), monthly workbook",
+      "series_id": "Natural gas, Europe",
+      "url": "https://www.worldbank.org/en/research/commodity-markets",
+      "geography": "Netherlands Title Transfer Facility (TTF), a European wholesale price",
+      "proxy_for": "heat and power for farms, greenhouses and factories",
+      "routes": [
+        "world_bank"
+      ],
+      "workbook_unit": "($/mmbtu)",
+      "publication_lag_days": 5,
+      "grace_days": 10,
+      "plausible": [
+        0.5,
+        150
+      ],
+      "max_step_pct": 120,
+      "start": "2022-01-01"
+    },
+    "electricity": {
+      "label": "Electricity",
+      "detail": "EU producer prices, electricity, gas and steam supply",
+      "unit": "index, 2021 = 100",
+      "unit_short": "index",
+      "frequency": "monthly",
+      "monthly_method": "monthly index published by Eurostat; values it flags as provisional or estimated are marked provisional",
+      "publisher": "Eurostat",
+      "via": "Eurostat dissemination API, dataset sts_inppd_m",
+      "series_id": "sts_inppd_m",
+      "eurostat_filters": {
+        "geo": "EU27_2020",
+        "nace_r2": "D35",
+        "unit": "I21",
+        "s_adj": "NSA",
+        "indic_bt": "PRC_PRR_DOM"
+      },
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/sts_inppd_m/default/table",
+      "geography": "European Union (27 countries), sales on the domestic market",
+      "proxy_for": "electricity bought by farms, factories and shops",
+      "routes": [
+        "eurostat"
+      ],
+      "publication_lag_days": 38,
+      "grace_days": 12,
+      "plausible": [
+        20,
+        1000
+      ],
+      "max_step_pct": 40,
+      "start": "2022-01-01"
+    },
+    "urea": {
+      "label": "Fertilizer",
+      "detail": "Urea, Middle East",
+      "unit": "US dollars per tonne",
+      "unit_short": "$ per tonne",
+      "frequency": "monthly",
+      "monthly_method": "monthly average published by the World Bank",
+      "publisher": "World Bank",
+      "via": "Commodity Price Data (Pink Sheet), monthly workbook",
+      "series_id": "Urea",
+      "url": "https://www.worldbank.org/en/research/commodity-markets",
+      "geography": "prilled urea, spot, f.o.b. Middle East (the World Bank's definition since March 2022)",
+      "proxy_for": "nitrogen fertilizer for crops and animal feed",
+      "routes": [
+        "world_bank"
+      ],
+      "workbook_unit": "($/mt)",
+      "publication_lag_days": 5,
+      "grace_days": 10,
+      "plausible": [
+        50,
+        2500
+      ],
+      "max_step_pct": 80,
+      "start": "2022-01-01"
+    },
+    "plastics": {
+      "label": "Plastics",
+      "detail": "US producer prices, plastics material and resins",
+      "unit": "index, December 1980 = 100",
+      "unit_short": "index",
+      "frequency": "monthly",
+      "monthly_method": "monthly index published by the BLS; the latest four months are provisional",
+      "publisher": "US Bureau of Labor Statistics",
+      "via": "BLS public API, or FRED",
+      "series_id": "PCU325211325211",
+      "url": "https://fred.stlouisfed.org/series/PCU325211325211",
+      "geography": "United States producers",
+      "proxy_for": "plastic packaging",
+      "routes": [
+        "bls_api",
+        "fred_api",
+        "fred_csv",
+        "fred_table"
+      ],
+      "publication_lag_days": 16,
+      "grace_days": 10,
+      "plausible": [
+        100,
+        1500
+      ],
+      "max_step_pct": 25,
+      "start": "2022-01-01",
+      "provisional_months": 4
+    },
+    "ocean_freight": {
+      "label": "Ocean freight",
+      "detail": "US producer prices, deep sea freight transportation",
+      "unit": "index, June 1988 = 100",
+      "unit_short": "index",
+      "frequency": "monthly",
+      "monthly_method": "monthly index published by the BLS; the latest four months are provisional",
+      "publisher": "US Bureau of Labor Statistics",
+      "via": "BLS public API, or FRED",
+      "series_id": "PCU483111483111",
+      "url": "https://fred.stlouisfed.org/series/PCU483111483111",
+      "geography": "United States deep sea freight carriers, all routes",
+      "proxy_for": "container and bulk shipping costs, from all causes",
+      "routes": [
+        "bls_api",
+        "fred_api",
+        "fred_csv",
+        "fred_table"
+      ],
+      "publication_lag_days": 16,
+      "grace_days": 10,
+      "plausible": [
+        100,
+        3000
+      ],
+      "max_step_pct": 40,
+      "start": "2022-01-01",
+      "provisional_months": 4
+    }
+  },
+  "cross_checks": [
+    {
+      "series": "brent",
+      "against": "Crude oil, Brent",
+      "against_unit": "($/bbl)",
+      "publisher": "World Bank",
+      "max_gap_pct": 5,
+      "about": "The monthly mean of the daily EIA prices should stay close to the World Bank's monthly Brent average."
+    }
+  ]
+}

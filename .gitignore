@@ -12,3 +12,7 @@ env/
 dist/
 build/
 *.egg-info/
+
+# Build outputs that are never committed
+_site/
+.data-branch/
