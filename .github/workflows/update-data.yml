@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       # The latest main when the job starts, not when the schedule fired: a run
       # that waited in the queue does not use code that main has replaced.
@@ -110,7 +110,20 @@ jobs:
         with:
           path: '_site'
 
+      # Some runs failed here with "No artifacts named github-pages were found"
+      # less than a second after the upload finished. A second attempt after a
+      # pause gives GitHub time to list the artifact.
       - name: Deploy to GitHub Pages
         if: steps.latest.outputs.deploy == 'true'
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e  # v4.0.5
+
+      - name: Wait before the second deploy attempt
+        if: steps.latest.outputs.deploy == 'true' && steps.deployment.outcome == 'failure'
+        run: sleep 45
+
+      - name: Deploy to GitHub Pages (second attempt)
+        if: steps.latest.outputs.deploy == 'true' && steps.deployment.outcome == 'failure'
+        id: deployment_retry
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e  # v4.0.5
