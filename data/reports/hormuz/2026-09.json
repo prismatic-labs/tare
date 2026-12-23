@@ -1,0 +1,163 @@
+{
+  "crisis": "hormuz",
+  "month": "2026-09",
+  "previous_month": "2026-08",
+  "baseline_month": "2026-02",
+  "model_version": "2.0.0",
+  "inputs": [
+    {
+      "key": "brent",
+      "value": 114.1591,
+      "previous": 91.076,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": 22,
+      "change_vs_previous_pct": 25.34,
+      "change_vs_baseline_pct": 61.0438
+    },
+    {
+      "key": "gas",
+      "value": 25.42,
+      "previous": 21.11,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": 20.42,
+      "change_vs_baseline_pct": 126.1566
+    },
+    {
+      "key": "electricity",
+      "value": 173.0,
+      "previous": 162.5,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": 6.46,
+      "change_vs_baseline_pct": 18.9821
+    },
+    {
+      "key": "urea",
+      "value": 407.5,
+      "previous": 390.0,
+      "previous_status": "observed",
+      "status": "observed",
+      "days": null,
+      "change_vs_previous_pct": 4.49,
+      "change_vs_baseline_pct": -13.6653
+    },
+    {
+      "key": "plastics",
+      "value": 331.861,
+      "previous": 332.462,
+      "previous_status": "provisional",
+      "status": "provisional",
+      "days": null,
+      "change_vs_previous_pct": -0.18,
+      "change_vs_baseline_pct": 7.6398
+    }
+  ],
+  "foods": {
+    "foods_with_complete_inputs": 59,
+    "highest": [
+      {
+        "id": "canned_sardines",
+        "change_pct": 47.8
+      },
+      {
+        "id": "canned_tuna",
+        "change_pct": 47.8
+      },
+      {
+        "id": "cod",
+        "change_pct": 47.8
+      },
+      {
+        "id": "salmon",
+        "change_pct": 47.8
+      },
+      {
+        "id": "shrimp",
+        "change_pct": 47.8
+      }
+    ],
+    "lowest": [
+      {
+        "id": "tomatoes",
+        "change_pct": 19.2
+      },
+      {
+        "id": "potatoes",
+        "change_pct": 19.2
+      },
+      {
+        "id": "peppers",
+        "change_pct": 19.2
+      },
+      {
+        "id": "onions",
+        "change_pct": 19.2
+      },
+      {
+        "id": "lettuce",
+        "change_pct": 19.2
+      }
+    ],
+    "median_change_pct": 30.8,
+    "compared_with_previous_month": 59,
+    "largest_rise_pp": [
+      {
+        "id": "canned_sardines",
+        "change_pp": 21.9
+      },
+      {
+        "id": "canned_tuna",
+        "change_pp": 21.9
+      },
+      {
+        "id": "cod",
+        "change_pp": 21.9
+      }
+    ],
+    "largest_fall_pp": [],
+    "rose": 59,
+    "fell": 0,
+    "largest_contribution_counts": {
+      "fuel": 59,
+      "gas": 0,
+      "electricity": 0,
+      "fertilizer": 0,
+      "petrochemical": 0
+    },
+    "full_pass_through_pct": {
+      "lowest": {
+        "id": "apples",
+        "pct": 1.4
+      },
+      "highest": {
+        "id": "quinoa",
+        "pct": 4.1
+      },
+      "median": 2.1
+    }
+  },
+  "revisions": [],
+  "newer_data_for": [
+    "brent",
+    "gas",
+    "electricity",
+    "urea",
+    "plastics"
+  ],
+  "lines": [
+    "Brent crude oil averaged $114.16 a barrel in September 2026, 25.3% higher than in August 2026 and 61.0% above the February 2026 baseline. The average covers 22 trading days.",
+    "European gas (TTF) averaged $25.42 per million Btu in September 2026, 20.4% higher than in August 2026 and 126.2% above the February 2026 baseline.",
+    "The EU producer price index for electricity, gas and steam supply was 173.00 in September 2026, 6.5% higher than in August 2026 and 19.0% above the February 2026 baseline.",
+    "Urea averaged $407.50 a tonne in September 2026, 4.5% higher than in August 2026 and 13.7% below the February 2026 baseline.",
+    "The US producer price index for plastics resins was 331.86 in September 2026, 0.2% lower than in August 2026 and 7.6% above the February 2026 baseline. The publisher marks this figure as provisional.",
+    "Across the 59 foods, the modelled input change against February 2026 ranged from +19.2% for carrots and 7 other foods to +47.8% for canned sardines and 4 other foods, with a median of +30.8%.",
+    "Compared with August 2026, the modelled change rose for all 59 foods, by between 7.4 points (coffee) and 21.9 points (canned sardines and 4 other foods).",
+    "If every cost were passed on in full and nothing else changed, these input prices alone would change producer prices with US cost structures by between +1.4% (apples and 3 other foods) and +4.1% (dried beans and 3 other foods), with a median of +2.1%. Pass-through is in practice partial and delayed, so this is arithmetic, not an estimate of price changes.",
+    "Oil made the largest single contribution to the modelled change for all 59 foods.",
+    "These are prices of inputs and a modelled index built from them. They are not food prices, and they do not show how much of any change was caused by the disruption."
+  ]
+}

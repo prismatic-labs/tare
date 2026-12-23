@@ -1,0 +1,116 @@
+month,series,value,unit,days_observed,status,change_vs_baseline_pct
+2025-02,brent,75.438,US dollars per barrel,20,observed,6.4201
+2025-03,brent,72.7329,US dollars per barrel,21,observed,2.604
+2025-04,brent,68.1345,US dollars per barrel,20,observed,-3.8829
+2025-05,brent,64.453,US dollars per barrel,20,observed,-9.0764
+2025-06,brent,71.4448,US dollars per barrel,21,observed,0.7869
+2025-07,brent,71.0413,US dollars per barrel,23,observed,0.2177
+2025-08,brent,67.87,US dollars per barrel,20,observed,-4.2561
+2025-09,brent,67.9855,US dollars per barrel,22,observed,-4.0931
+2025-10,brent,64.5435,US dollars per barrel,23,observed,-8.9487
+2025-11,brent,63.797,US dollars per barrel,20,observed,-10.0018
+2025-12,brent,62.5443,US dollars per barrel,21,observed,-11.769
+2026-01,brent,66.6024,US dollars per barrel,21,observed,-6.0443
+2026-02,brent,70.887,US dollars per barrel,20,observed,0.0
+2026-03,brent,103.1345,US dollars per barrel,22,observed,45.4914
+2026-04,brent,117.2875,US dollars per barrel,20,observed,65.457
+2026-05,brent,107.1395,US dollars per barrel,19,observed,51.1413
+2026-06,brent,85.3991,US dollars per barrel,22,observed,20.4722
+2026-07,brent,83.7587,US dollars per barrel,23,observed,18.1581
+2026-08,brent,91.076,US dollars per barrel,20,observed,28.4805
+2026-09,brent,114.1591,US dollars per barrel,22,observed,61.0438
+2026-10,brent,123.9273,US dollars per barrel,22,observed,74.8237
+2026-11,brent,95.6624,US dollars per barrel,21,observed,34.9506
+2026-12,brent,93.7782,US dollars per barrel,11,partial,32.2925
+2025-02,gas,15.34,US dollars per million British thermal units,,observed,36.4769
+2025-03,gas,13.24,US dollars per million British thermal units,,observed,17.7936
+2025-04,gas,11.59,US dollars per million British thermal units,,observed,3.1139
+2025-05,gas,11.66,US dollars per million British thermal units,,observed,3.7367
+2025-06,gas,12.37,US dollars per million British thermal units,,observed,10.0534
+2025-07,gas,11.62,US dollars per million British thermal units,,observed,3.3808
+2025-08,gas,11.15,US dollars per million British thermal units,,observed,-0.8007
+2025-09,gas,11.12,US dollars per million British thermal units,,observed,-1.0676
+2025-10,gas,10.89,US dollars per million British thermal units,,observed,-3.1139
+2025-11,gas,10.42,US dollars per million British thermal units,,observed,-7.2954
+2025-12,gas,9.48,US dollars per million British thermal units,,observed,-15.6584
+2026-01,gas,11.76,US dollars per million British thermal units,,observed,4.6263
+2026-02,gas,11.24,US dollars per million British thermal units,,observed,0.0
+2026-03,gas,17.91,US dollars per million British thermal units,,observed,59.3416
+2026-04,gas,15.41,US dollars per million British thermal units,,observed,37.0996
+2026-05,gas,16.17,US dollars per million British thermal units,,observed,43.8612
+2026-06,gas,15.17,US dollars per million British thermal units,,observed,34.9644
+2026-07,gas,18.06,US dollars per million British thermal units,,observed,60.6762
+2026-08,gas,21.11,US dollars per million British thermal units,,observed,87.8114
+2026-09,gas,25.42,US dollars per million British thermal units,,observed,126.1566
+2026-10,gas,28.5,US dollars per million British thermal units,,observed,153.5587
+2026-11,gas,28.37,US dollars per million British thermal units,,observed,152.4021
+2026-12,gas,,US dollars per million British thermal units,0,missing,
+2025-02,electricity,163.8,"index, 2021 = 100",,observed,12.6547
+2025-03,electricity,154.0,"index, 2021 = 100",,observed,5.9147
+2025-04,electricity,142.0,"index, 2021 = 100",,observed,-2.3384
+2025-05,electricity,138.1,"index, 2021 = 100",,observed,-5.0206
+2025-06,electricity,141.4,"index, 2021 = 100",,observed,-2.751
+2025-07,electricity,145.1,"index, 2021 = 100",,observed,-0.2063
+2025-08,electricity,143.6,"index, 2021 = 100",,observed,-1.238
+2025-09,electricity,142.9,"index, 2021 = 100",,observed,-1.7194
+2025-10,electricity,144.2,"index, 2021 = 100",,observed,-0.8253
+2025-11,electricity,147.7,"index, 2021 = 100",,observed,1.5818
+2025-12,electricity,147.7,"index, 2021 = 100",,observed,1.5818
+2026-01,electricity,150.4,"index, 2021 = 100",,observed,3.4388
+2026-02,electricity,145.4,"index, 2021 = 100",,observed,0.0
+2026-03,electricity,150.0,"index, 2021 = 100",,observed,3.1637
+2026-04,electricity,144.4,"index, 2021 = 100",,observed,-0.6878
+2026-05,electricity,145.4,"index, 2021 = 100",,observed,0.0
+2026-06,electricity,148.5,"index, 2021 = 100",,observed,2.132
+2026-07,electricity,154.3,"index, 2021 = 100",,observed,6.121
+2026-08,electricity,162.5,"index, 2021 = 100",,observed,11.7607
+2026-09,electricity,173.0,"index, 2021 = 100",,observed,18.9821
+2026-10,electricity,183.8,"index, 2021 = 100",,observed,26.4099
+2026-11,electricity,,"index, 2021 = 100",0,missing,
+2026-12,electricity,,"index, 2021 = 100",0,missing,
+2025-02,urea,436.5,US dollars per tonne,,observed,-7.5212
+2025-03,urea,394.5,US dollars per tonne,,observed,-16.4195
+2025-04,urea,386.9,US dollars per tonne,,observed,-18.0297
+2025-05,urea,392.0,US dollars per tonne,,observed,-16.9492
+2025-06,urea,420.5,US dollars per tonne,,observed,-10.911
+2025-07,urea,496.0,US dollars per tonne,,observed,5.0847
+2025-08,urea,507.7,US dollars per tonne,,observed,7.5636
+2025-09,urea,461.1,US dollars per tonne,,observed,-2.3093
+2025-10,urea,394.4,US dollars per tonne,,observed,-16.4407
+2025-11,urea,409.3,US dollars per tonne,,observed,-13.2839
+2025-12,urea,392.5,US dollars per tonne,,observed,-16.8432
+2026-01,urea,415.4,US dollars per tonne,,observed,-11.9915
+2026-02,urea,472.0,US dollars per tonne,,observed,0.0
+2026-03,urea,725.6,US dollars per tonne,,observed,53.7288
+2026-04,urea,856.9,US dollars per tonne,,observed,81.5466
+2026-05,urea,770.5,US dollars per tonne,,observed,63.2415
+2026-06,urea,453.1,US dollars per tonne,,observed,-4.0042
+2026-07,urea,400.0,US dollars per tonne,,observed,-15.2542
+2026-08,urea,390.0,US dollars per tonne,,observed,-17.3729
+2026-09,urea,407.5,US dollars per tonne,,observed,-13.6653
+2026-10,urea,420.0,US dollars per tonne,,observed,-11.0169
+2026-11,urea,414.4,US dollars per tonne,,observed,-12.2034
+2026-12,urea,,US dollars per tonne,0,missing,
+2025-02,plastics,321.45,"index, December 1980 = 100",,observed,4.263
+2025-03,plastics,325.548,"index, December 1980 = 100",,observed,5.5922
+2025-04,plastics,322.852,"index, December 1980 = 100",,observed,4.7177
+2025-05,plastics,319.543,"index, December 1980 = 100",,observed,3.6444
+2025-06,plastics,317.427,"index, December 1980 = 100",,observed,2.9581
+2025-07,plastics,315.615,"index, December 1980 = 100",,observed,2.3704
+2025-08,plastics,313.877,"index, December 1980 = 100",,observed,1.8066
+2025-09,plastics,309.16,"index, December 1980 = 100",,observed,0.2767
+2025-10,plastics,309.279,"index, December 1980 = 100",,observed,0.3153
+2025-11,plastics,307.1,"index, December 1980 = 100",,observed,-0.3915
+2025-12,plastics,302.525,"index, December 1980 = 100",,observed,-1.8754
+2026-01,plastics,303.509,"index, December 1980 = 100",,observed,-1.5562
+2026-02,plastics,308.307,"index, December 1980 = 100",,observed,0.0
+2026-03,plastics,312.707,"index, December 1980 = 100",,observed,1.4271
+2026-04,plastics,328.413,"index, December 1980 = 100",,observed,6.5214
+2026-05,plastics,364.982,"index, December 1980 = 100",,observed,18.3827
+2026-06,plastics,354.422,"index, December 1980 = 100",,observed,14.9575
+2026-07,plastics,334.415,"index, December 1980 = 100",,observed,8.4682
+2026-08,plastics,332.462,"index, December 1980 = 100",,provisional,7.8347
+2026-09,plastics,331.861,"index, December 1980 = 100",,provisional,7.6398
+2026-10,plastics,334.663,"index, December 1980 = 100",,provisional,8.5486
+2026-11,plastics,339.967,"index, December 1980 = 100",,provisional,10.269
+2026-12,plastics,,"index, December 1980 = 100",0,missing,

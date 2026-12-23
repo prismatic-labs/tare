@@ -1,0 +1,123 @@
+{
+  "model_version": "2.0.0",
+  "built_at": "2026-12-23T00:00:00Z",
+  "licence": "Apache-2.0 for Tare's own parameters and calculations; observations remain subject to each publisher's terms.",
+  "files": [
+    {
+      "file": "observations.csv",
+      "about": "Every observation Tare stores, as currently published, with the unit, the publisher's provisional flag and the date Tare first retrieved it (blank when it was already published before Tare began tracking it).",
+      "columns": [
+        "series",
+        "period",
+        "value",
+        "unit",
+        "provisional",
+        "first_retrieved"
+      ],
+      "rows": 1547,
+      "sha256": "4bf879ba8fa78cec57deb23b312e733a8f20dd91a4ebd4273ba88cc4d4b3a802"
+    },
+    {
+      "file": "hormuz-inputs-monthly.csv",
+      "about": "Monthly input prices for the Hormuz page from 2025-02: the published monthly value, or the mean of the days published for oil. status is observed, provisional, partial or missing. change_vs_baseline_pct compares with 2026-02. Nothing is carried forward or filled in.",
+      "columns": [
+        "month",
+        "series",
+        "value",
+        "unit",
+        "days_observed",
+        "status",
+        "change_vs_baseline_pct"
+      ],
+      "rows": 115,
+      "sha256": "cf4a978b18394216ecc2daa3695c7d3958674188f7f94b4336168d3f23bfecc1"
+    },
+    {
+      "file": "red-sea-inputs-monthly.csv",
+      "about": "Monthly input prices for the Red Sea page from 2022-11: the published monthly value, or the mean of the days published for oil. status is observed, provisional, partial or missing. change_vs_baseline_pct compares with 2023-11. Nothing is carried forward or filled in.",
+      "columns": [
+        "month",
+        "series",
+        "value",
+        "unit",
+        "days_observed",
+        "status",
+        "change_vs_baseline_pct"
+      ],
+      "rows": 49,
+      "sha256": "5d8f545e42286898c0cec144163850c61a74186f00f4e3bf4353044bdbd64bec"
+    },
+    {
+      "file": "hormuz-foods-monthly.csv",
+      "about": "Weighted input change for each food and month, reconstructed with the current model (version 2.0.0), against 2026-02, and the contribution of each input category in percentage points; before rounding, the contributions add up to the total. Months in which any input is partial or missing are left empty (status incomplete). full_pass_through_pct is the measured cost share (2017 US cost structure) times that change: what the inputs alone would add to the producer price if every cost were passed on in full and nothing else changed. Neither column is a food price or a forecast, and every month is a reconstruction with the current model.",
+      "columns": [
+        "month",
+        "food_id",
+        "food",
+        "weighted_input_change_pct",
+        "full_pass_through_pct",
+        "contribution_fuel_pp",
+        "contribution_gas_pp",
+        "contribution_electricity_pp",
+        "contribution_fertilizer_pp",
+        "contribution_petrochemical_pp",
+        "status",
+        "model_version"
+      ],
+      "rows": 1357,
+      "sha256": "77893ae73889cae032c7b0ecb3be503a181a5e52c4fa5fc259a04fc77384880b"
+    },
+    {
+      "file": "foods.csv",
+      "about": "The parameters for each food. hormuz_cost_share_pct is measured: the share of the US producer price spent, directly and through the supply chain, on oil products, gas, electricity, fertilizer and plastics resin, from the BEA 2017 input-output tables, split by category; bea_code is the industry used and match says how well it fits the food (see CALIBRATION.md). hormuz_handset_share_v1_pct is the version 1 estimate, kept for comparison and not used. red_sea_exposure_share_pct is an assumption set by hand, with no measured source.",
+      "columns": [
+        "food_id",
+        "food",
+        "category",
+        "dietary",
+        "hormuz_cost_share_pct",
+        "hormuz_cost_share_fuel_pct",
+        "hormuz_cost_share_gas_pct",
+        "hormuz_cost_share_electricity_pct",
+        "hormuz_cost_share_fertilizer_pct",
+        "hormuz_cost_share_petrochemical_pct",
+        "bea_code",
+        "bea_industry",
+        "match",
+        "hormuz_handset_share_v1_pct",
+        "red_sea_exposure_share_pct"
+      ],
+      "rows": 59,
+      "sha256": "244f234133baa5d22c3d9416cc6b0e0abe06a186e6e94c19afb8bdf1f8b54a7f"
+    },
+    {
+      "file": "countries.csv",
+      "about": "Country multipliers and the route dependencies behind them, for each page. All are assumptions set by hand. The Red Sea page uses them; the Hormuz page no longer does (its shares are measured for the US only) and they are kept for the record.",
+      "columns": [
+        "crisis",
+        "code",
+        "country",
+        "multiplier",
+        "data_confidence",
+        "dependencies_pct"
+      ],
+      "rows": 27,
+      "sha256": "7eb2663828640c9aa4c8fd2f19cd1844c16dee72d07de83d15d48d912d298391"
+    },
+    {
+      "file": "revisions.csv",
+      "about": "Every change Tare has detected to a value it had already stored: the date it was detected, the series, the period, the old and new values.",
+      "columns": [
+        "detected",
+        "series",
+        "period",
+        "old",
+        "new",
+        "change_pct",
+        "route"
+      ],
+      "rows": 0,
+      "sha256": "e156509a4b46e6c02d3e2679a01ceea0d792fbcc0efad078d52fec556607fa3e"
+    }
+  ]
+}

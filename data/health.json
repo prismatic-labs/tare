@@ -1,0 +1,169 @@
+{
+  "checked_on": "2026-12-23",
+  "overall": "ok",
+  "series": {
+    "brent": {
+      "level": "ok",
+      "status": "unchanged",
+      "latest_period": "2026-12-15",
+      "latest_value": 83.33,
+      "expected_period": "2026-12-09",
+      "overdue": false,
+      "valid_through": "2026-12-29",
+      "publication_lag_days": 7,
+      "grace_days": 7,
+      "provisional": [],
+      "retrieved_at": "2026-12-21T12:43:11Z",
+      "attempted_at": "2026-12-21T12:43:11Z",
+      "new_observation_at": "2026-12-21T12:02:40Z",
+      "route": "fred_table",
+      "messages": [
+        "earlier routes failed: fred_api: no FRED_API_KEY; fred_csv: FRED CSV failed (HTTPError)"
+      ],
+      "used_by": [
+        "hormuz"
+      ]
+    },
+    "gas": {
+      "level": "ok",
+      "status": "unchanged",
+      "latest_period": "2026-11",
+      "latest_value": 28.37,
+      "expected_period": "2026-11",
+      "overdue": false,
+      "valid_through": "2027-01-14",
+      "publication_lag_days": 5,
+      "grace_days": 10,
+      "provisional": [],
+      "retrieved_at": "2026-12-21T12:43:11Z",
+      "attempted_at": "2026-12-21T12:43:11Z",
+      "new_observation_at": "2026-12-21T12:02:40Z",
+      "route": "world_bank",
+      "messages": [],
+      "used_by": [
+        "hormuz"
+      ]
+    },
+    "electricity": {
+      "level": "ok",
+      "status": "new",
+      "latest_period": "2026-10",
+      "latest_value": 183.8,
+      "expected_period": "2026-10",
+      "overdue": false,
+      "valid_through": "2027-01-18",
+      "publication_lag_days": 38,
+      "grace_days": 12,
+      "provisional": [],
+      "retrieved_at": "2026-12-23T01:27:51Z",
+      "attempted_at": "2026-12-23T01:27:51Z",
+      "new_observation_at": "2026-12-23T01:27:51Z",
+      "route": "eurostat",
+      "messages": [],
+      "used_by": [
+        "hormuz"
+      ]
+    },
+    "urea": {
+      "level": "ok",
+      "status": "unchanged",
+      "latest_period": "2026-11",
+      "latest_value": 414.4,
+      "expected_period": "2026-11",
+      "overdue": false,
+      "valid_through": "2027-01-14",
+      "publication_lag_days": 5,
+      "grace_days": 10,
+      "provisional": [],
+      "retrieved_at": "2026-12-21T12:43:11Z",
+      "attempted_at": "2026-12-21T12:43:11Z",
+      "new_observation_at": "2026-12-21T12:02:40Z",
+      "route": "world_bank",
+      "messages": [],
+      "used_by": [
+        "hormuz"
+      ]
+    },
+    "plastics": {
+      "level": "ok",
+      "status": "unchanged",
+      "latest_period": "2026-11",
+      "latest_value": 339.967,
+      "expected_period": "2026-10",
+      "overdue": false,
+      "valid_through": "2027-01-25",
+      "publication_lag_days": 16,
+      "grace_days": 10,
+      "provisional": [
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "retrieved_at": "2026-12-21T12:43:11Z",
+      "attempted_at": "2026-12-21T12:43:11Z",
+      "new_observation_at": "2026-12-21T12:02:40Z",
+      "route": "bls_api",
+      "messages": [],
+      "used_by": [
+        "hormuz"
+      ]
+    },
+    "ocean_freight": {
+      "level": "ok",
+      "status": "unchanged",
+      "latest_period": "2026-11",
+      "latest_value": 587.672,
+      "expected_period": "2026-10",
+      "overdue": false,
+      "valid_through": "2027-01-25",
+      "publication_lag_days": 16,
+      "grace_days": 10,
+      "provisional": [
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "retrieved_at": "2026-12-21T12:43:11Z",
+      "attempted_at": "2026-12-21T12:43:11Z",
+      "new_observation_at": "2026-12-21T12:02:40Z",
+      "route": "bls_api",
+      "messages": [],
+      "used_by": [
+        "red-sea"
+      ]
+    }
+  },
+  "cross_checks": [
+    {
+      "series": "brent",
+      "against": "World Bank: Crude oil, Brent",
+      "months_compared": 12,
+      "largest_gap_pct": -2.59,
+      "largest_gap_month": "2026-04",
+      "status": "ok"
+    }
+  ],
+  "built_at": "2026-12-23T00:00:00Z",
+  "model_version": "2.0.0",
+  "pages": {
+    "hormuz": {
+      "reference_month": "2026-10",
+      "baseline_month": "2026-02",
+      "months": [
+        "2025-02",
+        "2026-12"
+      ]
+    },
+    "red-sea": {
+      "reference_month": "2026-11",
+      "baseline_month": "2023-11",
+      "months": [
+        "2022-11",
+        "2026-11"
+      ]
+    }
+  },
+  "archived_v1_files": []
+}
