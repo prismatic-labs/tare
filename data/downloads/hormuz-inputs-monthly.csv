@@ -21,7 +21,7 @@ month,series,value,unit,days_observed,status,change_vs_baseline_pct
 2026-09,brent,114.1591,US dollars per barrel,22,observed,61.0438
 2026-10,brent,123.9273,US dollars per barrel,22,observed,74.8237
 2026-11,brent,95.6624,US dollars per barrel,21,observed,34.9506
-2026-12,brent,93.7782,US dollars per barrel,11,partial,32.2925
+2026-12,brent,92.8119,US dollars per barrel,16,partial,30.9294
 2025-02,gas,15.34,US dollars per million British thermal units,,observed,36.4769
 2025-03,gas,13.24,US dollars per million British thermal units,,observed,17.7936
 2025-04,gas,11.59,US dollars per million British thermal units,,observed,3.1139

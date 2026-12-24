@@ -1,6 +1,6 @@
 {
   "model_version": "2.1.0",
-  "built_at": "2026-12-23T12:53:29Z",
+  "built_at": "2026-12-24T12:57:50Z",
   "licence": "Apache-2.0 for Tare's own parameters and calculations; observations remain subject to each publisher's terms.",
   "files": [
     {
@@ -14,8 +14,8 @@
         "provisional",
         "first_retrieved"
       ],
-      "rows": 1606,
-      "sha256": "73f9007d2e664de24f1cfca730e35abba9f7dcf04a271de582a154b42efcda44"
+      "rows": 1611,
+      "sha256": "330c73d1ff8a65777bc8ae9a988b6175e4fcfc1c30547982a5c6091189f1eb9f"
     },
     {
       "file": "hormuz-inputs-monthly.csv",
@@ -30,7 +30,7 @@
         "change_vs_baseline_pct"
       ],
       "rows": 138,
-      "sha256": "6ec2e0908b526104ed9f1721240a6fedc148f60eb2913aa0f529a476764f40ec"
+      "sha256": "4bb0cdc72c3cd1a412caef73227491491a6a42feb05ccfcf95d4f01deddcbb16"
     },
     {
       "file": "red-sea-inputs-monthly.csv",
