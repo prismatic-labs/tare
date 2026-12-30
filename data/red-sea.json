@@ -1,7 +1,7 @@
 {
   "model_version": "2.1.0",
-  "built_at": "2026-12-29T14:14:30Z",
-  "last_updated": "2026-12-29",
+  "built_at": "2026-12-30T13:25:26Z",
+  "last_updated": "2026-12-30",
   "crisis_start": "2023-11-19",
   "baseline_month": "2023-11",
   "reference_month": "2026-11",
@@ -29,7 +29,7 @@
       "observed_through": "2026-11",
       "valid_through": "2027-01-25",
       "status": "unchanged",
-      "retrieved_at": "2026-12-29T14:14:28Z",
+      "retrieved_at": "2026-12-30T13:25:24Z",
       "new_observation_at": "2026-12-21T12:02:40Z",
       "overdue": false,
       "stale": false
